@@ -13,11 +13,12 @@
 
   $$('[data-cfg]').forEach(function (e) { var k = e.getAttribute('data-cfg'); if (C[k]) e.textContent = C[k]; });
 
-  var STEPS = ['Anfrage', 'Angebot', 'Bezahlen', 'Lieferung'];
   function setStep(n) {
-    var p = $('[data-progress]'); if (!p) return;
-    $$('.progress__bars span', p).forEach(function (s, i) { s.className = i < n ? 'on' : ''; });
-    $('[data-progress-label]', p).textContent = 'Schritt ' + n + ' von 4: ' + STEPS[n - 1];
+    $$('[data-steps] li').forEach(function (li, i) {
+      li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'now' : '');
+      var d = $('.steps__dot', li); if (d) d.textContent = i + 1 < n ? '✓' : String(i + 1);
+      if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
   }
   function show(name) {
     $$('[data-state]').forEach(function (s) { s.hidden = s.getAttribute('data-state') !== name; });
@@ -86,7 +87,7 @@
       data.set('inhalt', data.getAll('inhalt').join(', '));
       data.set('_subject', 'Website-Anfrage: ' + data.get('firma'));
       drop.files().forEach(function (f) { data.append('anhang', f, f.name); });
-      var btn = $('button[type=submit]', form); btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      var btn = $('button[type=submit]', form), lbl = $('span', btn), was = lbl.textContent; btn.disabled = true; lbl.textContent = 'Wird gesendet …';
       send(data).then(function () {
         store.set('bestellung-email', data.get('email'));
         $('[data-out=name]').textContent = String(data.get('name')).split(' ')[0];
@@ -94,7 +95,7 @@
         if (isDemo(C.formEndpoint)) $('[data-demo]').hidden = false;
         setStep(2); show('sent'); $('[data-state=sent]').focus();
       }).catch(function () {
-        btn.disabled = false; btn.textContent = 'Angebot anfordern';
+        btn.disabled = false; lbl.textContent = was;
         msg(form, '.error', 'Das hat nicht geklappt. Versuch es bitte nochmal oder schreib an filipkramar77@gmail.com.');
       });
     });
@@ -131,13 +132,13 @@
       data.set('_subject', 'Nachgereichte Dateien' + (store.get('bestellung-nr') ? ' zu ' + store.get('bestellung-nr') : ''));
       data.set('bestellung', store.get('bestellung-nr'));
       udrop.files().forEach(function (f) { data.append('anhang', f, f.name); });
-      var btn = $('button[type=submit]', up), n = udrop.files().length; btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      var btn = $('button[type=submit]', up), n = udrop.files().length, lbl = $('span', btn); btn.disabled = true; lbl.textContent = 'Wird gesendet …';
       send(data).then(function () {
         udrop.clear(); $('#u-note').value = '';
         msg(up, '.okmsg', (n === 1 ? '1 Datei' : n + ' Dateien') + ' angekommen. Danke!' + (isDemo(C.formEndpoint) ? ' (Vorschau: nichts verschickt)' : ''));
       }).catch(function () {
         msg(up, '.error', 'Das hat nicht geklappt. Versuch es bitte nochmal oder schick die Dateien an filipkramar77@gmail.com.');
-      }).then(function () { btn.disabled = false; btn.textContent = 'Dateien senden'; });
+      }).then(function () { btn.disabled = false; lbl.textContent = 'Dateien senden'; });
     });
   }
 })();
