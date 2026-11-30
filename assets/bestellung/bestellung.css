@@ -1,0 +1,77 @@
+/* Bestellablauf (bestellen.html, bezahlen.html) — baut auf style.css auf */
+.order{padding:calc(var(--nav-h) + 2.5rem) 0 var(--section)}
+.order__wrap{width:min(100% - 2*var(--gutter),880px);margin-inline:auto}
+.order h1{font:400 clamp(2.6rem,6vw,4.6rem)/1.02 var(--display);letter-spacing:-.02em;margin:.4rem 0 1.2rem}
+.order h1 em{font-style:italic;font-weight:300}
+.order h2{font:500 clamp(1.5rem,1.2rem + 1vw,2rem)/1.15 var(--display);margin:0 0 .4rem}
+.order .lead{max-width:38em}
+
+.steps{list-style:none;padding:0;margin:2.5rem 0 3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;counter-reset:s}
+.steps li{counter-increment:s;padding:1rem 1rem 1.1rem;border:1px solid var(--line);border-radius:var(--r-sm);background:rgba(255,255,255,.35);font-size:.88rem;line-height:1.4;color:var(--ink-2)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:400 1.6rem/1 var(--display);color:var(--azure);margin-bottom:.5rem}
+.steps strong{display:block;color:var(--ink);font-weight:500;margin-bottom:.2rem}
+.steps li.is-now{border-color:var(--ink);background:#fff}
+.steps li.is-done{opacity:.55}
+.steps li.is-done::before{content:"✓"}
+
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;padding:1.4rem 1.6rem;border-radius:var(--r);background:var(--sky-2);margin:0 0 3rem}
+.price__num{font:400 clamp(2.6rem,5vw,3.6rem)/1 var(--display)}
+.price__txt{flex:1 1 18rem;color:var(--ink-2);font-size:.95rem}
+
+.form{display:grid;gap:2.4rem}
+.fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem}
+.fieldset legend{grid-column:1/-1;padding:0;margin-bottom:1rem;font:500 1.45rem/1.2 var(--display);display:flex;gap:.7rem;align-items:baseline}
+.fieldset legend span{font:500 .75rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field{display:grid;gap:.4rem;align-content:start}
+.field--full{grid-column:1/-1}
+.field label,.field .label{font-size:.85rem;font-weight:500;color:var(--ink)}
+.field small{font-size:.78rem;color:var(--muted);line-height:1.4}
+.field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=url],.field textarea,.field select{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:.8rem .95rem;min-height:48px;transition:border-color 160ms ease,box-shadow 160ms ease}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--azure);box-shadow:0 0 0 3px rgba(76,143,214,.18)}
+.field input:user-invalid,.field textarea:user-invalid{border-color:#B4472F}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:.5rem 1rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.88rem;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+.chips input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(76,143,214,.35)}
+.check{display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;color:var(--ink-2);line-height:1.5}
+.check input{width:20px;height:20px;margin-top:.15rem;accent-color:var(--ink);flex:none}
+.check a{text-decoration:underline;text-underline-offset:.2em}
+.form__foot{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;border-top:1px solid var(--line);padding-top:1.8rem}
+.form__foot p{font-size:.85rem;color:var(--muted);flex:1 1 16rem;margin:0}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.form__error{color:#B4472F;font-size:.9rem}
+
+.done{padding:2.2rem;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.done h2{font-size:clamp(1.9rem,1.5rem + 1.4vw,2.6rem)}
+.done ol{margin:1.2rem 0 0;padding-left:1.2rem;color:var(--ink-2)}
+.done li+li{margin-top:.4rem}
+
+.offer{border-radius:var(--r);background:#fff;border:1px solid var(--line);overflow:hidden;margin-bottom:2rem}
+.offer__head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem 1.6rem;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.offer__head strong{display:block;color:var(--ink);font-weight:500;font-size:1rem}
+.offer__body{padding:1.6rem}
+.offer ul{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem}
+.offer li{display:flex;gap:.7rem;color:var(--ink-2);font-size:.95rem}
+.offer li::before{content:"✓";color:var(--azure);flex:none}
+.offer__total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.3rem 1.6rem;background:var(--paper-2);border-top:1px solid var(--line)}
+.offer__total span{font-size:.85rem;color:var(--muted)}
+.offer__total strong{font:400 2.4rem/1 var(--display)}
+.pay{display:grid;gap:1.2rem}
+.pay__note{font-size:.82rem;color:var(--muted)}
+.demo{margin:0 0 2rem;padding:.8rem 1.1rem;border-left:2px solid var(--gold);background:#FBF6EA;font-size:.85rem;color:var(--ink-2)}
+.demo code{font-size:.8rem}
+
+@media (max-width:760px){
+  .steps{grid-template-columns:1fr 1fr}
+  .fieldset{grid-template-columns:1fr}
+  .form__foot .btn{width:100%;justify-content:center}
+}
+.order [hidden]{display:none!important}
+.done ol{list-style:decimal}
+.done h2{margin-bottom:.8rem}
+.demo a{text-decoration:underline;text-underline-offset:.2em}
