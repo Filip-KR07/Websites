@@ -3,100 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6F3EC">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,nofollow">
 <title>Dein Angebot — Filip Kramar</title>
 <meta name="description" content="Angebot ansehen und Website bezahlen.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/bestellung/bestellung.css">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<nav class="legal-nav" aria-label="Zurück">
-  <a class="nav__brand" href="index.html">Filip <em>Kramar</em></a>
-  <a href="index.html">← Zurück zur Startseite</a>
-</nav>
-<main id="main" class="order">
-  <div class="order__wrap">
+<header class="top">
+  <a class="top__brand" href="index.html">Filip Kramar</a>
+  <a class="top__back" href="index.html">Zurück</a>
+</header>
 
-    <!-- Zustand 1: Angebot ansehen und bezahlen (Link aus der Angebots-Mail) -->
-    <section data-state="offer">
-      <p class="eyebrow">Dein Angebot</p>
-      <h1>Alles klar. <em>Jetzt nur noch bezahlen.</em></h1>
-      <ol class="steps" aria-label="Stand deiner Bestellung">
-        <li class="is-done"><strong>Formular</strong>Angaben erhalten.</li>
-        <li class="is-done"><strong>Angebot</strong>Liegt unten für dich bereit.</li>
-        <li class="is-now"><strong>Bezahlen</strong>Sicher über Stripe.</li>
-        <li><strong>Lieferung</strong>Website als Google-Drive-Ordner.</li>
-      </ol>
+<main id="main" class="page">
+  <div class="progress" data-progress="3">
+    <div class="progress__bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <p data-progress-label>Schritt 3 von 4: Bezahlen</p>
+  </div>
 
-      <article class="offer" aria-label="Angebot">
-        <div class="offer__head">
-          <div>Für<strong data-q="kunde">Dein Unternehmen</strong></div>
-          <div>Angebot Nr.<strong data-q="nr">2026-001</strong></div>
-          <div>Lieferung<strong>innerhalb von <span data-cfg="lieferzeit">7 Tagen</span></strong></div>
-        </div>
-        <div class="offer__body">
-          <h2>Website „Starter“</h2>
-          <ul>
-            <li>Website mit bis zu fünf Abschnitten, auf dein Unternehmen zugeschnitten</li>
-            <li>Optimiert für Handy, Tablet und Desktop</li>
-            <li>Texte nach deinen Angaben, Einbindung von Logo und Fotos</li>
-            <li>Kontakt, Anfahrt und Klick-zum-Anrufen</li>
-            <li>Impressum- und Datenschutz-Seite als Vorlage</li>
-            <li>Eine Korrekturrunde</li>
-            <li>Lieferung als Google-Drive-Ordner mit Anleitung zum Online-Stellen</li>
-          </ul>
-        </div>
-        <div class="offer__total"><span>Festpreis, einmalig<br><!-- PLATZHALTER: Steuerhinweis pruefen (Kleinunternehmer ja/nein) -->gemäß § 19 UStG wird keine Umsatzsteuer berechnet</span><strong data-cfg="preis">500 €</strong></div>
-      </article>
+  <!-- Zustand 1: Angebot ansehen und bezahlen (Link aus der Angebots-Mail: ?kunde=…&nr=…&email=…) -->
+  <section class="state" data-state="offer">
+    <h1>Dein Angebot</h1>
+    <p class="intro">Wenn alles passt, bezahlst du hier und ich fange direkt an.</p>
 
-      <form class="pay" id="pay-form" novalidate>
-        <!-- PLATZHALTER: AGB- und Widerrufs-Seite anlegen und hier verlinken -->
-        <label class="check"><input type="checkbox" name="agb" required> <span>Ich akzeptiere die <a href="#">AGB</a> und habe die <a href="#">Widerrufsbelehrung</a> gelesen.</span></label>
-        <label class="check"><input type="checkbox" name="start" required> <span>Ich möchte, dass du sofort mit der Arbeit beginnst. Mir ist bewusst, dass mein Widerrufsrecht erlischt, sobald die Website vollständig geliefert ist.</span></label>
-        <div class="form__foot">
-          <button class="btn btn--big" type="submit"><span>Jetzt <span data-cfg="preis">500 €</span> bezahlen →</span></button>
-          <p>Du wirst zu Stripe weitergeleitet. Karte, Apple Pay, Google Pay, Klarna oder SEPA.</p>
-          <p class="form__error" role="alert" hidden></p>
-        </div>
-        <p class="pay__note">Fragen zum Angebot? Antworte einfach auf die Angebots-Mail.</p>
-      </form>
-    </section>
-
-    <!-- Zustand 2: Stripe leitet nach erfolgreicher Zahlung hierher zurück (?bezahlt=1) -->
-    <section data-state="paid" hidden>
-      <p class="eyebrow">Zahlung erhalten</p>
-      <h1>Danke. <em>Ich lege los.</em></h1>
-      <ol class="steps" aria-label="Stand deiner Bestellung">
-        <li class="is-done"><strong>Formular</strong>Angaben erhalten.</li>
-        <li class="is-done"><strong>Angebot</strong>Angenommen.</li>
-        <li class="is-done"><strong>Bezahlen</strong>Zahlung ist da.</li>
-        <li class="is-now"><strong>Lieferung</strong>In Arbeit.</li>
-      </ol>
-      <div class="done">
-        <h2>Deine Website ist in Arbeit.</h2>
-        <p>Die Zahlungsbestätigung hast du per Mail von Stripe bekommen. Innerhalb von <span data-cfg="lieferzeit">7 Tagen</span> bekommst du von mir einen Link zu einem Google-Drive-Ordner. Darin liegen:</p>
-        <ol>
-          <li>deine fertige Website (alle Dateien, sofort hochladbar),</li>
-          <li>eine Vorschau zum Anklicken,</li>
-          <li>eine kurze Anleitung, wie du sie online stellst, oder du gibst mir Bescheid und ich übernehme das.</li>
-        </ol>
-        <p style="margin-top:1.4rem">Fehlt noch etwas, zum Beispiel Logo oder Fotos? Schick es einfach an <a href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a>.</p>
+    <div class="offer">
+      <dl style="margin:0">
+        <div class="offer__row"><dt>Für</dt><dd data-q="kunde">Dein Unternehmen</dd></div>
+        <div class="offer__row"><dt>Angebot</dt><dd data-q="nr">2026-001</dd></div>
+        <div class="offer__row"><dt>Lieferung</dt><dd>innerhalb von <span data-cfg="lieferzeit">7 Tagen</span></dd></div>
+      </dl>
+      <div class="offer__items">
+        <p>Website mit bis zu fünf Abschnitten</p>
+        <ul>
+          <li>für Handy, Tablet und Computer</li>
+          <li>Texte nach deinen Angaben, mit Logo und Bildern</li>
+          <li>Kontakt, Anfahrt und Anrufen per Klick</li>
+          <li>Vorlagen für Impressum und Datenschutz</li>
+          <li>eine Korrekturrunde</li>
+          <li>Lieferung als Google-Drive-Ordner mit Anleitung</li>
+        </ul>
       </div>
-    </section>
+      <div class="offer__total"><span>Gesamt</span><strong data-cfg="preis">500 €</strong></div>
+      <!-- PLATZHALTER: Steuerhinweis pruefen (Kleinunternehmer ja/nein) -->
+      <p class="tax">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+    </div>
 
-  </div>
+    <form class="form" id="pay-form" novalidate>
+      <!-- PLATZHALTER: AGB- und Widerrufs-Seite anlegen und hier verlinken -->
+      <label class="check"><input type="checkbox" name="agb" required><span>Ich akzeptiere die <a href="#">AGB</a> und habe die <a href="#">Widerrufsbelehrung</a> gelesen.</span></label>
+      <label class="check"><input type="checkbox" name="start" required><span>Du darfst sofort anfangen. Mein Widerrufsrecht erlischt, sobald die Website vollständig geliefert ist.</span></label>
+      <div class="foot">
+        <button class="btn" type="submit"><span>Jetzt <span data-cfg="preis">500 €</span> bezahlen</span></button>
+        <p class="hint">Sichere Zahlung über Stripe: Karte, Apple Pay, Google Pay, Klarna oder SEPA.</p>
+        <p class="error" role="alert" hidden></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- Zustand 2: Stripe leitet nach der Zahlung hierher zurück (?bezahlt=1) -->
+  <section class="state" data-state="paid" hidden>
+    <h1>Zahlung erhalten. Danke!</h1>
+    <p class="intro">Ich fange jetzt mit deiner Website an. Innerhalb von <span data-cfg="lieferzeit">7 Tagen</span> bekommst du per Mail einen Link zu einem Google-Drive-Ordner mit der fertigen Website, einer Vorschau und einer kurzen Anleitung.</p>
+
+    <hr class="divider">
+
+    <h2>Noch etwas nachreichen?</h2>
+    <p class="intro">Logo, Bilder oder Texte kannst du hier jederzeit schicken.</p>
+    <form class="form" id="upload-form" novalidate style="margin-top:28px">
+      <div class="field"><label for="u-mail">E-Mail aus deiner Anfrage</label><input class="input" id="u-mail" name="email" type="email" autocomplete="email" required></div>
+      <div class="field">
+        <span class="label" id="l-ufiles">Dateien</span>
+        <div class="drop" data-drop>
+          <input id="u-files" type="file" multiple accept="image/*,.pdf,.doc,.docx,.txt,.zip,.svg" aria-labelledby="l-ufiles">
+          <label class="drop__zone" for="u-files"><u>Dateien auswählen</u> oder hierher ziehen</label>
+          <ul class="files" data-files></ul>
+        </div>
+        <p class="hint">Bis 10 MB pro Datei.</p>
+      </div>
+      <div class="field"><label for="u-note">Notiz <span class="opt">optional</span></label><textarea class="input" id="u-note" name="notiz" placeholder="Zum Beispiel: Bild 3 bitte ganz oben"></textarea></div>
+      <div class="foot">
+        <button class="btn btn--quiet" type="submit">Dateien senden</button>
+        <p class="okmsg" role="status" hidden></p>
+        <p class="error" role="alert" hidden></p>
+      </div>
+    </form>
+  </section>
 </main>
-<footer class="footer">
-  <div class="container footer__row">
-    <p class="footer__copy">© <span data-year>2026</span> Filip Kramar</p>
-    <nav class="footer__links" aria-label="Rechtliches">
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-    </nav>
-  </div>
+
+<footer class="bottom">
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
 </footer>
 <script src="assets/bestellung/config.js"></script>
 <script src="assets/bestellung/bestellung.js"></script>

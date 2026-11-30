@@ -1,63 +1,143 @@
-/* Bestellablauf: Formular absenden (bestellen.html) und Weiterleitung zu Stripe (bezahlen.html) */
+/* Bestellablauf: Anfrage mit Dateien (bestellen.html), Angebot + Stripe und Nachreichen (bezahlen.html) */
 (function () {
   var C = window.BESTELLUNG || {};
+  var MAX_FILE = 10 * 1024 * 1024, MAX_TOTAL = 25 * 1024 * 1024;
   var isDemo = function (v) { return !v || /PLATZHALTER/.test(v); };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var q = new URLSearchParams(location.search);
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
 
-  $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
   $$('[data-cfg]').forEach(function (e) { var k = e.getAttribute('data-cfg'); if (C[k]) e.textContent = C[k]; });
 
-  function showError(form, msg) { var e = $('.form__error', form); e.textContent = msg; e.hidden = false; }
+  var STEPS = ['Anfrage', 'Angebot', 'Bezahlen', 'Lieferung'];
+  function setStep(n) {
+    var p = $('[data-progress]'); if (!p) return;
+    $$('.progress__bars span', p).forEach(function (s, i) { s.className = i < n ? 'on' : ''; });
+    $('[data-progress-label]', p).textContent = 'Schritt ' + n + ' von 4: ' + STEPS[n - 1];
+  }
+  function show(name) {
+    $$('[data-state]').forEach(function (s) { s.hidden = s.getAttribute('data-state') !== name; });
+    window.scrollTo(0, 0);
+  }
+
+  function size(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
+  function ext(n) { var m = /\.([a-z0-9]{1,4})$/i.exec(n); return m ? m[1] : 'Datei'; }
+
+  // Datei-Feld: eigene Liste, damit man einzelne Dateien wieder entfernen kann
+  function initDrop(root, onError) {
+    var input = $('input[type=file]', root), list = $('[data-files]', root), files = [];
+    function total() { return files.reduce(function (a, f) { return a + f.size; }, 0); }
+    function render() {
+      list.innerHTML = '';
+      files.forEach(function (f, i) {
+        var li = document.createElement('li');
+        var thumb;
+        if (/^image\//.test(f.type)) { thumb = document.createElement('img'); thumb.src = URL.createObjectURL(f); thumb.alt = ''; }
+        else { thumb = document.createElement('span'); thumb.textContent = ext(f.name); }
+        thumb.className = 'files__thumb';
+        var name = document.createElement('span'); name.className = 'files__name'; name.textContent = f.name;
+        var s = document.createElement('small'); s.textContent = size(f.size); name.appendChild(s);
+        var rm = document.createElement('button'); rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', f.name + ' entfernen');
+        rm.addEventListener('click', function () { files.splice(i, 1); render(); });
+        li.appendChild(thumb); li.appendChild(name); li.appendChild(rm); list.appendChild(li);
+      });
+    }
+    function add(fl) {
+      Array.prototype.forEach.call(fl, function (f) {
+        if (f.size > MAX_FILE) return onError(f.name + ' ist größer als 10 MB.');
+        if (total() + f.size > MAX_TOTAL) return onError('Zusammen höchstens 25 MB pro Sendung.');
+        files.push(f);
+      });
+      render();
+    }
+    input.addEventListener('change', function () { add(input.files); input.value = ''; });
+    ['dragenter', 'dragover'].forEach(function (t) { root.addEventListener(t, function (e) { e.preventDefault(); root.classList.add('is-over'); }); });
+    ['dragleave', 'drop'].forEach(function (t) { root.addEventListener(t, function (e) { e.preventDefault(); root.classList.remove('is-over'); }); });
+    root.addEventListener('drop', function (e) { if (e.dataTransfer) add(e.dataTransfer.files); });
+    return { files: function () { return files; }, clear: function () { files = []; render(); } };
+  }
+
+  function msg(form, sel, text) { var e = $(sel, form); e.textContent = text; e.hidden = !text; }
   function firstInvalid(form) {
     var bad = $$('[required]', form).filter(function (i) { return !i.checkValidity(); })[0];
-    if (bad) { bad.focus(); showError(form, bad.type === 'checkbox' ? 'Bitte bestätige noch das Häkchen.' : 'Bitte fülle die markierten Felder aus.'); }
+    if (bad) { bad.focus(); msg(form, '.error', bad.type === 'checkbox' ? 'Bitte setz noch das Häkchen.' : 'Bitte fülle die Pflichtfelder aus.'); }
     return bad;
+  }
+  function send(data) {
+    if (isDemo(C.formEndpoint)) return new Promise(function (r) { setTimeout(r, 600); });
+    return fetch(C.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); });
   }
 
   // ---- bestellen.html ----
   var form = $('#order-form');
-  if (form) form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    $('.form__error', form).hidden = true;
-    if (firstInvalid(form)) return;
-    var data = new FormData(form);
-    data.set('ziel', data.getAll('ziel').join(', '));
-    data.set('inhalt', data.getAll('inhalt').join(', '));
-    data.set('_subject', 'Website-Bestellung: ' + (data.get('firma') || ''));
-    var btn = $('button[type=submit]', form); btn.disabled = true;
-
-    var done = function () {
-      $('[data-out=name]').textContent = (data.get('name') || 'du').split(' ')[0];
-      $('[data-out=email]').textContent = data.get('email');
-      form.hidden = true;
-      $('.steps li:nth-child(1)').className = 'is-done';
-      $('.steps li:nth-child(2)').className = 'is-now';
-      var d = $('#order-done'); d.hidden = false;
-      if (isDemo(C.formEndpoint)) $('[data-demo]').hidden = false;
-      d.focus(); d.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    if (isDemo(C.formEndpoint)) { setTimeout(done, 500); return; }
-    fetch(C.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
-      .catch(function () { btn.disabled = false; showError(form, 'Das hat nicht geklappt. Bitte versuch es nochmal oder schreib an filipkramar77@gmail.com.'); });
-  });
+  if (form) {
+    setStep(1);
+    var drop = initDrop($('[data-drop]', form), function (t) { msg(form, '.error', t); });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      msg(form, '.error', '');
+      if (firstInvalid(form)) return;
+      var data = new FormData(form);
+      data.set('inhalt', data.getAll('inhalt').join(', '));
+      data.set('_subject', 'Website-Anfrage: ' + data.get('firma'));
+      drop.files().forEach(function (f) { data.append('anhang', f, f.name); });
+      var btn = $('button[type=submit]', form); btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      send(data).then(function () {
+        store.set('bestellung-email', data.get('email'));
+        $('[data-out=name]').textContent = String(data.get('name')).split(' ')[0];
+        $('[data-out=email]').textContent = data.get('email');
+        if (isDemo(C.formEndpoint)) $('[data-demo]').hidden = false;
+        setStep(2); show('sent'); $('[data-state=sent]').focus();
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = 'Angebot anfordern';
+        msg(form, '.error', 'Das hat nicht geklappt. Versuch es bitte nochmal oder schreib an filipkramar77@gmail.com.');
+      });
+    });
+  }
 
   // ---- bezahlen.html ----
   var pay = $('#pay-form');
   if (pay) {
-    if (q.get('bezahlt')) { $('[data-state=offer]').hidden = true; $('[data-state=paid]').hidden = false; }
     $$('[data-q]').forEach(function (e) { var v = q.get(e.getAttribute('data-q')); if (v) e.textContent = v; });
+    if (q.get('nr')) store.set('bestellung-nr', q.get('nr'));
+    if (q.get('email')) store.set('bestellung-email', q.get('email'));
+    if (q.get('bezahlt')) { setStep(4); show('paid'); } else setStep(3);
+
     pay.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      $('.form__error', pay).hidden = true;
+      msg(pay, '.error', '');
       if (firstInvalid(pay)) return;
       if (isDemo(C.stripePaymentLink)) { location.search = '?bezahlt=1'; return; }
       var url = new URL(C.stripePaymentLink);
       if (q.get('nr')) url.searchParams.set('client_reference_id', q.get('nr').replace(/[^\w-]/g, '_'));
       if (q.get('email')) url.searchParams.set('prefilled_email', q.get('email'));
       location.href = url.toString();
+    });
+
+    var up = $('#upload-form');
+    $('#u-mail').value = store.get('bestellung-email');
+    var udrop = initDrop($('[data-drop]', up), function (t) { msg(up, '.error', t); });
+    up.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      msg(up, '.error', ''); msg(up, '.okmsg', '');
+      if (firstInvalid(up)) return;
+      if (!udrop.files().length) { msg(up, '.error', 'Bitte wähl mindestens eine Datei aus.'); return; }
+      var data = new FormData(up);
+      data.set('_subject', 'Nachgereichte Dateien' + (store.get('bestellung-nr') ? ' zu ' + store.get('bestellung-nr') : ''));
+      data.set('bestellung', store.get('bestellung-nr'));
+      udrop.files().forEach(function (f) { data.append('anhang', f, f.name); });
+      var btn = $('button[type=submit]', up), n = udrop.files().length; btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      send(data).then(function () {
+        udrop.clear(); $('#u-note').value = '';
+        msg(up, '.okmsg', (n === 1 ? '1 Datei' : n + ' Dateien') + ' angekommen. Danke!' + (isDemo(C.formEndpoint) ? ' (Vorschau: nichts verschickt)' : ''));
+      }).catch(function () {
+        msg(up, '.error', 'Das hat nicht geklappt. Versuch es bitte nochmal oder schick die Dateien an filipkramar77@gmail.com.');
+      }).then(function () { btn.disabled = false; btn.textContent = 'Dateien senden'; });
     });
   }
 })();
