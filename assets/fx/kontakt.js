@@ -88,7 +88,7 @@
       let text = String(d.paybackText || '').replace(/\s+/g, ' ').trim();
       if (!text) return;
       text = text.charAt(0).toLowerCase() + text.slice(1);
-      if (mail && d.summary) mail.href = mailHref(d.summary);
+      if (mail && d.summary && mail.href.indexOf('mailto:') === 0) mail.href = mailHref(d.summary);
       if (val.textContent === text && !line.hidden) return;
       const first = line.hidden;
       const h = sec.offsetHeight;

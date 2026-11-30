@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F3EC">
+<meta name="robots" content="noindex,nofollow">
+<title>Website bezahlen — Filip Kramar</title>
+<meta name="description" content="Bezahlung deiner fertigen Website.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/bestellen.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<nav class="legal-nav" aria-label="Zurück">
+  <a class="nav__brand" href="index.html">Filip <em>Kramar</em></a>
+  <a href="index.html">← Startseite</a>
+</nav>
+
+<main id="main" class="order" data-pay>
+  <div class="order__narrow">
+    <header class="pay__head">
+      <p class="eyebrow">Bezahlung</p>
+      <h1 class="order__title">Deine Website ist <em>fertig.</em></h1>
+      <p class="lead">Danke für die Zusammenarbeit! Wähle unten aus, wie du bezahlen möchtest. Sobald die Zahlung da ist, geht deine Website online und du bekommst die Rechnung per E-Mail.</p>
+    </header>
+
+    <dl class="pay__summary">
+      <div><dt>Auftrag</dt><dd data-pay-nr-text>Website-Festpreis</dd></div>
+      <div><dt>Betrag</dt><dd class="pay__amount" data-pay-preis>500 €</dd></div>
+    </dl>
+
+    <div class="field pay__nrfield">
+      <label for="p-nr">Auftragsnummer <span class="opt">(steht in deiner Bestätigungs-Mail)</span></label>
+      <input class="input" id="p-nr" type="text" data-pay-nr placeholder="FK-…" autocomplete="off">
+    </div>
+
+    <div class="pay__options">
+      <section class="pay__opt" data-pay-stripe hidden>
+        <div><h2>Karte, Apple Pay, Google Pay</h2><p>Sicher über Stripe. Dauert unter einer Minute.</p></div>
+        <a class="btn btn--ink" href="#" rel="noopener"><span>Jetzt bezahlen</span><span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="pay__opt" data-pay-paypal hidden>
+        <div><h2>PayPal</h2><p>Bitte die Auftragsnummer in die Mitteilung schreiben.</p></div>
+        <a class="btn btn--line" href="#" target="_blank" rel="noopener"><span>Mit PayPal zahlen</span><span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="pay__opt pay__opt--bank" data-pay-bank hidden>
+        <div><h2>Überweisung</h2><p>Bitte innerhalb von 14 Tagen überweisen. Verwendungszweck: deine Auftragsnummer.</p></div>
+        <dl class="bank">
+          <dt>Empfänger</dt><dd data-bank-inhaber></dd><span></span>
+          <dt>IBAN</dt><dd id="bank-iban" data-bank-iban></dd><button class="bank__copy" type="button" data-copy="#bank-iban">Kopieren</button>
+          <dt>BIC</dt><dd data-bank-bic></dd><span></span>
+          <dt>Betrag</dt><dd data-pay-preis>500 €</dd><span></span>
+          <dt>Zweck</dt><dd id="bank-zweck" data-pay-nr-text>deine Auftragsnummer</dd><button class="bank__copy" type="button" data-copy="#bank-zweck">Kopieren</button>
+        </dl>
+      </section>
+
+      <p class="pay__empty" data-pay-empty hidden>Die Online-Zahlung wird gerade eingerichtet. Bitte schreib kurz an <a href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a>, du bekommst die Zahlungsdaten per E-Mail.</p>
+    </div>
+
+    <p class="order__fine" style="margin-top:2rem">Fragen zur Rechnung? Schreib an <a href="mailto:filipkramar77@gmail.com" style="text-decoration:underline">filipkramar77@gmail.com</a>.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <p class="footer__copy">© <span data-year>2026</span> Filip Kramar</p>
+    <nav class="footer__links" aria-label="Rechtliches">
+      <a href="index.html">Startseite</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/bestellen.js"></script>
+</body>
+</html>
