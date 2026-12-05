@@ -2,7 +2,17 @@
 (function () {
   var C = window.BESTELLUNG || {};
   var MAX_FILE = 10 * 1024 * 1024, MAX_TOTAL = 25 * 1024 * 1024;
-  var isDemo = function (v) { return !v || /PLATZHALTER/.test(v); };
+  var missing = function (v) { return !v || /PLATZHALTER/.test(v); };
+  // Vorschau ohne Zugänge nur lokal oder mit ?demo. Auf der echten Seite geht sonst niemand verloren:
+  // Anfragen laufen dann per Mail, die Zahlung meldet sich als noch nicht freigeschaltet.
+  var demoOk = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]demo/.test(location.search);
+  var isDemo = function (v) { return missing(v) && demoOk; };
+  var MAIL = 'filipkramar77@gmail.com';
+  function mailFallback(data) {
+    var lines = [];
+    data.forEach(function (v, k) { if (typeof v === 'string' && v && k.charAt(0) !== '_') lines.push(k + ': ' + v); });
+    location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(data.get('_subject') || 'Website') + '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Dateien bitte an diese Mail anhängen.)');
+  }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var q = new URLSearchParams(location.search);
@@ -11,6 +21,14 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
+  // Steuerhinweis: Kleinunternehmer (§ 19 UStG) oder Preis inklusive 19 % Umsatzsteuer
+  if (!C.steuerhinweis) {
+    var brutto = parseFloat(String(C.preis || '499').replace(/[^\d,]/g, '').replace(',', '.'));
+    var ust = (brutto - brutto / 1.19).toFixed(2).replace('.', ',');
+    C.steuerhinweis = C.kleinunternehmer === false
+      ? 'Festpreis inklusive 19 % Umsatzsteuer (' + ust + ' €).'
+      : 'Festpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.';
+  }
   $$('[data-cfg]').forEach(function (e) { var k = e.getAttribute('data-cfg'); if (C[k]) e.textContent = C[k]; });
 
   function setStep(n) {
@@ -68,8 +86,14 @@
     if (bad) { bad.focus(); msg(form, '.error', bad.type === 'checkbox' ? 'Bitte setz noch das Häkchen.' : 'Bitte fülle die Pflichtfelder aus.'); }
     return bad;
   }
+  function showNote() {
+    var n = $('[data-demo]'); if (!n) return;
+    if (isDemo(C.formEndpoint)) n.hidden = false;
+    else if (missing(C.formEndpoint)) { n.textContent = 'Dein Mail-Programm hat sich mit allen Angaben geöffnet. Bitte schick die Mail dort noch ab und häng deine Dateien an.'; n.hidden = false; }
+  }
   function send(data) {
     if (isDemo(C.formEndpoint)) return new Promise(function (r) { setTimeout(r, 600); });
+    if (missing(C.formEndpoint)) { mailFallback(data); return Promise.resolve(); }
     return fetch(C.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); });
   }
@@ -92,7 +116,7 @@
         store.set('bestellung-email', data.get('email'));
         $('[data-out=name]').textContent = String(data.get('name')).split(' ')[0];
         $('[data-out=email]').textContent = data.get('email');
-        if (isDemo(C.formEndpoint)) $('[data-demo]').hidden = false;
+        showNote();
         setStep(2); show('sent'); $('[data-state=sent]').focus();
       }).catch(function () {
         btn.disabled = false; lbl.textContent = was;
@@ -107,13 +131,16 @@
     $$('[data-q]').forEach(function (e) { var v = q.get(e.getAttribute('data-q')); if (v) e.textContent = v; });
     if (q.get('nr')) store.set('bestellung-nr', q.get('nr'));
     if (q.get('email')) store.set('bestellung-email', q.get('email'));
-    if (q.get('bezahlt')) { setStep(4); show('paid'); } else setStep(3);
+    var paid = !!q.get('bezahlt');
+    $$('[data-head]').forEach(function (e) { e.hidden = e.getAttribute('data-head') !== (paid ? 'paid' : 'offer'); });
+    if (paid) { setStep(4); show('paid'); } else setStep(3);
 
     pay.addEventListener('submit', function (ev) {
       ev.preventDefault();
       msg(pay, '.error', '');
       if (firstInvalid(pay)) return;
-      if (isDemo(C.stripePaymentLink)) { location.search = '?bezahlt=1'; return; }
+      if (isDemo(C.stripePaymentLink)) { location.search = '?bezahlt=1&demo=1'; return; }
+      if (missing(C.stripePaymentLink)) { msg(pay, '.error', 'Die Online-Zahlung ist gerade noch nicht freigeschaltet. Schreib mir kurz an ' + MAIL + ', dann schicke ich dir den Zahlungslink.'); return; }
       var url = new URL(C.stripePaymentLink);
       if (q.get('nr')) url.searchParams.set('client_reference_id', q.get('nr').replace(/[^\w-]/g, '_'));
       if (q.get('email')) url.searchParams.set('prefilled_email', q.get('email'));
@@ -135,10 +162,38 @@
       var btn = $('button[type=submit]', up), n = udrop.files().length, lbl = $('span', btn); btn.disabled = true; lbl.textContent = 'Wird gesendet …';
       send(data).then(function () {
         udrop.clear(); $('#u-note').value = '';
-        msg(up, '.okmsg', (n === 1 ? '1 Datei' : n + ' Dateien') + ' angekommen. Danke!' + (isDemo(C.formEndpoint) ? ' (Vorschau: nichts verschickt)' : ''));
+        msg(up, '.okmsg', missing(C.formEndpoint) && !demoOk
+          ? 'Dein Mail-Programm hat sich geöffnet. Bitte häng die Dateien dort an und schick die Mail ab.'
+          : (n === 1 ? '1 Datei' : n + ' Dateien') + ' angekommen. Danke!' + (isDemo(C.formEndpoint) ? ' (Vorschau: nichts verschickt)' : ''));
       }).catch(function () {
         msg(up, '.error', 'Das hat nicht geklappt. Versuch es bitte nochmal oder schick die Dateien an filipkramar77@gmail.com.');
       }).then(function () { btn.disabled = false; lbl.textContent = 'Dateien senden'; });
+    });
+  }
+
+  // ---- widerrufen.html (Widerrufsfunktion nach § 356a BGB) ----
+  var wf = $('#widerruf-form');
+  if (wf) {
+    $('#w-mail').value = store.get('bestellung-email');
+    $('#w-nr').value = store.get('bestellung-nr');
+    wf.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      msg(wf, '.error', '');
+      if (firstInvalid(wf)) return;
+      var data = new FormData(wf), zeit = new Date().toLocaleString('de-DE', { dateStyle: 'long', timeStyle: 'short' }) + ' Uhr';
+      data.set('_subject', 'WIDERRUF: ' + data.get('name') + (data.get('bestellung') ? ' (' + data.get('bestellung') + ')' : ''));
+      data.set('erklaerung', 'Hiermit widerrufe ich den von mir geschlossenen Vertrag über die Erstellung einer Website.');
+      data.set('eingegangen', zeit);
+      var btn = $('button[type=submit]', wf), lbl = $('span', btn), was = lbl.textContent; btn.disabled = true; lbl.textContent = 'Wird gesendet …';
+      send(data).then(function () {
+        $('[data-out=zeit]').textContent = zeit;
+        $('[data-out=email]').textContent = data.get('email');
+        showNote();
+        show('sent'); $('[data-state=sent]').focus();
+      }).catch(function () {
+        btn.disabled = false; lbl.textContent = was;
+        msg(wf, '.error', 'Das hat nicht geklappt. Bitte schick deinen Widerruf per Mail an filipkramar77@gmail.com.');
+      });
     });
   }
 })();

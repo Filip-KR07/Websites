@@ -23,3 +23,22 @@ Freigestellte PNGs mit transparentem Hintergrund funktionieren im Hero am besten
 ## Social-Vorschaubild
 
 `img/og-image.png` (1200×630, Text: „Webdesign · für Unternehmen & Selbstständige“, „Websites, gebaut, um sich zu rechnen.“) wird aus `og/og-template.html` gerendert. Nach Änderungen neu exportieren (siehe README im Root).
+
+## Bestellablauf
+
+Seiten: `bestellen.html` (Anfrage mit Dateien), `bezahlen.html` (Angebot + Stripe, danach Dateien nachreichen),
+`widerrufen.html` (Widerrufsfunktion, Pflicht seit 19.06.2026), `agb.html` (AGB, Widerrufsbelehrung, Muster-Formular).
+Alle Einstellungen stehen in `assets/bestellung/config.js`.
+
+1. **Formspree**: Auf formspree.io ein Formular anlegen, als Empfänger deine Mail-Adresse. Den Endpoint
+   (`https://formspree.io/f/xxxxxxx`) in `formEndpoint` eintragen. Datei-Uploads gibt es bei Formspree nur im bezahlten Plan.
+   Ohne Upload-Plan kommen Text und Angaben trotzdem an.
+2. **Stripe**: Payment Link über 499 € anlegen (Produkt „Website-Paket“). Unter „Nach der Zahlung“ die Weiterleitung auf
+   `https://filip-kr07.github.io/Websites/bezahlen.html?bezahlt=1` setzen. Link in `stripePaymentLink` eintragen.
+3. **Steuer**: `kleinunternehmer: true` (Hinweis nach § 19 UStG) oder `false` (499 € inklusive 19 % USt).
+4. **Angebot verschicken**: Link in der Mail an den Kunden:
+   `https://filip-kr07.github.io/Websites/bezahlen.html?kunde=Salon%20Muster&nr=2026-001&email=kunde@example.com`
+5. **Widerruf**: Kommt eine Mail mit Betreff „WIDERRUF“, sofort mit einer Eingangsbestätigung antworten (Inhalt und Zeitpunkt).
+
+Solange Platzhalter drinstehen: lokal bzw. mit `?demo` läuft eine Vorschau, auf der echten Seite gehen Anfragen per
+Mail-Programm raus und der Bezahlknopf sagt, dass die Zahlung noch nicht freigeschaltet ist.
