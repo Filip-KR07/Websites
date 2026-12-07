@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ablauf-Video (Quelle)</title>
+<!-- Quelle für assets/bestellung/ablauf.mp4/.webm. Wird von render.js Bild für Bild aufgenommen.
+     Im Browser öffnen zeigt die Animation in Schleife. Zeit: render(t) mit t in Sekunden (0–10). -->
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 900;src:url(../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;src:url(../../assets/fonts/newsreader-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;src:url(../../assets/fonts/newsreader-latin-opsz-italic.woff2) format('woff2')}
+:root{--paper:#F4EFE6;--sheet:#FBF8F2;--ink:#1B1D1F;--ink-2:#3C3F42;--muted:#6A6660;--faint:#9C968C;--line:#DCD3C3;--line-2:#CBBFAB;
+  --indigo:#1C2550;--kobalt:#2E56C9;--ok:#2E6B46;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:600px;height:450px;overflow:hidden;background:var(--paper)}
+body{font:400 14px/1.4 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;position:relative}
+#film{position:absolute;inset:0}
+
+/* Schritte oben */
+.steps{position:absolute;left:60px;right:60px;top:26px;display:grid;grid-template-columns:repeat(4,1fr)}
+.steps div{display:flex;gap:8px;align-items:baseline;padding-top:12px;font-size:12.5px;font-weight:600;color:var(--faint)}
+.steps i{font:400 20px/1 var(--serif);font-style:normal}
+.steps .on{color:var(--ink)} .steps .on i{color:var(--kobalt)}
+.track{position:absolute;left:60px;right:60px;top:26px;height:1px;background:var(--line-2)}
+.fill{position:absolute;left:0;top:-1px;height:3px;background:var(--kobalt);width:0}
+
+/* Bühne */
+.stage{position:absolute;left:60px;top:88px;width:480px;height:322px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scene{position:absolute;inset:0;padding:26px 30px;opacity:0}
+.kicker{font-size:12px;font-weight:600;color:var(--kobalt)}
+.title{font:400 27px/1.1 var(--serif);letter-spacing:-.02em;margin-top:4px}
+.label{font-size:12px;font-weight:600;margin-top:16px}
+.field{margin-top:6px;height:38px;border:1px solid var(--line-2);border-radius:6px;background:#fff;padding:0 12px;display:flex;align-items:center;font-size:15px}
+.caret{display:inline-block;width:1.5px;height:17px;background:var(--ink);margin-left:1px}
+.btn{position:absolute;left:30px;bottom:26px;height:44px;padding:0 20px;border-radius:6px;background:var(--kobalt);color:#fff;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:10px;transform-origin:center}
+
+/* Mail */
+.inbox{margin-top:16px;border-top:1px solid var(--line)}
+.mail{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);position:relative}
+.mail.old{opacity:.45}
+.av{width:40px;height:40px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.av.grey{background:var(--line-2)}
+.mail b{display:block;font-weight:600;font-size:13.5px}
+.mail div>span{display:block;font-size:13px;color:var(--ink-2)}
+.mail small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.dot{position:absolute;right:0;top:20px;width:8px;height:8px;border-radius:50%;background:var(--kobalt)}
+.pill{position:absolute;right:30px;top:28px;font-size:11.5px;font-weight:600;color:#fff;background:var(--kobalt);border-radius:999px;padding:4px 10px}
+
+/* Angebot */
+.row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-2);padding:10px 0;border-bottom:1px dashed var(--line-2)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:10px;border-top:2px solid var(--ink)}
+.total span{font-weight:600}
+.total strong{font:400 38px/1 var(--serif)}
+.paid{position:absolute;inset:0;border-radius:6px;background:var(--ok);display:flex;align-items:center;justify-content:center;gap:8px;opacity:0}
+
+/* Drive */
+.drive-head{display:flex;align-items:center;gap:10px}
+.drive-head b{font-weight:600;font-size:15px}
+.crumb{font-size:12.5px;color:var(--muted);margin-top:12px}
+.crumb em{font-style:normal;color:var(--ink)}
+.list{margin-top:12px;border-top:1px solid var(--line)}
+.file{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:6px;transform-origin:left center}
+.file .ic{width:38px;height:38px;border-radius:6px;background:#E7ECFA;display:grid;place-items:center}
+.file b{display:block;font-weight:600;font-size:14px}
+.file small{display:block;font-size:12px;color:var(--muted)}
+.new{font-size:11px;font-weight:700;color:var(--kobalt);background:#E7ECFA;border-radius:999px;padding:3px 8px}
+.done{position:absolute;left:30px;right:30px;bottom:24px;font:italic 400 22px/1.2 var(--serif);color:var(--indigo)}
+
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
+.ring{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--kobalt);opacity:0}
+.fade{position:absolute;inset:0;background:var(--paper);opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="film">
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="steps" id="steps">
+    <div><i>1</i>Anfrage</div><div><i>2</i>Angebot</div><div><i>3</i>Bezahlen</div><div><i>4</i>Website</div>
+  </div>
+
+  <div class="stage">
+    <!-- 1 Anfrage -->
+    <section class="scene" id="s1">
+      <p class="kicker">Website bestellen</p>
+      <p class="title">Erzähl kurz, was du machst</p>
+      <p class="label">Name</p>
+      <div class="field"><span id="t1"></span><span class="caret" id="c1"></span></div>
+      <p class="label">Unternehmen</p>
+      <div class="field"><span id="t2"></span><span class="caret" id="c2"></span></div>
+      <div class="btn" id="b1">Angebot anfordern <svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </section>
+
+    <!-- 2 Angebot per Mail -->
+    <section class="scene" id="s2">
+      <p class="kicker">Posteingang</p>
+      <p class="title">Dein Angebot ist da</p>
+      <span class="pill" id="pill">1 neu</span>
+      <div class="inbox">
+        <div class="mail" id="m-new"><span class="av">FK</span><div><b>Filip Kramar</b><span>Dein Angebot: Website für 499 €</span><small>Festpreis, fertig in etwa 7 Tagen</small></div><i class="dot"></i></div>
+        <div class="mail old"><span class="av grey"></span><div><b>Newsletter</b><span>Neuigkeiten aus der Woche</span></div></div>
+      </div>
+      <div class="btn" id="b2">Angebot ansehen <svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </section>
+
+    <!-- 3 Bezahlen -->
+    <section class="scene" id="s3">
+      <p class="kicker">Angebot 2026-014</p>
+      <p class="title">Salon Muster</p>
+      <div style="margin-top:12px">
+        <div class="row"><span>Website mit bis zu fünf Abschnitten</span><span>✓</span></div>
+        <div class="row"><span>Handy, Tablet und Computer</span><span>✓</span></div>
+      </div>
+      <div class="total"><span>Gesamt</span><strong>499 €</strong></div>
+      <div class="btn" id="b3"><span id="b3t">Zahlungspflichtig bestellen</span>
+        <div class="paid" id="paid"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bezahlt</div>
+      </div>
+    </section>
+
+    <!-- 4 Google-Drive-Ordner -->
+    <section class="scene" id="s4">
+      <div class="drive-head">
+        <svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 4a2 2 0 0 1 2-2h6l2.5 3H22a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#1C2550"/></svg>
+        <b>Google Drive</b>
+      </div>
+      <p class="crumb">Für dich freigegeben › <em>Salon Muster – Website</em></p>
+      <div class="list">
+        <div class="file" id="file">
+          <span class="ic"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M2 1h9l5 5v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#fff" stroke="#2E56C9" stroke-width="1.5"/><path d="M11 1v5h5" fill="none" stroke="#2E56C9" stroke-width="1.5"/></svg></span>
+          <div><b>salon-muster-website.zip</b><small>Gerade eben · 2,4 MB</small></div>
+          <span class="new" id="new">Neu</span>
+        </div>
+      </div>
+      <p class="done" id="done">Fertig. Deine Website.</p>
+    </section>
+  </div>
+
+  <div class="ring" id="ring"></div>
+  <svg class="cursor" id="cursor" viewBox="0 0 22 22"><path d="M3 2l14 8.2-6.3 1.4L7.6 18z" fill="#1B1D1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <div class="fade" id="fade"></div>
+</div>
+
+<script>
+const D = 10; // Sekunden
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const outC = x => 1 - Math.pow(1 - x, 3);
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const seg = (t, a, b, e = outC) => e(clamp((t - a) / (b - a)));
+const mix = (a, b, p) => a + (b - a) * p;
+
+// Szenen: [Start, Ende]
+const S = { s1: [0, 2.5], s2: [2.5, 5.0], s3: [5.0, 7.5], s4: [7.5, 10.4] };
+function sceneOpacity(t, [a, b]) {
+  const inn = a === 0 ? 1 : seg(t, a, a + .35);
+  const out = 1 - seg(t, b - .05, b + .3);
+  return Math.min(inn, out);
+}
+
+// Mauszeiger: [Zeit, x, y]
+const PATH = [[0, 470, 420], [.3, 300, 230], [1.65, 300, 230], [2.0, 170, 382], [2.6, 170, 382],
+  [3.6, 330, 330], [4.25, 160, 382], [5.2, 160, 382], [6.15, 200, 382], [7.6, 200, 382],
+  [8.45, 360, 300], [9.0, 330, 214], [10, 330, 214]];
+function cursorAt(t) {
+  for (let i = 0; i < PATH.length - 1; i++) {
+    const [ta, xa, ya] = PATH[i], [tb, xb, yb] = PATH[i + 1];
+    if (t <= tb) { const p = inOut(clamp((t - ta) / (tb - ta))); return [mix(xa, xb, p), mix(ya, yb, p)]; }
+  }
+  const l = PATH[PATH.length - 1]; return [l[1], l[2]];
+}
+const CLICKS = [2.05, 4.35, 6.25];
+const press = (t, at) => { const d = t - at; return d < 0 || d > .25 ? 0 : Math.sin(d / .25 * Math.PI); };
+
+function type(el, text, t, a, b) {
+  const n = Math.round(clamp((t - a) / (b - a)) * text.length);
+  el.textContent = text.slice(0, n);
+}
+
+function render(t) {
+  // Szenen
+  for (const k in S) {
+    const o = sceneOpacity(t, S[k]);
+    const el = $(k);
+    el.style.opacity = o;
+    const enter = 1 - seg(t, S[k][0], S[k][0] + .45);
+    el.style.transform = `translateY(${(S[k][0] === 0 ? 0 : enter * 14) - seg(t, S[k][1] - .05, S[k][1] + .3) * 10}px)`;
+  }
+  // Schritte
+  const idx = t < 2.5 ? 0 : t < 5 ? 1 : t < 7.5 ? 2 : 3;
+  [...$('steps').children].forEach((d, i) => d.className = i <= idx ? 'on' : '');
+  const fillTo = (i, a) => mix(i * 25, (i + 1) * 25, seg(t, a, a + .5));
+  $('fill').style.width = (t < 2.5 ? fillTo(0, 0) : t < 5 ? fillTo(1, 2.5) : t < 7.5 ? fillTo(2, 5) : fillTo(3, 7.5)) + '%';
+
+  // 1: Tippen
+  type($('t1'), 'Anna Muster', t, .35, 1.0);
+  type($('t2'), 'Salon Muster', t, 1.05, 1.65);
+  const blink = Math.floor(t * 2.4) % 2 === 0 ? 1 : 0;
+  $('c1').style.opacity = t < 1.02 ? blink : 0;
+  $('c2').style.opacity = t >= 1.02 && t < 1.9 ? blink : 0;
+  $('b1').style.transform = `scale(${1 - press(t, CLICKS[0]) * .04})`;
+
+  // 2: Mail kommt rein
+  const m = seg(t, 2.8, 3.25);
+  $('m-new').style.opacity = m;
+  $('m-new').style.transform = `translateY(${(1 - m) * -16}px)`;
+  const pill = seg(t, 3.1, 3.4);
+  $('pill').style.opacity = pill;
+  $('pill').style.transform = `scale(${mix(.85, 1, pill)})`;
+  $('b2').style.transform = `scale(${1 - press(t, CLICKS[1]) * .04})`;
+
+  // 3: Bezahlen
+  $('b3').style.transform = `scale(${1 - press(t, CLICKS[2]) * .04})`;
+  const pd = seg(t, 6.45, 6.8);
+  $('paid').style.opacity = pd;
+  $('b3t').style.opacity = 1 - pd;
+
+  // 4: Datei erscheint
+  const f = seg(t, 8.0, 8.45);
+  $('file').style.opacity = f;
+  $('file').style.transform = `translateY(${(1 - f) * 10}px) scale(${mix(.97, 1, f)})`;
+  const hov = seg(t, 8.95, 9.15);
+  $('file').style.background = `rgba(46,86,201,${.07 * hov})`;
+  $('new').style.opacity = seg(t, 8.35, 8.6);
+  const dn = seg(t, 8.7, 9.1);
+  $('done').style.opacity = dn;
+  $('done').style.transform = `translateY(${(1 - dn) * 8}px)`;
+
+  // Mauszeiger und Klickring
+  const [x, y] = cursorAt(t);
+  $('cursor').style.transform = `translate(${x}px,${y}px)`;
+  const r = CLICKS.map(c => clamp((t - c) / .4)).find(p => p > 0 && p < 1) || 0;
+  $('ring').style.left = x + 3 + 'px'; $('ring').style.top = y + 3 + 'px';
+  $('ring').style.opacity = r ? (1 - r) * .8 : 0;
+  $('ring').style.transform = `scale(${mix(.5, 1.3, r)})`;
+
+  // Ende: sanft ausblenden, damit die Schleife weich neu startet
+  $('fade').style.opacity = Math.max(seg(t, 9.65, 10, x => x), 1 - seg(t, 0, .3, x => x));
+}
+window.render = render;
+window.DURATION = D;
+
+if (!/[?&]capture/.test(location.search)) {
+  const t0 = performance.now();
+  (function loop(now) { render(((now - t0) / 1000) % D); requestAnimationFrame(loop); })(t0);
+} else render(0);
+</script>
+</body>
+</html>

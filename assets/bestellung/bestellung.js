@@ -98,6 +98,12 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); });
   }
 
+  // Ablauf-Video: bei "weniger Bewegung" nicht von selbst abspielen, sondern mit Steuerung anbieten
+  var clip = $('.clip video');
+  if (clip && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    clip.removeAttribute('autoplay'); clip.pause(); clip.controls = true;
+  }
+
   // ---- bestellen.html ----
   var form = $('#order-form');
   if (form) {
