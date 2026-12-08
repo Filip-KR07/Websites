@@ -43,7 +43,7 @@ datenschutz.html      Datenschutzerklärung (Platzhalter)
 style.css             Design-Tokens, alle Sections, Legal-Layout
 main.js               Preloader, Smooth-Scroll, Menü, Scroll-Animationen
 assets/vendor/        gsap.min.js, ScrollTrigger.min.js, lenis.min.js
-assets/fonts/         Cormorant Garamond + Inter (woff2)
+assets/fonts/         Newsreader + Schibsted Grotesk (woff2)
 assets/img/art/       SVG-Grafiken: Büste, Kapitell, Lorbeer, Marmor-Fragmente
 assets/img/placeholders/  Platzhalter-Bilder, bis eigene Fotos da sind
 assets/img/portrait/  ← eigene Portraits

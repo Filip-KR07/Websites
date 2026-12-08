@@ -37,8 +37,8 @@ def head(title, desc, canonical, root):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="{root}assets/fonts/cormorant-garamond-400-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="{root}assets/fonts/inter-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{root}assets/fonts/newsreader-latin-opsz-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{root}assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" crossorigin>
 <link rel="stylesheet" href="{root}style.css">
 <link rel="stylesheet" href="{root}assets/projekte.css">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
