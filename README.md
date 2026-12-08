@@ -37,7 +37,9 @@ Alternativ funktioniert jeder statische Host (GitHub Pages, Netlify, klassisches
 ## Struktur
 
 ```
-index.html            Startseite (One-Pager)
+index.html            Startseite = Bestellseite (Anfrage, Video, Slideshow)
+ueber-mich.html       persoenliche Seite (noch nicht verlinkt, noindex)
+bestellen.html        leitet auf die Startseite weiter
 impressum.html        Impressum (Platzhalter)
 datenschutz.html      Datenschutzerklärung (Platzhalter)
 style.css             Design-Tokens, alle Sections, Legal-Layout
