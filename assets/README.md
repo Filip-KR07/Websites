@@ -34,10 +34,10 @@ Alle Einstellungen stehen in `assets/bestellung/config.js`.
    (`https://formspree.io/f/xxxxxxx`) in `formEndpoint` eintragen. Datei-Uploads gibt es bei Formspree nur im bezahlten Plan.
    Ohne Upload-Plan kommen Text und Angaben trotzdem an.
 2. **Stripe**: Payment Link über 499 € anlegen (Produkt „Website-Paket“). Unter „Nach der Zahlung“ die Weiterleitung auf
-   `https://filip-kr07.github.io/Websites/bezahlen.html?bezahlt=1` setzen. Link in `stripePaymentLink` eintragen.
+   `https://kramar-studio.de/bezahlen.html?bezahlt=1` setzen. Link in `stripePaymentLink` eintragen.
 3. **Steuer**: `kleinunternehmer: true` (Hinweis nach § 19 UStG) oder `false` (499 € inklusive 19 % USt).
 4. **Angebot verschicken**: Link in der Mail an den Kunden:
-   `https://filip-kr07.github.io/Websites/bezahlen.html?kunde=Salon%20Muster&nr=2026-001&email=kunde@example.com`
+   `https://kramar-studio.de/bezahlen.html?kunde=Salon%20Muster&nr=2026-001&email=kunde@example.com`
 5. **Widerruf**: Kommt eine Mail mit Betreff „WIDERRUF“, sofort mit einer Eingangsbestätigung antworten (Inhalt und Zeitpunkt).
 
 Solange Platzhalter drinstehen: lokal bzw. mit `?demo` läuft eine Vorschau, auf der echten Seite gehen Anfragen per

@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, 'projekte', 'projekte.json'), encoding='utf-8'))
-DOMAIN = 'https://filipkramar.de'
+DOMAIN = 'https://kramar-studio.de'
 GROUPS = {'handwerk': 'Handwerk & Bau', 'gesundheit': 'Gesundheit', 'beauty': 'Beauty', 'sport': 'Sport & Wohlbefinden',
           'gastro': 'Gastronomie & Hotel', 'beratung': 'Beratung', 'mobil': 'Mobilität', 'kreativ': 'Kreativ & Handel'}
 KINDS = {'demo': 'Demo-Betrieb, erfunden', 'entwurf': 'Entwurf ohne Auftrag'}

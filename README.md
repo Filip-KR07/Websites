@@ -1,4 +1,4 @@
-# filipkramar.de
+# kramar-studio.de
 
 Persönliche Website von Filip Kramar. Statische One-Page ohne Build-Schritt:
 `index.html` + `style.css` + `main.js`, Animationen mit GSAP/ScrollTrigger/Lenis
@@ -23,7 +23,7 @@ Animationen testweise abschalten: `http://127.0.0.1:8080/?motion=off`
 grep -n "PLATZHALTER" index.html impressum.html datenschutz.html sitemap.xml robots.txt
 ```
 
-4. Domain: `filipkramar.de` ist in `index.html`, `sitemap.xml`, `robots.txt`, `impressum.html`, `datenschutz.html` und `assets/og/og-template.html` eingetragen. Bei anderer Domain dort ersetzen.
+4. Domain: `kramar-studio.de` ist in `index.html`, `sitemap.xml`, `robots.txt`, `impressum.html`, `datenschutz.html` und `assets/og/og-template.html` eingetragen. Bei anderer Domain dort ersetzen.
 
 ## Deploy (Vercel)
 
