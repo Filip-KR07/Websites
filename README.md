@@ -1,4 +1,4 @@
-# filipkramar.de
+# kramar-studio.de
 
 Persönliche Website von Filip Kramar. Statische One-Page ohne Build-Schritt:
 `index.html` + `style.css` + `main.js`, Animationen mit GSAP/ScrollTrigger/Lenis
@@ -23,7 +23,7 @@ Animationen testweise abschalten: `http://127.0.0.1:8080/?motion=off`
 grep -n "PLATZHALTER" index.html impressum.html datenschutz.html sitemap.xml robots.txt
 ```
 
-4. Domain: `filipkramar.de` ist in `index.html`, `sitemap.xml`, `robots.txt`, `impressum.html`, `datenschutz.html` und `assets/og/og-template.html` eingetragen. Bei anderer Domain dort ersetzen.
+4. Domain: `kramar-studio.de` ist in `index.html`, `sitemap.xml`, `robots.txt`, `impressum.html`, `datenschutz.html` und `assets/og/og-template.html` eingetragen. Bei anderer Domain dort ersetzen.
 
 ## Deploy (Vercel)
 
@@ -37,13 +37,15 @@ Alternativ funktioniert jeder statische Host (GitHub Pages, Netlify, klassisches
 ## Struktur
 
 ```
-index.html            Startseite (One-Pager)
+index.html            Startseite = Bestellseite (Anfrage, Video, Slideshow)
+ueber-mich.html       persoenliche Seite (noch nicht verlinkt, noindex)
+bestellen.html        leitet auf die Startseite weiter
 impressum.html        Impressum (Platzhalter)
 datenschutz.html      Datenschutzerklärung (Platzhalter)
 style.css             Design-Tokens, alle Sections, Legal-Layout
 main.js               Preloader, Smooth-Scroll, Menü, Scroll-Animationen
 assets/vendor/        gsap.min.js, ScrollTrigger.min.js, lenis.min.js
-assets/fonts/         Cormorant Garamond + Inter (woff2)
+assets/fonts/         Newsreader + Schibsted Grotesk (woff2)
 assets/img/art/       SVG-Grafiken: Büste, Kapitell, Lorbeer, Marmor-Fragmente
 assets/img/placeholders/  Platzhalter-Bilder, bis eigene Fotos da sind
 assets/img/portrait/  ← eigene Portraits

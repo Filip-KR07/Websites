@@ -11,7 +11,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, 'projekte', 'projekte.json'), encoding='utf-8'))
-DOMAIN = 'https://filipkramar.de'
+DOMAIN = 'https://kramar-studio.de'
 GROUPS = {'handwerk': 'Handwerk & Bau', 'gesundheit': 'Gesundheit', 'beauty': 'Beauty', 'sport': 'Sport & Wohlbefinden',
           'gastro': 'Gastronomie & Hotel', 'beratung': 'Beratung', 'mobil': 'Mobilität', 'kreativ': 'Kreativ & Handel'}
 KINDS = {'demo': 'Demo-Betrieb, erfunden', 'entwurf': 'Entwurf ohne Auftrag'}
@@ -37,8 +37,6 @@ def head(title, desc, canonical, root):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="{root}assets/fonts/cormorant-garamond-400-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="{root}assets/fonts/inter-400-latin.woff2" crossorigin>
 <link rel="stylesheet" href="{root}style.css">
 <link rel="stylesheet" href="{root}assets/projekte.css">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
@@ -49,7 +47,7 @@ def head(title, desc, canonical, root):
   <a class="nav__brand" href="{root}">Filip <em>Kramar</em></a>
   <nav class="cs-nav__links" aria-label="Seiten">
     <a href="{root}projekte.html"{' aria-current="page"' if root == './' else ''}>Case Studies</a>
-    <a class="btn btn--ink cs-nav__cta" href="{root}#kontakt"><span>Projekt anfragen</span></a>
+    <a class="btn btn--ink cs-nav__cta" href="{root}#anfrage"><span>Projekt anfragen</span></a>
   </nav>
 </header>
 '''
@@ -153,7 +151,7 @@ def index_page():
       <p class="eyebrow eyebrow--light">Dein Betrieb</p>
       <h2 class="cs-cta__title">So eine Seite <em>für dich?</em></h2>
       <p class="cs-cta__lead">Such dir die Richtung aus, die zu deinem Betrieb passt, und schreib mir kurz, was du anbietest. Du bekommst eine ehrliche Einschätzung, was eine Website kostet und was sie dir bringen kann.</p>
-      <a class="btn btn--big" href="{root}#kontakt"><span>Projekt anfragen</span></a>
+      <a class="btn btn--big" href="{root}#anfrage"><span>Projekt anfragen</span></a>
     </div>
   </section>
 </main>
@@ -267,7 +265,7 @@ def case_page(o, i):
       <p class="eyebrow eyebrow--light">Dein Betrieb</p>
       <h2 class="cs-cta__title">So eine Seite <em>für dich?</em></h2>
       <p class="cs-cta__lead">Schreib mir kurz, was du anbietest und was deine Website leisten soll. Du bekommst eine ehrliche Einschätzung, was sie kostet und was sie dir bringen kann.</p>
-      <a class="btn btn--big" href="{root}#kontakt"><span>Projekt anfragen</span></a>
+      <a class="btn btn--big" href="{root}#anfrage"><span>Projekt anfragen</span></a>
     </div>
   </section>
 

@@ -1,4 +1,4 @@
-/* filipkramar.de — main.js
+/* kramar-studio.de — main.js
    Progressive Enhancement: Ohne GSAP/Lenis oder bei "prefers-reduced-motion" ist die Seite
    vollständig sichtbar und nutzbar. Module in fester Reihenfolge, eine IIFE, einziges Global ist window.FK fuer die FX-Module (assets/fx). */
 (() => {

@@ -111,4 +111,4 @@ Details (Dateinamen, Ablage) in `assets/README.md`.
 
 ## Domain
 
-`filipkramar.de` steht in `index.html` (Canonical und Vorschau), `sitemap.xml`, `robots.txt`, beiden Rechtsseiten und `assets/og/og-template.html`. Bei anderer Adresse überall ersetzen.
+`kramar-studio.de` steht in `index.html` (Canonical und Vorschau), `sitemap.xml`, `robots.txt`, beiden Rechtsseiten und `assets/og/og-template.html`. Bei anderer Adresse überall ersetzen.
