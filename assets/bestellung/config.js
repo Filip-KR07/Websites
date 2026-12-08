@@ -17,5 +17,5 @@ window.BESTELLUNG = {
 
   preis: "499 €",
   lieferzeit: "7 Tagen",
-  antwortzeit: "3 Tagen"
+  antwortzeit: "24 Stunden"
 };
