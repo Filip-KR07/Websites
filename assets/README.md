@@ -26,9 +26,9 @@ Freigestellte PNGs mit transparentem Hintergrund funktionieren im Hero am besten
 
 ## Bestellablauf
 
-Seiten: `bestellen.html` (Anfrage mit Dateien), `bezahlen.html` (Angebot + Stripe, danach Dateien nachreichen),
+Seiten: `index.html` (Anfrage, Abschnitt „Angebot anfordern“), `bezahlen.html` (Angebot + Stripe, danach Nachricht senden),
 `widerrufen.html` (Widerrufsfunktion, Pflicht seit 19.06.2026), `agb.html` (AGB, Widerrufsbelehrung, Muster-Formular).
-Alle Einstellungen stehen in `assets/bestellung/config.js`.
+Alle Einstellungen stehen in `assets/site/config.js`.
 
 1. **Formspree**: Auf formspree.io ein Formular anlegen, als Empfänger deine Mail-Adresse. Den Endpoint
    (`https://formspree.io/f/xxxxxxx`) in `formEndpoint` eintragen. Datei-Uploads gibt es bei Formspree nur im bezahlten Plan.
