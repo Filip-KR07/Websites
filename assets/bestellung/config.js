@@ -9,7 +9,7 @@ window.BESTELLUNG = {
   // 2. Stripe: Payment Link über 499 € anlegen, URL hier eintragen.
   //    In Stripe als Weiterleitung nach der Zahlung eintragen:
   //    https://filip-kr07.github.io/Websites/bezahlen.html?bezahlt=1
-  stripePaymentLink: "https://buy.stripe.com/PLATZHALTER",
+  stripePaymentLink: "https://buy.stripe.com/14A6oJd4s7pZ3xpb5UfIs00",
 
   // 3. Umsatzsteuer: true = Kleinunternehmer nach § 19 UStG (keine USt auf der Rechnung).
   //    false = 499 € sind Endpreis inklusive 19 % USt; der Hinweis passt sich automatisch an.
