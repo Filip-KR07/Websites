@@ -209,11 +209,7 @@
     { kind: 'Demo · fiktiver Betrieb', name: 'Lichtwerk – Elektro & Solar', url: 'lichtwerk-solar.de', slug: 'lichtwerk-elektro', alt: 'Lichtwerk', live: 'beispiele/lichtwerk-elektro/index.html',
       text: 'Ein animiertes Haus zeigt, wie Sonnenstrom zu Speicher und Wallbox fließt. Der Solar-Rechner schätzt Ersparnis und Amortisation live beim Schieben.', tags: ['Solar-Rechner', 'Animierte Grafik', '24/7 Notdienst'] },
     { kind: 'Demo · fiktiver Betrieb', name: 'FIRSTWERK – Dach & Holzbau', url: 'firstwerk-dach.de', slug: 'firstwerk-dach', alt: 'FIRSTWERK',
-      text: 'Harter Rasterlook wie eine Bauzeichnung, dazu ein Dach-Check in 60 Sekunden und ein Notdienst-Hinweis für Sturmnächte.', tags: ['Rasterlook', 'Dach-Check', 'Sturm-Notdienst'] },
-    { kind: 'Entwurf · Café', name: 'Jeff’s Cakes', url: 'jeffs-cakes.de', slug: 'jeffs-cakes', alt: 'Jeff’s Cakes',
-      text: 'Die Kuchenkarte als Plattenhülle: Die Sorten stehen als Setlist auf der Seite, bestellt wird direkt per E-Mail.', tags: ['Setlist statt Kuchenkarte', 'Bestellung per E-Mail', 'Fürs Handy gebaut'] },
-    { kind: 'Entwurf · Café & Deli', name: 'Paledo – Café & Deli', url: 'paledo-hamburg.de', slug: 'paledo-hamburg', alt: 'Paledo',
-      text: 'Zweisprachige Café-Seite in Creme und Espresso-Braun, mit Bowl-Baukasten und Anzeige, ob gerade geöffnet ist.', tags: ['Deutsch und Englisch', 'Bowl-Baukasten', 'Öffnungsstatus live'] }
+      text: 'Harter Rasterlook wie eine Bauzeichnung, dazu ein Dach-Check in 60 Sekunden und ein Notdienst-Hinweis für Sturmnächte.', tags: ['Rasterlook', 'Dach-Check', 'Sturm-Notdienst'] }
   ];
   var work = $('[data-work]');
   if (work) {
