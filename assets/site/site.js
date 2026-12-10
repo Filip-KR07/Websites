@@ -76,49 +76,77 @@
     ins.forEach(function (el) { revealObs.observe(el); });
   } else ins.forEach(function (el) { el.classList.add('is-in'); });
 
-  /* ---------- Hero: Website baut sich auf und wechselt die Branche ---------- */
-  var THEMES = [
-    { url: 'cafe-morgenrot.de', brand: 'Morgenrot', navbtn: 'Reservieren', kicker: 'Café & Rösterei · Seevetal', title: 'Frisch geröstet. Jeden Morgen.', text: 'Specialty Coffee, hausgemachte Kuchen und ein Platz am Fenster – mitten in Seevetal.', cta: 'Tisch reservieren', ghost: 'Speisekarte', c1: 'Frühstück', c2: 'Kuchen', c3: 'Bohnen',
-      bg: '#fbf5ee', ink: '#2b1a12', acc: '#d9622b', soft: '#f3e3d3', deep: '#7a2e14', r: '50%' },
-    { url: 'tischlerei-holm.de', brand: 'Holm', navbtn: 'Anfragen', kicker: 'Tischlerei · Meisterbetrieb', title: 'Möbel nach Maß. Gebaut für Jahrzehnte.', text: 'Küchen, Einbauschränke und Treppen aus massivem Holz – geplant und gefertigt in der eigenen Werkstatt.', cta: 'Beratung anfragen', ghost: 'Referenzen', c1: 'Küchen', c2: 'Schränke', c3: 'Treppen',
-      bg: '#eef1ea', ink: '#18271d', acc: '#2f6b45', soft: '#dbe3d3', deep: '#5c7a4a', r: '18%' },
-    { url: 'physio-elbufer.de', brand: 'Elbufer', navbtn: 'Termin', kicker: 'Physiotherapie · Hamburg', title: 'Wieder schmerzfrei bewegen.', text: 'Krankengymnastik, manuelle Therapie und Training – mit Zeit für dich und kurzen Wartezeiten.', cta: 'Termin buchen', ghost: 'Leistungen', c1: 'Therapie', c2: 'Training', c3: 'Team',
-      bg: '#f1f6fb', ink: '#0f2338', acc: '#1f7ae0', soft: '#dbe8f6', deep: '#5a8fc4', r: '50%' }
+  /* ---------- Hero: echte Beispiel-Websites wechseln sich im Browser ab ---------- */
+  var HERO = [
+    { slug: 'physio-elbufer', url: 'physio-elbufer.de', name: 'Physio Elbufer' },
+    { slug: 'klinge-barbershop', url: 'klinge-barbershop.de', name: 'KLINGE Barbershop' },
+    { slug: 'lichtwerk-elektro', url: 'lichtwerk-solar.de', name: 'Lichtwerk' }
   ];
-  var mock = $('[data-mock]'), phone = $('.phone');
-  if (mock) {
-    var ti = 0, swapTimer;
-    var apply = function (t) {
-      [mock, phone].forEach(function (box) {
-        if (!box) return;
-        box.style.setProperty('--m-bg', t.bg); box.style.setProperty('--m-ink', t.ink);
-        box.style.setProperty('--m-acc', t.acc); box.style.setProperty('--m-soft', t.soft); box.style.setProperty('--m-deep', t.deep);
-        $$('[data-m]', box).forEach(function (e) { var k = e.getAttribute('data-m'); if (t[k]) e.textContent = t[k]; });
-        $$('.a1', box).forEach(function (e) { e.style.borderRadius = t.r; });
+  var mock = $('[data-mock]'), phone = $('.phone'), hsw = $('[data-hswitch]');
+  if (mock && hsw) {
+    var HDUR = 7000, hi = 0, hTimer, hVisible = true, built = false;
+    var views = [{ el: $('.mock__view', mock), src: function (h) { return 'assets/site/hero/' + h.slug + '.webp'; }, w: 1600, h: 1900 },
+                 { el: phone && $('.phone__in', phone), src: function (h) { return 'assets/site/beispiel/' + h.slug + '-mobil.webp'; }, w: 480, h: 3600 }];
+    var hb = $$('.hswitch__b', hsw), hLive = $('.hswitch__live', hsw), hUrl = $('[data-m=url]', mock);
+    // die weiteren Bilder erst nach dem ersten Laden holen, damit der Start schnell bleibt
+    var build = function () {
+      if (built) return; built = true;
+      views.forEach(function (v) {
+        if (!v.el) return;
+        HERO.forEach(function (h, j) {
+          if (j === 0) return;
+          var img = doc.createElement('img');
+          img.className = 'shot'; img.alt = ''; img.decoding = 'async'; img.width = v.w; img.height = v.h; img.src = v.src(h);
+          v.el.appendChild(img);
+        });
       });
-      if (phone) $('.phone__in', phone).style.background = 'var(--m-bg)';
     };
-    var next = function () {
-      ti = (ti + 1) % THEMES.length;
-      mock.classList.add('is-swap'); if (phone) phone.classList.add('is-swap');
-      setTimeout(function () {
-        apply(THEMES[ti]);
-        mock.classList.remove('is-swap'); if (phone) phone.classList.remove('is-swap');
-      }, 380);
+    var swap = function (i) {
+      views.forEach(function (v) {
+        if (!v.el) return;
+        var shots = $$('.shot', v.el), old = shots[hi], nu = shots[i];
+        shots.forEach(function (x) { if (x !== old && x.classList.contains('was-on')) { x.classList.remove('was-on'); x.style.transform = ''; } });
+        // das alte Bild bleibt genau dort stehen, wo es gerade ist, während das neue darüberfährt
+        old.style.transform = getComputedStyle(old).transform;
+        old.classList.remove('is-on'); old.classList.add('was-on');
+        nu.style.transform = ''; nu.classList.remove('was-on'); nu.classList.add('is-on');
+        setTimeout(function () { if (!old.classList.contains('is-on')) { old.classList.remove('was-on'); old.style.transform = ''; } }, 1300);
+      });
+      hi = i;
+      var h = HERO[i];
+      hUrl.textContent = h.url;
+      hLive.href = 'beispiele/' + h.slug + '/index.html';
+      hLive.setAttribute('aria-label', 'Live-Demo von ' + h.name + ' in neuem Tab öffnen');
+      restartHero();
     };
-    apply(THEMES[0]);
-    setTimeout(function () { mock.classList.add('is-live'); }, reduce ? 0 : 2100);
-    if (!reduce) {
-      var startCycle = function () { clearInterval(swapTimer); swapTimer = setInterval(next, 6500); };
-      setTimeout(startCycle, 2100);
-      // nur wechseln, wenn sichtbar
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (en) { if (en.isIntersecting) { if (mock.classList.contains('is-live')) startCycle(); } else clearInterval(swapTimer); });
-        }).observe(mock);
-      }
-      doc.addEventListener('visibilitychange', function () { if (doc.hidden) clearInterval(swapTimer); else if (mock.classList.contains('is-live')) startCycle(); });
+    var showHero = function (i) {
+      build();
+      i = (i + HERO.length) % HERO.length;
+      if (i === hi) { restartHero(); return; }
+      var target = $$('.shot', views[0].el)[i];
+      if (!target || (target.complete && target.naturalWidth)) { swap(i); return; }
+      var done = false, go = function () { if (!done) { done = true; swap(i); } };
+      if (target.decode) target.decode().then(go, go); else target.addEventListener('load', go);
+      setTimeout(go, 2500);
+    };
+    var restartHero = function () {
+      clearTimeout(hTimer);
+      hb.forEach(function (b, j) {
+        b.setAttribute('aria-pressed', String(j === hi));
+        var bar = $('i', b); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      });
+      var paused = reduce || !hVisible || doc.hidden;
+      hsw.classList.toggle('is-paused', paused);
+      if (!paused) hTimer = setTimeout(function () { showHero(hi + 1); }, HDUR);
+    };
+    hsw.style.setProperty('--dur', HDUR / 1000 + 's');
+    hb.forEach(function (b, j) { b.addEventListener('click', function () { showHero(j); }); });
+    if (doc.readyState === 'complete') build(); else window.addEventListener('load', function () { setTimeout(build, 200); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { hVisible = es[0].isIntersecting; restartHero(); }, { threshold: 0.25 }).observe(mock);
     }
+    doc.addEventListener('visibilitychange', restartHero);
+    restartHero();
   }
 
   /* ---------- Scroll-gesteuerte Effekte ---------- */
