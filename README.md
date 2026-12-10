@@ -21,6 +21,7 @@ agb.html            AGB, Widerrufsbelehrung, Muster-Widerrufsformular
 widerrufen.html     Widerrufsfunktion („Vertrag widerrufen“, § 356a BGB)
 bezahlen.html       Angebot ansehen und über Stripe bezahlen (Link aus der Angebots-Mail)
 assets/site/        site.css, site.js, config.js, Schriften, Beispiel-Screenshots, og.png
+beispiele/          Live-Demos (Physio, Barbershop, Elektro & Solar), je eine Seite mit eigenen Schriften
 ```
 
 ## Einstellungen

@@ -202,6 +202,12 @@
 
   /* ---------- Beispielprojekte ---------- */
   var WORK = [
+    { kind: 'Demo · fiktiver Betrieb', name: 'Physio Elbufer', url: 'physio-elbufer.de', slug: 'physio-elbufer', alt: 'Physio Elbufer', live: 'beispiele/physio-elbufer/index.html',
+      text: 'Ruhige Praxisseite in Tiefblau und Koralle. Ein Klick auf die schmerzende Stelle zeigt passende Behandlungen und füllt gleich die Terminanfrage aus.', tags: ['Beschwerden-Finder', 'Öffnungsstatus live', 'Wellen-Animation'] },
+    { kind: 'Demo · fiktiver Betrieb', name: 'KLINGE Barbershop', url: 'klinge-barbershop.de', slug: 'klinge-barbershop', alt: 'KLINGE Barbershop', live: 'beispiele/klinge-barbershop/index.html',
+      text: 'Riesige Schrift, eine drehende Barber-Säule und eine Buchung in drei Klicks: Service, Barber, Uhrzeit, mit Preis und Zusammenfassung daneben.', tags: ['Online-Buchung', 'Animierte Preisliste', 'Barber-Säule'] },
+    { kind: 'Demo · fiktiver Betrieb', name: 'Lichtwerk – Elektro & Solar', url: 'lichtwerk-solar.de', slug: 'lichtwerk-elektro', alt: 'Lichtwerk', live: 'beispiele/lichtwerk-elektro/index.html',
+      text: 'Ein animiertes Haus zeigt, wie Sonnenstrom zu Speicher und Wallbox fließt. Der Solar-Rechner schätzt Ersparnis und Amortisation live beim Schieben.', tags: ['Solar-Rechner', 'Animierte Grafik', '24/7 Notdienst'] },
     { kind: 'Demo · fiktiver Betrieb', name: 'FIRSTWERK – Dach & Holzbau', url: 'firstwerk-dach.de', slug: 'firstwerk-dach', alt: 'FIRSTWERK',
       text: 'Harter Rasterlook wie eine Bauzeichnung, dazu ein Dach-Check in 60 Sekunden und ein Notdienst-Hinweis für Sturmnächte.', tags: ['Rasterlook', 'Dach-Check', 'Sturm-Notdienst'] },
     { kind: 'Entwurf · Café', name: 'Jeff’s Cakes', url: 'jeffs-cakes.de', slug: 'jeffs-cakes', alt: 'Jeff’s Cakes',
@@ -224,9 +230,17 @@
         var bar = $('.work__bar', t); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
       });
       if (focus) tabs[cur].focus();
+      // Auf dem Handy liegt die Tab-Leiste quer: aktiven Tab ins Bild schieben, ohne die Seite zu bewegen
+      var tl = tabs[cur].parentNode;
+      if (tl.scrollWidth > tl.clientWidth + 2) {
+        var dx = tabs[cur].getBoundingClientRect().left - tl.getBoundingClientRect().left - 16;
+        tl.scrollTo({ left: tl.scrollLeft + dx, behavior: reduce ? 'auto' : 'smooth' });
+      }
       info.classList.add('is-out'); wstage.classList.add('is-out');
       setTimeout(function () {
         setW('kind', w.kind); setW('name', w.name); setW('text', w.text); setW('url', w.url);
+        var lv = $('[data-w=live]', work);
+        if (lv) { lv.hidden = !w.live; if (w.live) { lv.href = w.live; lv.setAttribute('aria-label', 'Live-Demo von ' + w.alt + ' in neuem Tab ansehen'); } }
         var tl = $('[data-w=tags]', work); tl.innerHTML = '';
         w.tags.forEach(function (t) { var li = doc.createElement('li'); li.textContent = t; tl.appendChild(li); });
         var d = $('[data-w=desk]', work), m = $('[data-w=mob]', work);

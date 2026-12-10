@@ -1,6 +1,7 @@
 name: GitHub Pages (kramar-studio.de, nur Bestellseite)
 
 # Online ist vorerst NUR die Bestellseite mit Bestellablauf und Pflichtseiten.
+# Dazu kommen die Live-Demos aus beispiele/, auf die der Beispiel-Bereich verlinkt.
 # Persoenliche Seite (ueber-mich.html), Case Studies (projekte/) und Demos bleiben im Repo fuer spaeter.
 # Spaeter wieder alles veroeffentlichen: tools/build-site.py (Website + Demos) verwenden.
 
@@ -32,6 +33,7 @@ jobs:
           cp index.html bestellen.html bezahlen.html widerrufen.html impressum.html datenschutz.html agb.html \
              favicon.svg CNAME robots.txt sitemap.xml _site/
           cp -r assets/site _site/assets/
+          cp -r beispiele _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
