@@ -1,7 +1,8 @@
-name: GitHub Pages (kramar-studio.de, nur Bestellseite)
+name: GitHub Pages (kramar-studio.de, Bestellseite + Kundenentwurf)
 
 # Online ist vorerst NUR die Bestellseite mit Bestellablauf und Pflichtseiten.
 # Persoenliche Seite (ueber-mich.html), Case Studies (projekte/) und Demos bleiben im Repo fuer spaeter.
+# Dazu kommt der Kundenentwurf unter kramar-studio.de/bmw-gmbh/ (noindex, nur per Link erreichbar).
 # Spaeter wieder alles veroeffentlichen: tools/build-site.py (Website + Demos) verwenden.
 
 on:
@@ -32,6 +33,11 @@ jobs:
           cp index.html bestellen.html bezahlen.html widerrufen.html impressum.html datenschutz.html agb.html \
              favicon.svg style.css CNAME robots.txt sitemap.xml _site/
           cp -r assets/bestellung _site/assets/
+      - name: Kundenentwurf Mueller & Winger (kramar-studio.de/bmw-gmbh/)
+        run: |
+          cp -r bmw-gmbh _site/bmw-gmbh
+          rm -f _site/bmw-gmbh/README.md _site/bmw-gmbh/robots.txt _site/bmw-gmbh/sitemap.xml
+          python3 tools/bmw-gmbh/entwurf.py _site/bmw-gmbh https://kramar-studio.de/bmw-gmbh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

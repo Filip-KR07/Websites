@@ -12,6 +12,12 @@ cd bmw-gmbh && python3 -m http.server 8080
 
 Animationen testweise aus: `http://127.0.0.1:8080/?motion=off`
 
+**Kundenvorschau online:** https://kramar-studio.de/bmw-gmbh/
+
+- Wird bei jedem Push auf `claude/trusting-turing-gqxiqh` vom Workflow `.github/workflows/pages.yml` mitveröffentlicht.
+- `tools/bmw-gmbh/entwurf.py` setzt dabei oben die Leiste „Entwurf – Vorschau der neuen Website“ und richtet die Link-Vorschau auf diese Adresse aus.
+- Die Seiten tragen `noindex`, Google zeigt sie also nicht an. Der Ordner hier im Repo bleibt ohne Leiste und ist bereit für den Livegang.
+
 ## Seiten
 
 | Datei | Inhalt |
