@@ -20,10 +20,13 @@ Animationen testweise aus: `http://127.0.0.1:8080/?motion=off`
 | `leistungen.html` | Wohnungsbau, Industrie- & Gewerbebau, Öffentliche Einrichtungen, Umbau & Sanierung |
 | `projekte.html` | Galerie mit 12 Baustellenfotos und Großansicht (Pfeiltasten, Wischen, Esc) |
 | `ueber-uns.html` | Firma, Werte, Geschäftsführung |
-| `kontakt.html` | Telefon, E-Mail, Fax, Adresse, Bürozeiten, Link „Route planen“ |
+| `kontakt.html` | Telefon, E-Mail, Fax, Adresse, Bürozeiten, Link „Route planen“, Kontaktformular, Google-Karte (lädt erst nach Klick) |
 | `impressum.html`, `datenschutz.html`, `agb.html`, `404.html` | Rechtliches |
 
-Es gibt bewusst **kein Kontaktformular** und keine Online-Anfrage. Kontakt läuft über Telefon und E-Mail, auf dem Handy über eine feste Leiste unten mit „Anrufen“ und „E-Mail“.
+Es gibt keine Online-Anfrage und keine Angebotsbuchung. Kontakt läuft über Telefon, E-Mail und ein einfaches Kontaktformular (Name, E-Mail, Telefon optional, Nachricht), auf dem Handy zusätzlich über eine feste Leiste unten mit „Anrufen“ und „E-Mail“.
+
+- **Kontaktformular:** Es versendet über [Formspree](https://formspree.io). Solange in `tools/bmw-gmbh/pages/kontakt.html` noch `FORMSPREE-ID` steht, schickt das Formular nichts ab. Es zeigt dann einen Hinweis mit einem fertig ausgefüllten E-Mail-Link an `info@bmw-gmbh.de`. Ein Honeypot-Feld hält einfache Spam-Bots ab.
+- **Karte:** Google Maps wird erst nach einem Klick auf „Karte laden“ eingebunden (Zwei-Klick-Lösung). Vorher gibt es keine Verbindung zu Google, deshalb braucht die Seite weiterhin kein Cookie-Banner.
 
 ## Ändern
 
@@ -45,6 +48,7 @@ Alle Platzhalter sind auf der Seite gelb markiert. Prüfen mit `grep -n "Platzha
   - Tippfehler „Chrstian“ korrigiert.
   - Die Nummer DE237493599 stand auf der alten Seite als „Steuer-ID-Nummer“. Dem Format nach ist sie eine USt-IdNr. und steht jetzt so da. Bitte bestätigen lassen.
   - Den veralteten Disclaimer zum LG-Hamburg-Urteil von 1998 habe ich entfernt.
+- **Kontaktformular:** Ein Formspree-Konto anlegen, möglichst auf die Adresse des Kunden. Die Ziel-Adresse `info@bmw-gmbh.de` bestätigt der Kunde einmal per Mail. Danach `FORMSPREE-ID` in `tools/bmw-gmbh/pages/kontakt.html` durch die echte ID ersetzen und neu bauen. In der Datenschutzerklärung (Abschnitt 7) die Anschrift von Formspree und die Grundlage der Datenübermittlung in die USA nachtragen.
 - **AGB:** Der Text kommt vom Kunden bzw. seinem Anwalt.
 - **Bildunterschriften** beschreiben nur, was auf den Fotos zu sehen ist. Projektnamen und Orte kann der Kunde ergänzen. Die Fotos stammen von der bisherigen Website.
 - Die Werte-Sätze auf „Über uns“ („Wir halten, was wir zusagen.“ usw.) sind Umschreibungen der drei Werte von der alten Seite. Bitte vom Kunden absegnen lassen.
@@ -66,4 +70,4 @@ Alle Platzhalter sind auf der Seite gelb markiert. Prüfen mit `grep -n "Platzha
   - Bilder „wachsen“ von unten ins Bild.
   - Der Bauplan zeichnet sich von der Gründung bis zum Dach.
   - Ist „Bewegung reduzieren“ eingestellt oder JavaScript aus, ist sofort alles sichtbar.
-- Keine Cookies und kein Tracking, deshalb ist kein Cookie-Banner nötig.
+- Keine Cookies und kein Tracking, deshalb ist kein Cookie-Banner nötig. Google Maps setzt erst Cookies, wenn jemand die Karte selbst lädt. Dieser Klick gilt als Einwilligung und ist in der Datenschutzerklärung beschrieben.

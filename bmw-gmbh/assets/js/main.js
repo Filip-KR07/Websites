@@ -125,6 +125,91 @@
     update();
   }
 
+  /* Kontaktformular (Versand über Formspree, sonst Ausweg per E-Mail-Programm) */
+  var form = $('[data-form]');
+  if (form) {
+    var status = $('.form-status', form);
+    var submit = $('button[type="submit"]', form);
+    var required = $$('[required]', form);
+    var isValid = function (el) {
+      var v = el.value.trim();
+      if (!v) return false;
+      return el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    };
+    var mark = function (el, bad) {
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      var err = document.getElementById('e-' + el.name);
+      if (err) err.hidden = !bad;
+      el.closest('.field').classList.toggle('has-error', bad);
+    };
+    required.forEach(function (el) {
+      el.addEventListener('blur', function () { if (el.value) mark(el, !isValid(el)); });
+      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') mark(el, !isValid(el)); });
+    });
+    var say = function (type, strong, text, link) {
+      status.className = 'form-status form-status--' + type;
+      status.textContent = '';
+      var b = document.createElement('strong'); b.textContent = strong + ' ';
+      status.appendChild(b);
+      status.appendChild(document.createTextNode(text));
+      if (link) {
+        var a = document.createElement('a'); a.href = link.href; a.textContent = link.text;
+        status.appendChild(document.createTextNode(' '));
+        status.appendChild(a);
+      }
+      status.hidden = false;
+      status.focus();
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = required.filter(function (el) { var b = !isValid(el); mark(el, b); return b; });
+      if (bad.length) { bad[0].focus(); return; }
+      var endpoint = form.getAttribute('action') || '';
+      var data = new FormData(form);
+      if (data.get('_gotcha')) return;
+      if (endpoint.indexOf('FORMSPREE-ID') !== -1) {
+        var body = 'Name: ' + data.get('name') + '\nE-Mail: ' + data.get('email') +
+          (data.get('telefon') ? '\nTelefon: ' + data.get('telefon') : '') + '\n\n' + data.get('nachricht');
+        say('info', 'Hinweis zum Entwurf:',
+          'Das Formular wird beim Livegang freigeschaltet. Bis dahin können Sie Ihre Nachricht mit Ihrem E-Mail-Programm an ' +
+          form.getAttribute('data-mail') + ' senden oder uns unter 06205 / 10 44 70 anrufen.',
+          { href: 'mailto:' + form.getAttribute('data-mail') + '?subject=' + encodeURIComponent('Anfrage über die Website') +
+            '&body=' + encodeURIComponent(body), text: 'Nachricht per E-Mail senden' });
+        return;
+      }
+      submit.disabled = true;
+      submit.classList.add('is-busy');
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          form.reset();
+          required.forEach(function (el) { mark(el, false); });
+          say('ok', 'Vielen Dank!', 'Ihre Nachricht ist bei uns eingegangen. Wir melden uns schnellstmöglich bei Ihnen.');
+        })
+        .catch(function () {
+          say('error', 'Das hat leider nicht geklappt.',
+            'Bitte rufen Sie uns an unter 06205 / 10 44 70 oder schreiben Sie an ' + form.getAttribute('data-mail') + '.');
+        })
+        .then(function () { submit.disabled = false; submit.classList.remove('is-busy'); });
+    });
+  }
+
+  /* Karte erst nach Klick laden (keine Datenübertragung an Google vorher) */
+  $$('[data-map]').forEach(function (m) {
+    var btn = $('[data-map-load]', m);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = m.getAttribute('data-src');
+      f.title = 'Karte: Wilhelmstr. 78, 68799 Reilingen';
+      f.setAttribute('allowfullscreen', '');
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      m.textContent = '';
+      m.appendChild(f);
+      m.classList.add('is-loaded');
+    });
+  });
+
   /* Galerie mit Großansicht */
   var gallery = $('[data-gallery]');
   var dlg = $('#lightbox');
