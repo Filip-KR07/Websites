@@ -36,6 +36,10 @@ ICONS = {
   'replay': '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
   'route': '<path d="M3.5 10.8 20.5 3.5l-7.3 17-2.1-8z"/>',
   'external': '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  'truck': '<path d="M3 16.5V6.5h10.5v10"/><path d="M13.5 9.5h4l3.5 3.8v3.2h-1.6"/><path d="M9 16.5h6.1M3 16.5h1.6"/><circle cx="6.8" cy="17" r="2"/><circle cx="17.2" cy="17" r="2"/>',
+  'box': '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+  'square': '<path d="M4 20V4.5L19.5 20z"/><path d="M8 16v-4.4l4.4 4.4z"/>',
+  'beam': '<path d="M3 10h18v3H3z"/><path d="M6 13v6M18 13v6M4 19h4M16 19h4"/><path d="M12 3v4.5M10.3 5.8 12 7.5l1.7-1.7"/>',
 }
 
 # Logo-Würfel (isometrisch) – Nachbau des Original-Logos als Vektor

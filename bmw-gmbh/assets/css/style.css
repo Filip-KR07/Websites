@@ -479,6 +479,15 @@ address { font-style: normal; }
 }
 .person h3 { font-size: 1.45rem; font-stretch: 108%; margin-bottom: 4px; }
 .person p { color: var(--muted); font-size: 1.05rem; }
+.partner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; list-style: none; }
+.partner-group { display: flex; flex-direction: column; gap: 18px; padding: 32px 28px 30px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--blue); }
+.partner-ic { display: grid; place-items: center; width: 56px; height: 56px; background: var(--stone); color: var(--blue); }
+.partner-ic .ic { width: 30px; height: 30px; stroke-width: 1.6; }
+.partner-group h3 { font-size: clamp(1.25rem, 1.05rem + .55vw, 1.55rem); font-stretch: 115%; text-transform: uppercase; letter-spacing: .01em; }
+.partner-list { list-style: none; display: grid; gap: 10px; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.45; }
+.partner-list li { padding-top: 10px; border-top: 1px solid var(--line); }
+.partner-list a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.partner-list a:hover { color: var(--blue); text-decoration-color: currentColor; }
 
 /* ---------- Kontakt ---------- */
 .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px var(--gut); align-items: start; }
@@ -659,6 +668,7 @@ html:not(.motion) .replay { display: none; }
 
   .values-grid { grid-template-columns: 1fr; }
   .lead-grid { grid-template-columns: 1fr; }
+  .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .contact-main, .contact-side { grid-column: 1 / -1; }
   .form-col, .map-col { grid-column: 1 / -1; }
@@ -699,6 +709,7 @@ html:not(.motion) .replay { display: none; }
 }
 
 @media (max-width: 560px) {
+  .partner-grid { grid-template-columns: 1fr; }
   .plan-svg .lbl { display: none; }
   .plan-svg { width: 128%; max-width: none; }
 }

@@ -19,7 +19,7 @@ Animationen testweise aus: `http://127.0.0.1:8080/?motion=off`
 | `index.html` | Start: Hero, Über uns, 4 Leistungen, Bauplan-Animation, Einblicke, Kontakt-Band |
 | `leistungen.html` | Wohnungsbau, Industrie- & Gewerbebau, Öffentliche Einrichtungen, Umbau & Sanierung |
 | `projekte.html` | Galerie mit 12 Baustellenfotos und Großansicht (Pfeiltasten, Wischen, Esc) |
-| `ueber-uns.html` | Firma, Werte, Geschäftsführung |
+| `ueber-uns.html` | Firma, Werte, Geschäftsführung, Partner |
 | `kontakt.html` | Telefon, E-Mail, Fax, Adresse, Bürozeiten, Link „Route planen“, Kontaktformular, Google-Karte (lädt erst nach Klick) |
 | `impressum.html`, `datenschutz.html`, `agb.html`, `404.html` | Rechtliches |
 
@@ -49,6 +49,7 @@ Alle Platzhalter sind auf der Seite gelb markiert. Prüfen mit `grep -n "Platzha
   - Die Nummer DE237493599 stand auf der alten Seite als „Steuer-ID-Nummer“. Dem Format nach ist sie eine USt-IdNr. und steht jetzt so da. Bitte bestätigen lassen.
   - Den veralteten Disclaimer zum LG-Hamburg-Urteil von 1998 habe ich entfernt.
 - **Kontaktformular:** Ein Formspree-Konto anlegen, möglichst auf die Adresse des Kunden. Die Ziel-Adresse `info@bmw-gmbh.de` bestätigt der Kunde einmal per Mail. Danach `FORMSPREE-ID` in `tools/bmw-gmbh/pages/kontakt.html` durch die echte ID ersetzen und neu bauen. In der Datenschutzerklärung (Abschnitt 7) die Anschrift von Formspree und die Grundlage der Datenübermittlung in die USA nachtragen.
+- **Partner (Über uns, ganz unten):** Auf der alten Seite standen keine Partnernamen, nur „100% Partner – Ob Lieferanten, Zulieferer, Architekten, Statiker...“ und „Diese Seite wird gerade aktualisiert“. Der Kunde liefert die Namen je Gruppe. Gewünschte Links zu Partner-Websites werden als `<li><a href="…">Name</a></li>` in `tools/bmw-gmbh/pages/ueber-uns.html` eingetragen. Leere Gruppen löschen. Der Satz „Gutes Bauen ist Teamarbeit.“ ist neu formuliert und muss vom Kunden abgesegnet werden.
 - **AGB:** Der Text kommt vom Kunden bzw. seinem Anwalt.
 - **Bildunterschriften** beschreiben nur, was auf den Fotos zu sehen ist. Projektnamen und Orte kann der Kunde ergänzen. Die Fotos stammen von der bisherigen Website.
 - Die Werte-Sätze auf „Über uns“ („Wir halten, was wir zusagen.“ usw.) sind Umschreibungen der drei Werte von der alten Seite. Bitte vom Kunden absegnen lassen.
