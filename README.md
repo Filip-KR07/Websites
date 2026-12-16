@@ -23,7 +23,7 @@ Alles, was sich ändern kann, steht in `assets/site/config.js`:
 | `formEndpoint` | Formspree-Adresse für Anfragen. Solange `PLATZHALTER` drinsteht, öffnet das Formular stattdessen das Mailprogramm mit fertig ausgefüllter Mail. |
 | `stripePaymentLink` | Stripe-Zahlungslink für `bezahlen.html` |
 | `email`, `domain` | Kontaktadresse und Domain (auf anderen Hosts läuft das Formular im Vorschau-Modus) |
-| `preis`, `lieferzeit`, `antwortzeit` | Texte, die überall auf der Seite eingesetzt werden |
+| `preis`, `lieferzeit`, `antwortzeit` | Texte, die überall auf der Seite eingesetzt werden (`antwortzeit` = Zeit bis Gratis-Entwurf und Angebot, auch die Zahl im runden Aufkleber) |
 | `kleinunternehmer` | Steuerhinweis nach § 19 UStG ein/aus |
 
 ## Struktur

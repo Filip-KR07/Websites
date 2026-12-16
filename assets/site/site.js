@@ -722,7 +722,7 @@
       }
       var data = new FormData(form);
       data.set('leistungen', data.getAll('leistungen').join(', '));
-      data.set('_subject', 'Website-Anfrage: ' + data.get('unternehmen'));
+      data.set('_subject', 'Gratis-Entwurf + Angebot: ' + data.get('unternehmen'));
       data.set('_replyto', data.get('email'));
       busy(submitBtn, true);
       send(data).then(function (how) {

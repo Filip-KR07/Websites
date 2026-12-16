@@ -2,7 +2,7 @@
    Nach einer Änderung speichern und hochladen – Texte auf allen Seiten passen sich automatisch an. */
 window.SITE = {
   // Formspree (formspree.io): Formular anlegen und den Endpoint hier eintragen, z. B. "https://formspree.io/f/abcdwxyz".
-  // Solange hier PLATZHALTER steht, öffnet "Angebot anfordern" das Mail-Programm mit allen Angaben (Anfrage per Mail).
+  // Solange hier PLATZHALTER steht, öffnet "Gratis-Entwurf anfordern" das Mail-Programm mit allen Angaben (Anfrage per Mail).
   formEndpoint: "https://formspree.io/f/PLATZHALTER",
 
   // Stripe Payment Link über 499 €. Als Weiterleitung nach der Zahlung in Stripe eintragen:
