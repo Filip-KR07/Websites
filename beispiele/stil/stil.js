@@ -232,7 +232,8 @@
   function syncSwitch() {
     var f = $('.switch__in'); if (!f) return;
     f.elements.b.value = state.b; f.elements.s.value = state.s; f.elements.c.value = state.c;
-    $('[data-switch-go]').href = '../../index.html?b=' + state.b + '&s=' + state.s + '&c=' + state.c + '#anfrage';
+    var to = '../../index.html?b=' + state.b + '&s=' + state.s + '&c=' + state.c + '#anfrage';
+    $$('a[href*="index.html"][href$="#anfrage"]').forEach(function (a) { a.href = to; });
   }
 
   /* ---------- Wechsel mit Überblendung, erst wenn Schrift und Bilder da sind ---------- */
@@ -281,6 +282,16 @@
   var ready = function () { if (embed && window.parent !== window) window.parent.postMessage({ type: 'stil-ready' }, '*'); };
   if (doc.fonts && doc.fonts.load) Promise.all((FONTS[state.s] || []).map(function (f) { return doc.fonts.load(f).catch(function () {}); })).then(ready, ready);
   else ready();
+
+  // Eingebettet im Stil-Studio: „anfragen“-Links übernehmen die Auswahl direkt auf der Startseite
+  if (embed && window.parent !== window) {
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="index.html"][href$="#anfrage"]');
+      if (!a) return;
+      e.preventDefault();
+      window.parent.postMessage({ type: 'stil-anfrage' }, '*');
+    });
+  }
 
   // Im Vollbild: kleine Leiste zum Umschalten
   var sw = $('[data-switch]');

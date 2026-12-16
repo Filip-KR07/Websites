@@ -345,8 +345,9 @@
       iframe.src = iframe.getAttribute('data-src') + '&' + qs(state());
     };
     window.addEventListener('message', function (e) {
-      if (e.source !== iframe.contentWindow || !e.data || e.data.type !== 'stil-ready') return;
-      loaded = true; screen.classList.add('is-ready');
+      if (e.source !== iframe.contentWindow || !e.data) return;
+      if (e.data.type === 'stil-ready') { loaded = true; screen.classList.add('is-ready'); }
+      if (e.data.type === 'stil-anfrage') { take(); var t = $('#anfrage'); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
     });
     panel.addEventListener('change', function () {
       update(true);
