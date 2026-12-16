@@ -14,6 +14,13 @@ python3 -m http.server 8080
 Auf `localhost` läuft das Formular im Vorschau-Modus (es wird nichts verschickt).
 Den Vorschau-Modus kann man auch online mit `?demo` erzwingen.
 
+## Design
+
+Weiß mit Kobaltblau (`#1F37F2`), Überschriften in Space Grotesk, Text in Inter.
+Bewusst ruhig: keine Leucht- oder Schimmer-Effekte. Das Laufband unter dem Hero ist
+eine reine CSS-Animation – gerade, mit gleichbleibendem Tempo, auch beim Scrollen.
+Mit „Bewegung reduzieren“ im System stehen alle Animationen still.
+
 ## Einstellungen
 
 Alles, was sich ändern kann, steht in `assets/site/config.js`:
@@ -23,7 +30,7 @@ Alles, was sich ändern kann, steht in `assets/site/config.js`:
 | `formEndpoint` | Formspree-Adresse für Anfragen. Solange `PLATZHALTER` drinsteht, öffnet das Formular stattdessen das Mailprogramm mit fertig ausgefüllter Mail. |
 | `stripePaymentLink` | Stripe-Zahlungslink für `bezahlen.html` |
 | `email`, `domain` | Kontaktadresse und Domain (auf anderen Hosts läuft das Formular im Vorschau-Modus) |
-| `preis`, `lieferzeit`, `antwortzeit` | Texte, die überall auf der Seite eingesetzt werden (`antwortzeit` = Zeit bis Gratis-Entwurf und Angebot, auch die Zahl im runden Aufkleber) |
+| `preis`, `lieferzeit`, `antwortzeit` | Texte, die überall auf der Seite eingesetzt werden (`antwortzeit` = Zeit bis Gratis-Entwurf und Angebot, auch im Hero, im Laufband und in der Handy-Leiste) |
 | `kleinunternehmer` | Steuerhinweis nach § 19 UStG ein/aus |
 
 ## Struktur
@@ -39,8 +46,8 @@ bezahlen.html              Angebot annehmen und über Stripe bezahlen (?kunde=�
 assets/site/site.css       komplettes Design (Farben, Schriften, alle Abschnitte, Unterseiten)
 assets/site/site.js        Animationen, Stil-Studio, Demo-Galerie, Formulare
 assets/site/config.js      Einstellungen (siehe oben)
-assets/site/fonts/         Bricolage Grotesque, Geist, Geist Mono (woff2)
-assets/site/hero/          Bilder für den Kartenstapel im Hero
+assets/site/fonts/         Space Grotesk + Inter (Seite), Geist (Stil-Vorlage) – woff2
+assets/site/hero/          Startseiten der Demos für das Browserfenster im Hero
 assets/site/demos/         Screenshots der Demo-Websites (Desktop + Handy)
 assets/site/og.png         Vorschaubild für geteilte Links (1200×630)
 beispiele/stil/            Vorlage für das Stil-Studio: 4 Branchen × 5 Stile × 7 Farben
