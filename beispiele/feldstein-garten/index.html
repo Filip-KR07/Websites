@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feldstein – Garten- und Landschaftsbau · Winsen (Luhe)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Gartenplanung, Pflaster, Terrassen, Bepflanzung und Pflege zwischen Hamburg und Lüneburg. Meisterbetrieb aus Winsen (Luhe). Richtpreis online berechnen.">
+<meta name="theme-color" content="#1f2420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2420'/%3E%3Cpath d='M7 19c0-6 5-11 10-11 5 0 8 4 8 9 0 5-4 8-9 8-6 0-9-2-9-6Z' fill='%23c8902e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/*
+  VOICE   Bodenständig, klar, ein bisschen stolz aufs Handwerk. Keine Floskeln, lieber Zahlen.
+  IDEA    Feldsteine liegen seit der Eiszeit auf norddeutschen Äckern – solide Grundlage, die bleibt.
+  PICTURE Ein großes Gartenfoto in der Dämmerung, darunter eine Liste, die beim Drüberfahren Bilder zeigt.
+  COLOUR  Kalkweiß und Schiefer, Moos für Ruhe, Ocker als einziger warmer Akzent.
+  TYPE    Young Serif für Überschriften, Schibsted Grotesk für Text und Zahlen.
+*/
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--chalk:#f6f4ee;--chalk2:#ebe8de;--white:#fff;--slate:#1f2420;--slate2:#2d332e;--muted:#5c6158;--moss:#3f5235;--moss2:#33452b;--sage:#a9b59a;--ochre:#c8902e;--ochre2:#b07c22;--line:#dcd8cc;--ease:cubic-bezier(.22,.9,.24,1);--serif:"Young Serif",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--chalk);color:var(--slate);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1300px;margin:0 auto;padding:0 max(22px,4vw)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:var(--slate);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--ochre2);outline-offset:3px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;letter-spacing:.04em;color:var(--moss)}
+.kicker svg{width:16px;height:16px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 10px 0 24px;border:0;border-radius:14px;background:var(--slate);color:#fff;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background-color .3s}
+.btn i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--ochre);color:var(--slate);transition:transform .4s var(--ease)}
+.btn i svg{width:16px;height:16px}
+.btn:hover{background:var(--moss)}
+.btn:hover i{transform:rotate(-45deg)}
+.btn--light{background:#fff;color:var(--slate)}
+.btn--light:hover{background:var(--chalk2)}
+.btn--ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);padding:0 24px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.btn--ghost:hover{background:rgba(255,255,255,.22)}
+.sec{padding:clamp(84px,10vw,140px) 0}
+.h2{font-size:clamp(42px,5.4vw,78px)}
+.lead{font-size:18.5px;color:var(--muted);max-width:560px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background-color .35s,color .35s,box-shadow .35s}
+.nav.on{background:var(--chalk);color:var(--slate);box-shadow:0 1px 0 var(--line)}
+.nav__in{display:flex;align-items:center;gap:30px;height:80px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1;display:block}
+.brand small{display:block;font-size:12px;opacity:.75;margin-top:3px;letter-spacing:.02em}
+.nav__links{display:flex;gap:28px;font-weight:500;font-size:15.5px}
+.nav__links a{text-decoration:none;opacity:.9}
+.nav__links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.nav .btn{min-height:46px;padding:0 8px 0 18px;font-size:15px;background:#fff;color:var(--slate)}
+.nav .btn i{width:30px;height:30px;border-radius:8px}
+.nav.on .btn{background:var(--slate);color:#fff}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:0;background:rgba(255,255,255,.16);cursor:pointer;position:relative}
+.nav.on .burger{background:var(--chalk2)}
+.burger span{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease),top .35s var(--ease)}
+.burger span:first-child{top:18px}.burger span:last-child{top:26px}
+.menu-open .burger span:first-child{top:22px;transform:rotate(45deg)}
+.menu-open .burger span:last-child{top:22px;transform:rotate(-45deg)}
+.mob{position:fixed;inset:0;z-index:25;background:var(--slate);color:#fff;padding:108px max(22px,4vw) 32px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.menu-open .mob{opacity:1;visibility:visible}
+.mob a{font-family:var(--serif);font-size:40px;line-height:1.3;text-decoration:none;border-bottom:1px solid #3a413b;padding:8px 0}
+.mob p{margin-top:auto;color:#a5ab9f;font-size:15px}
+.menu-open .nav{background:transparent;color:#fff;box-shadow:none}
+.menu-open .nav .btn{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1f2420}
+.hero__img{position:absolute;inset:0}
+.hero__img img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.08);transition:transform 2.6s var(--ease)}
+.ready .hero__img img{transform:scale(1)}
+.hero__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,22,18,.5) 0%,rgba(18,22,18,0) 24%,rgba(18,22,18,0) 45%,rgba(18,22,18,.72) 100%),linear-gradient(90deg,rgba(18,22,18,.55) 0%,rgba(18,22,18,0) 62%)}
+.hero__in{position:relative;width:100%;padding-bottom:clamp(40px,6vw,72px);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.hero h1{font-size:clamp(48px,6.4vw,96px);max-width:900px}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
+.ready .hero h1 .w>span{transform:none}
+.hero h1 em{font-style:normal;color:#e9c27a}
+.hero p{max-width:520px;margin:24px 0 30px;font-size:19px;color:#e6e9e3}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+.live{width:300px;background:rgba(246,244,238,.96);color:var(--slate);border-radius:18px;padding:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease) .9s,transform .9s var(--ease) .9s}
+.ready .live{opacity:1;transform:none}
+.live__top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:var(--moss);letter-spacing:.04em;text-transform:uppercase}
+.live__top span{display:inline-flex;align-items:center;gap:7px}
+.live__top span::before{content:"";width:7px;height:7px;border-radius:50%;background:#4f8a3d;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.live h3{font-size:22px;margin:10px 0 4px}
+.live p{font-size:14px;color:var(--muted);margin:0}
+.bar{height:6px;border-radius:6px;background:var(--chalk2);margin:14px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--moss);border-radius:6px;transition:width 1.6s var(--ease) 1.4s}
+.ready .bar i{width:var(--w)}
+.live small{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;font-size:13px;color:var(--muted)}
+
+/* Intro */
+.intro__txt{font-family:var(--serif);font-size:clamp(32px,4.1vw,60px);line-height:1.18;letter-spacing:-.01em;max-width:1180px}
+.pill{display:inline-block;width:1.9em;height:.92em;border-radius:999px;overflow:hidden;vertical-align:-.08em;margin:0 .08em}
+.pill img{width:100%;height:100%;object-fit:cover}
+.intro__txt span.m{color:var(--moss)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(56px,7vw,90px)}
+.facts div{padding-top:20px;border-top:2px solid var(--slate)}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(42px,4.6vw,64px);line-height:1}
+.facts span{display:block;font-size:15px;color:var(--muted);margin-top:8px;max-width:220px}
+
+/* Leistungen */
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:46px}
+.svcs{border-top:1px solid var(--line);position:relative}
+.svc{display:grid;grid-template-columns:70px 1.1fr 1.3fr 40px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:padding .45s var(--ease)}
+.svc__n{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.svc h3{font-size:clamp(28px,2.9vw,40px);transition:color .3s}
+.svc p{color:var(--muted);font-size:16px}
+.svc__arr{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chalk2);transition:background-color .3s,transform .45s var(--ease)}
+.svc__arr svg{width:16px;height:16px}
+.svc__thumb{display:none}
+@media (hover:hover) and (pointer:fine){
+  .svc:hover{padding-left:18px}
+  .svc:hover h3{color:var(--moss)}
+  .svc:hover .svc__arr{background:var(--ochre);transform:rotate(-45deg)}
+}
+.float{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;pointer-events:none;z-index:20;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .45s var(--ease);box-shadow:0 24px 50px -20px rgba(0,0,0,.45)}
+.float.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.float img.on{opacity:1}
+
+/* Projekte */
+.proj{background:var(--white)}
+.proj__head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;padding:10px 16px;border-radius:12px;background:var(--chalk);font-weight:600;font-size:15px;cursor:pointer;transition:background-color .3s,color .3s}
+.chip:hover{background:var(--chalk2)}
+.chip[aria-pressed=true]{background:var(--slate);color:#fff}
+.chip b{font-weight:600;opacity:.55;margin-left:4px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{grid-column:span 4;position:relative;border:0;padding:0;background:none;text-align:left;cursor:pointer;border-radius:20px;overflow:hidden;aspect-ratio:4/5;transition:opacity .4s,transform .5s var(--ease)}
+.card.wide{grid-column:span 8;aspect-ratio:auto}
+.card.hide{display:none}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.card:hover img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(16,20,16,.78))}
+.card__txt{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:#fff}
+.card__txt small{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;opacity:.85}
+.card__txt b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;margin-top:4px}
+.card__tags{position:absolute;top:16px;left:16px;z-index:1;display:flex;gap:6px;flex-wrap:wrap}
+.card__tags span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(246,244,238,.92);color:var(--slate)}
+.card__plus{position:absolute;right:16px;top:16px;z-index:1;width:38px;height:38px;border-radius:12px;background:var(--ochre);color:var(--slate);display:grid;place-items:center;transform:scale(.8);opacity:0;transition:transform .4s var(--ease),opacity .3s}
+.card:hover .card__plus,.card:focus-visible .card__plus{transform:none;opacity:1}
+.card__plus svg{width:16px;height:16px}
+.dlg{border:0;padding:0;border-radius:24px;width:min(980px,calc(100% - 28px));max-height:calc(100dvh - 28px);background:var(--chalk);color:var(--slate);overflow:auto}
+.dlg::backdrop{background:rgba(20,24,20,.66)}
+.dlg[open]{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.dlg__in{display:grid;grid-template-columns:1.15fr .85fr}
+.dlg__img{min-height:460px;position:relative}
+.dlg__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dlg__txt{padding:34px 32px 30px;display:flex;flex-direction:column}
+.dlg__txt h3{font-size:36px;margin:8px 0 14px}
+.dlg__txt p{color:var(--muted)}
+.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:24px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15.5px}
+.dlg dt{color:var(--muted)}.dlg dd{margin:0;font-weight:600}
+.dlg__close{position:absolute;right:14px;top:14px;z-index:2;width:42px;height:42px;border-radius:12px;border:0;background:var(--chalk);cursor:pointer;display:grid;place-items:center}
+.dlg__close svg{width:18px;height:18px}
+.dlg .btn{margin-top:auto;align-self:flex-start}
+
+/* Gartenjahr */
+.year{background:var(--moss2);color:#f1f3ec;overflow:hidden}
+.year .kicker{color:#d7dfcc}
+.year__head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.year .lead{color:#c9d2bf}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;position:relative;padding:5px;border-radius:16px;background:rgba(0,0,0,.18)}
+.mon{position:relative;z-index:1;border:0;background:none;padding:12px 0;border-radius:12px;font-weight:600;font-size:15px;color:#c9d2bf;cursor:pointer;transition:color .3s}
+.mon:hover{color:#fff}
+.mon[aria-selected=true]{color:var(--slate)}
+.mon .now{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;opacity:.7;line-height:1;margin-top:3px}
+.months__ind{position:absolute;top:5px;bottom:5px;left:5px;border-radius:12px;background:#f1f3ec;transition:transform .55s var(--ease),width .55s var(--ease)}
+.year__body{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);margin-top:40px;align-items:stretch}
+.year__panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.yb{background:rgba(255,255,255,.07);border-radius:18px;padding:24px}
+.yb--wide{grid-column:1/-1;background:#f1f3ec;color:var(--slate)}
+.yb small{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d7dfcc;margin-bottom:10px}
+.yb--wide small{color:var(--moss)}
+.yb h3{font-size:clamp(30px,3vw,42px);margin-bottom:10px}
+.yb ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.yb li{display:flex;gap:10px;font-size:16px;color:#e6ebdf}
+.yb li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--ochre);margin-top:10px}
+.yb p{font-size:16px}
+.year__img{border-radius:20px;overflow:hidden;position:relative;min-height:380px}
+.year__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease),transform 1.4s var(--ease);transform:scale(1.05)}
+.year__img img.on{opacity:1;transform:none}
+.year__img span{position:absolute;left:16px;bottom:16px;z-index:1;background:rgba(31,36,32,.8);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.swap{animation:swap .5s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+
+/* Ablauf */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;margin-top:56px}
+.steps svg.line{position:absolute;left:0;right:0;top:27px;width:100%;height:4px;overflow:visible}
+.steps svg.line path{stroke:var(--slate);stroke-width:2;stroke-dasharray:6 8;fill:none}
+.st{position:relative}
+.st__n{width:56px;height:56px;border-radius:16px;background:var(--chalk);box-shadow:inset 0 0 0 2px var(--slate);display:grid;place-items:center;font-family:var(--serif);font-size:24px;margin-bottom:24px;position:relative;z-index:1;transition:background-color .5s,color .5s}
+.st.in .st__n{background:var(--slate);color:#fff}
+.st h3{font-size:27px;margin-bottom:10px}
+.st p{color:var(--muted);font-size:16px}
+.st em{display:inline-block;margin-top:14px;font-style:normal;font-size:13.5px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--chalk2)}
+
+/* Rechner */
+.calc{background:var(--white)}
+.calc__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);align-items:start;margin-top:50px}
+.q{margin-bottom:30px}
+.q>p{font-weight:700;font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;gap:16px}
+.q>p span{font-weight:500;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;flex-direction:column;gap:10px;height:100%;padding:16px;border-radius:16px;background:var(--chalk);box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .25s,background-color .25s;font-weight:600;font-size:15.5px;line-height:1.25}
+.opt span svg{width:30px;height:30px;color:var(--moss)}
+.opt span small{font-weight:400;font-size:13.5px;color:var(--muted)}
+.opt:hover span{background:var(--chalk2)}
+.opt input:checked+span{background:#fff;box-shadow:inset 0 0 0 2px var(--slate)}
+.opt input:focus-visible+span{outline:2px solid var(--ochre2);outline-offset:2px}
+.opts--3{grid-template-columns:repeat(3,1fr)}
+.range{display:flex;align-items:center;gap:18px}
+.range output{min-width:104px;text-align:right;font-family:var(--serif);font-size:30px;line-height:1}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(var(--moss),var(--moss)) 0/var(--p,30%) 100% no-repeat,var(--chalk2);outline-offset:8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:9px;background:var(--slate);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:9px;background:var(--slate);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:grab}
+.checks{display:grid;gap:10px}
+.ck{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--chalk);cursor:pointer;transition:background-color .25s}
+.ck:hover{background:var(--chalk2)}
+.ck input{width:22px;height:22px;accent-color:var(--moss);flex:none}
+.ck span{flex:1;font-weight:500}
+.ck small{color:var(--muted);font-size:14px;white-space:nowrap}
+.result{position:sticky;top:100px;background:var(--slate);color:#fff;border-radius:24px;padding:32px;overflow:hidden}
+.result small{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#bcc4b4}
+.result__price{font-family:var(--serif);font-size:clamp(40px,4.4vw,58px);line-height:1.05;margin:12px 0 6px;font-variant-numeric:tabular-nums}
+.result__sub{color:#c7cec0;font-size:15.5px}
+.result ul{list-style:none;padding:0;margin:24px 0;display:grid;gap:10px;font-size:15px}
+.result li{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid #3a413b}
+.result li span:last-child{color:#dfe4d8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.result .btn{width:100%;justify-content:space-between;background:var(--ochre);color:var(--slate)}
+.result .btn i{background:var(--slate);color:var(--ochre)}
+.result .btn:hover{background:#d9a447}
+.result p.fine{font-size:13px;color:#a5ad9d;margin-top:14px}
+.stone{position:absolute;right:-60px;top:-60px;width:200px;height:200px;color:#2a302b;pointer-events:none}
+
+/* Über uns */
+.about{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,6vw,90px);align-items:center}
+.about__img{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/4.6}
+.about__img img{width:100%;height:100%;object-fit:cover}
+.about__badge{position:absolute;right:18px;bottom:18px;background:var(--ochre);color:var(--slate);border-radius:16px;padding:14px 18px;font-weight:600;font-size:14.5px;line-height:1.3}
+.about__badge b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.about h2{margin:16px 0 24px}
+.about p{color:#40453f;margin-bottom:16px;max-width:560px}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.vals div{padding:18px;border-radius:16px;background:var(--white)}
+.vals b{display:block;margin-bottom:4px}
+.vals span{font-size:15px;color:var(--muted)}
+
+/* Stimmen */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.qt{background:var(--white);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.qt__stars{display:flex;gap:3px;color:var(--ochre)}
+.qt__stars svg{width:18px;height:18px}
+.qt blockquote{margin:0;font-family:var(--serif);font-size:21px;line-height:1.38}
+.qt footer{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:15px}
+.qt footer i{width:42px;height:42px;border-radius:12px;background:var(--chalk2);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--moss)}
+.qt footer span{color:var(--muted);display:block;font-size:14px}
+.rating{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:15px;color:var(--muted)}
+.rating b{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--slate);line-height:1}
+
+/* Kontakt */
+.contact{background:var(--slate);color:#fff}
+.contact__grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,90px);align-items:start}
+.contact .kicker{color:#cfd8c4}
+.contact h2{margin:16px 0 22px}
+.contact .lead{color:#c3cabb}
+.person{display:flex;gap:16px;align-items:center;margin-top:36px;padding:18px;border-radius:18px;background:var(--slate2)}
+.person .person__mono{flex:none;width:64px;height:64px;border-radius:16px;background:var(--ochre);color:var(--slate);display:grid;place-items:center;font-family:var(--serif);font-size:24px}
+.person b{display:block}
+.person span{font-size:15px;color:#c3cabb}
+.person a{display:inline-block;margin-top:4px;font-weight:600;color:#e9c27a;text-decoration:none}
+.form{background:var(--chalk);color:var(--slate);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label{display:block;font-weight:600;font-size:14.5px;margin-bottom:7px}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;font-size:16px;transition:border-color .25s}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--moss)}
+.f input[aria-invalid=true]{border-color:#b2412a}
+.f--full{grid-column:1/-1}
+.drop{display:flex;align-items:center;gap:14px;padding:16px;border:1.5px dashed #bdb7a6;border-radius:14px;background:#fff;cursor:pointer;font-size:15px;color:var(--muted)}
+.drop svg{width:28px;height:28px;color:var(--moss);flex:none}
+.drop b{color:var(--slate)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{border-color:var(--moss)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{cursor:pointer;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:10px 16px;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-weight:500;font-size:15px}
+.seg input:checked+span{border-color:var(--slate);background:var(--slate);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--ochre2);outline-offset:2px}
+.form__foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.form__foot p{font-size:14px;color:var(--muted);max-width:300px}
+.err{color:#9c3a24;font-weight:600;font-size:14.5px;margin-top:12px}
+.ok{text-align:center;padding:40px 10px}
+.ok svg{width:72px;height:72px;margin:0 auto 18px;color:var(--moss)}
+.ok h3{font-size:38px;margin-bottom:10px}
+.ok p{color:var(--muted)}
+.ok small{display:block;margin-top:14px;color:var(--muted);font-size:13.5px}
+
+/* Footer */
+.foot{background:#171b18;color:#b9c0b2;padding:64px 0 30px;font-size:15.5px}
+.foot__top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot .brand{color:#fff;margin-bottom:16px}
+.foot b{display:block;color:#fff;margin-bottom:8px;font-weight:600}
+.foot a{text-decoration:none}.foot a:hover{color:#fff}
+.foot__demo{margin-top:46px;padding-top:22px;border-top:1px solid #2c322d;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#8e968a}
+.foot__demo a{color:#fff}
+
+/* Reveal */
+.js [data-in]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js [data-in].in{opacity:1;transform:none}
+[data-d="1"]{transition-delay:.08s!important}[data-d="2"]{transition-delay:.16s!important}[data-d="3"]{transition-delay:.24s!important}
+
+@media (max-width:1060px){
+  .nav__links{display:none}.burger{display:block}
+  .hero__in{grid-template-columns:1fr}
+  .live{width:100%;max-width:420px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .svc-head,.year__head,.calc__grid,.about,.contact__grid,.year__body{grid-template-columns:1fr}
+  .svc{grid-template-columns:50px 1fr 40px}
+  .svc p{grid-column:2;grid-row:2}
+  .svc__arr{grid-column:3;grid-row:1/3}
+  .card,.card.wide{grid-column:span 6;aspect-ratio:4/5}
+  .dlg__in{grid-template-columns:1fr}
+  .dlg__img{min-height:300px}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .steps svg.line{display:none}
+  .result{position:relative;top:0}
+  .quotes{grid-template-columns:1fr}
+  .foot__top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .nav .btn{display:none}
+  .hero{min-height:640px}
+  .hero h1{font-size:clamp(42px,12vw,60px)}
+  .hero p{font-size:17px}
+  .live{display:none}
+  .facts{gap:28px 18px}
+  .svc{grid-template-columns:1fr 40px;gap:10px 16px;padding:22px 0}
+  .svc__n{display:none}
+  .svc h3,.svc p{grid-column:1}
+  .svc__arr{grid-column:2}
+  .svc__thumb{display:block;grid-column:1/-1;grid-row:3;border-radius:14px;overflow:hidden;aspect-ratio:16/8;margin-top:6px}
+  .svc__thumb img{width:100%;height:100%;object-fit:cover}
+  .card,.card.wide{grid-column:span 12;aspect-ratio:4/3.6}
+  .months{grid-template-columns:repeat(6,1fr)}
+  .months__ind{display:none}
+  .mon[aria-selected=true]{background:#f1f3ec}
+  .year__panel{grid-template-columns:1fr}
+  .year__img{min-height:260px}
+  .steps{grid-template-columns:1fr}
+  .opts,.opts--3{grid-template-columns:1fr 1fr}
+  .vals,.fgrid{grid-template-columns:1fr}
+  .foot__top{grid-template-columns:1fr}
+  .mob a{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .w>span,.live{transform:none;opacity:1}.hero__img img{transform:none}
+  .js [data-in]{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#leistungen">Zum Inhalt springen</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Feldstein – zur Startseite">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><path d="M5 23c0-8 7-15 14-15 7 0 13 5 13 12 0 7-6 11-13 11-8 0-14-2-14-8Z" fill="#c8902e"/><path d="M11 21c3-3 7-4 11-3M13 26c4 1 9 0 12-3" fill="none" stroke="#1f2420" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg>
+      <span><b>Feldstein</b><small>Garten- und Landschaftsbau</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a><a href="#projekte">Projekte</a><a href="#gartenjahr">Gartenjahr</a><a href="#rechner">Preise</a><a href="#ueber-uns">Über uns</a>
+    </nav>
+    <a class="btn" href="#kontakt">Beratung anfragen <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mob" data-burger><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mob" id="mob" aria-label="Mobiles Menü" data-mob>
+  <a href="#leistungen">Leistungen</a><a href="#projekte">Projekte</a><a href="#gartenjahr">Gartenjahr</a><a href="#rechner">Was kostet das?</a><a href="#ueber-uns">Über uns</a><a href="#kontakt">Beratung anfragen</a>
+  <p>Feldstein GmbH · Luhdorfer Weg 40 · 21423 Winsen (Luhe)</p>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__img"><img src="img/hero.webp" width="1800" height="1200" alt="Moderner Hausgarten mit Rasen, alter Eukalyptusbaum und beleuchtete Terrasse in der Dämmerung" fetchpriority="high"></div>
+    <div class="wrap hero__in">
+      <div>
+        <h1 data-words>Gärten, die mit jedem Jahr <em>schöner</em> werden.</h1>
+        <p>Planung, Bau und Pflege aus einer Hand – für Hausgärten zwischen Hamburg und Lüneburg. Seit 2009, mit eigener Kolonne und festen Ansprechpartnern.</p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href="#kontakt">Kostenlose Beratung vor Ort <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <a class="btn btn--ghost" href="#projekte">Projekte ansehen</a>
+        </div>
+      </div>
+      <aside class="live" aria-label="Aktuelle Baustelle">
+        <p class="live__top"><span>Gerade im Bau</span><b data-week></b></p>
+        <h3>Terrasse aus Granit</h3>
+        <p>Hanstedt · 64 m² · mit Hochbeeten</p>
+        <div class="bar"><i style="--w:66%"></i></div>
+        <small><span>Woche 4 von 6</span><span>Fertig Mitte nächsten Monats</span></small>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="kicker" data-in><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 10c0-4 3-7 6-7s6 3 6 6-3 5-6 5-6-1-6-4Z" fill="currentColor"/></svg>Was wir machen</p>
+      <p class="intro__txt" data-in data-d="1" style="margin-top:20px">Wir planen <span class="pill"><img src="img/haende.webp" alt="" width="1000" height="1500" loading="lazy"></span> pflastern <span class="pill"><img src="img/weg.webp" alt="" width="1400" height="933" loading="lazy"></span> und pflanzen <span class="pill"><img src="img/rosen.webp" alt="" width="1400" height="788" loading="lazy"></span> – <span class="m">und kommen wieder, wenn es Zeit für den ersten Schnitt ist.</span></p>
+      <div class="facts">
+        <div data-in><b data-count="17">17</b><span>Jahre Erfahrung, gegründet 2009 in Winsen</span></div>
+        <div data-in data-d="1"><b><i data-count="620" style="font-style:normal">620</i>+</b><span>Gärten gebaut und begleitet</span></div>
+        <div data-in data-d="2"><b data-count="14">14</b><span>Leute in vier festen Kolonnen – keine Subunternehmer</span></div>
+        <div data-in data-d="3"><b>5 Jahre</b><span>Gewährleistung auf alle Pflaster- und Bauarbeiten</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="leistungen" style="padding-top:0">
+    <div class="wrap">
+      <div class="svc-head">
+        <div><p class="kicker" data-in>Leistungen</p><h2 class="h2" data-in data-d="1" style="margin-top:16px">Vom ersten Strich<br>bis zum Rückschnitt.</h2></div>
+        <p class="lead" data-in data-d="2">Ihr bekommt alles von einem Betrieb: Plan, Material, Bau und auf Wunsch die Pflege. Das spart Abstimmung – und ihr wisst immer, wen ihr anrufen könnt.</p>
+      </div>
+      <div class="svcs" data-svcs>
+        <a class="svc" href="#kontakt" data-img="img/haende.webp" data-in><span class="svc__n">01</span><h3>Gartenplanung</h3><p>Aufmaß, Entwurf mit Pflanzplan und 3D-Ansicht. Wird bei Auftrag voll angerechnet.</p><span class="svc__arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="svc__thumb"><img src="img/haende.webp" alt="" width="1000" height="1500" loading="lazy"></span></a>
+        <a class="svc" href="#kontakt" data-img="img/abend.webp" data-in><span class="svc__n">02</span><h3>Terrassen &amp; Pflaster</h3><p>Naturstein, Betonstein, Klinker oder Holz – mit sauberem Unterbau, der nicht absackt.</p><span class="svc__arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="svc__thumb"><img src="img/abend.webp" alt="" width="1400" height="1050" loading="lazy"></span></a>
+        <a class="svc" href="#kontakt" data-img="img/weg.webp" data-in><span class="svc__n">03</span><h3>Wege &amp; Einfahrten</h3><p>Geschwungen oder gerade, befahrbar bis 3,5 Tonnen, mit Entwässerung.</p><span class="svc__arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="svc__thumb"><img src="img/weg.webp" alt="" width="1400" height="933" loading="lazy"></span></a>
+        <a class="svc" href="#kontakt" data-img="img/rosen.webp" data-in><span class="svc__n">04</span><h3>Bepflanzung &amp; Hecken</h3><p>Stauden, Gehölze und Hecken aus Baumschulen der Region – mit Anwachsgarantie.</p><span class="svc__arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="svc__thumb"><img src="img/rosen.webp" alt="" width="1400" height="788" loading="lazy"></span></a>
+        <a class="svc" href="#kontakt" data-img="img/rasen.webp" data-in><span class="svc__n">05</span><h3>Rasen &amp; Rollrasen</h3><p>Bodenvorbereitung, Saat oder Rollrasen – an einem Tag grün.</p><span class="svc__arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="svc__thumb"><img src="img/rasen.webp" alt="" width="1400" height="1174" loading="lazy"></span></a>
+        <a class="svc" href="#kontakt" data-img="img/natur.webp" data-in><span class="svc__n">06</span><h3>Wasser im Garten</h3><p>Teiche, Bachläufe und Zisternen – und Bewässerung, die von allein läuft.</p><span class="svc__arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="svc__thumb"><img src="img/natur.webp" alt="" width="1000" height="750" loading="lazy"></span></a>
+        <a class="svc" href="#kontakt" data-img="img/hecke.webp" data-in><span class="svc__n">07</span><h3>Gartenpflege</h3><p>Schnitt, Laub, Rasen, Winterschutz – einmalig oder im Jahresvertrag.</p><span class="svc__arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="svc__thumb"><img src="img/hecke.webp" alt="" width="1200" height="800" loading="lazy"></span></a>
+      </div>
+    </div>
+  </section>
+  <div class="float" aria-hidden="true" data-float></div>
+
+  <section class="sec proj" id="projekte">
+    <div class="wrap">
+      <div class="proj__head">
+        <div><p class="kicker" data-in>Projekte</p><h2 class="h2" data-in data-d="1" style="margin-top:16px">Gärten aus der Nachbarschaft.</h2></div>
+        <div class="chips" role="group" aria-label="Projekte filtern" data-chips>
+          <button class="chip" type="button" aria-pressed="true" data-f="alle">Alle <b>8</b></button>
+          <button class="chip" type="button" aria-pressed="false" data-f="terrasse">Terrassen</button>
+          <button class="chip" type="button" aria-pressed="false" data-f="wege">Wege</button>
+          <button class="chip" type="button" aria-pressed="false" data-f="pflanzen">Bepflanzung</button>
+          <button class="chip" type="button" aria-pressed="false" data-f="wasser">Wasser</button>
+        </div>
+      </div>
+      <div class="grid" data-grid></div>
+    </div>
+  </section>
+  <dialog class="dlg" data-dlg aria-labelledby="dlg-h">
+    <button class="dlg__close" type="button" aria-label="Schließen" data-close><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div class="dlg__in">
+      <div class="dlg__img"><img data-d-img src="" alt=""></div>
+      <div class="dlg__txt">
+        <p class="kicker" data-d-place></p>
+        <h3 id="dlg-h" data-d-title></h3>
+        <p data-d-text></p>
+        <dl data-d-facts></dl>
+        <a class="btn" href="#kontakt" data-close>Ähnliches anfragen <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </div>
+  </dialog>
+
+  <section class="sec year" id="gartenjahr">
+    <div class="wrap">
+      <div class="year__head">
+        <div><p class="kicker" data-in>Das Gartenjahr</p><h2 class="h2" data-in data-d="1" style="margin-top:16px">Was jetzt im Garten dran ist.</h2></div>
+        <p class="lead" data-in data-d="2">Jeder Monat hat seine Arbeit. Klickt euch durchs Jahr – wir zeigen, was im Garten passiert, was wir gerade bauen und welcher Handgriff sich jetzt lohnt.</p>
+      </div>
+      <div class="months" role="tablist" aria-label="Monat wählen" data-months><span class="months__ind" data-ind></span></div>
+      <div class="year__body">
+        <div class="year__panel" role="tabpanel" data-ypanel aria-live="polite">
+          <div class="yb yb--wide"><small data-y-season></small><h3 data-y-title></h3><p data-y-text></p></div>
+          <div class="yb"><small>Im Garten</small><ul data-y-garden></ul></div>
+          <div class="yb"><small>Wir bauen gerade</small><ul data-y-we></ul></div>
+        </div>
+        <figure class="year__img" style="margin:0">
+          <img data-season="winter" src="img/erde.webp" width="1000" height="667" alt="Gartenkelle in frischer Erde" loading="lazy">
+          <img data-season="fruehling" src="img/glyzinie.webp" width="800" height="1102" alt="Blühende Glyzinie über einem Gartenweg" loading="lazy">
+          <img data-season="sommer" src="img/rosen.webp" width="1400" height="788" alt="Rosenhecken entlang eines Weges" loading="lazy">
+          <img data-season="herbst" src="img/hecke.webp" width="1200" height="800" alt="Hände mit Heckenschere beim Rückschnitt" loading="lazy">
+          <span data-y-cap></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ablauf">
+    <div class="wrap">
+      <p class="kicker" data-in>So läuft es ab</p>
+      <h2 class="h2" data-in data-d="1" style="margin-top:16px;max-width:900px">Ein Ansprechpartner, ein fester Preis, ein Termin, der hält.</h2>
+      <div class="steps">
+        <svg class="line" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2H98"/></svg>
+        <div class="st" data-in><div class="st__n">1</div><h3>Termin im Garten</h3><p>Wir kommen vorbei, messen auf und hören zu: Wie wollt ihr den Garten nutzen?</p><em>kostenlos · ca. 1 Stunde</em></div>
+        <div class="st" data-in data-d="1"><div class="st__n">2</div><h3>Plan &amp; Festpreis</h3><p>Ihr bekommt einen Entwurf und ein Angebot mit Festpreis – ohne Nachträge.</p><em>nach 7–10 Tagen</em></div>
+        <div class="st" data-in data-d="2"><div class="st__n">3</div><h3>Bau mit fester Kolonne</h3><p>Dieselben Leute vom ersten bis zum letzten Tag. Abends ist die Baustelle aufgeräumt.</p><em>Starttermin schriftlich</em></div>
+        <div class="st" data-in data-d="3"><div class="st__n">4</div><h3>Abnahme &amp; Pflege</h3><p>Gemeinsamer Rundgang, Pflegeplan für das erste Jahr – und auf Wunsch kommen wir wieder.</p><em>5 Jahre Gewährleistung</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec calc" id="rechner">
+    <div class="wrap">
+      <p class="kicker" data-in>Richtpreis-Rechner</p>
+      <h2 class="h2" data-in data-d="1" style="margin-top:16px">Was kostet mein Garten?</h2>
+      <p class="lead" data-in data-d="2" style="margin-top:18px">Ein ehrlicher Richtwert in einer Minute. Den genauen Festpreis bekommt ihr nach dem Termin vor Ort.</p>
+      <div class="calc__grid">
+        <form data-calc onsubmit="return false">
+          <div class="q">
+            <p>Was habt ihr vor?</p>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="v" value="terrasse" checked><span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 20h22M4 25h22M6 20l2-8h14l2 8M10 12V7M20 12V7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Terrasse<small>pflastern oder bauen</small></span></label>
+              <label class="opt"><input type="radio" name="v" value="rasen"><span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 24h24M6 24c0-5 1-9 3-12M11 24c0-6 1-10 4-14M17 24c0-5 2-9 5-11M22 24c0-3 1-6 3-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Rasen<small>neu anlegen</small></span></label>
+              <label class="opt"><input type="radio" name="v" value="beete"><span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26V13M15 13c-5 0-8-4-8-8 5 0 8 3 8 8ZM15 16c4 0 7-3 7-7-4 0-7 3-7 7ZM5 26h20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Beete<small>bepflanzen</small></span></label>
+              <label class="opt"><input type="radio" name="v" value="garten"><span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 26h22M8 26V15l7-6 7 6v11M13 26v-6h4v6M24 26v-7M24 19c-2 0-3-2-3-4 2 0 3 2 3 4Zm0 0c2 0 3-2 3-4-2 0-3 2-3 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ganzer Garten<small>neu gestalten</small></span></label>
+            </div>
+          </div>
+          <div class="q">
+            <p><label for="area">Fläche</label><span data-area-hint>ungefähr reicht völlig</span></p>
+            <div class="range"><input id="area" type="range" min="10" max="120" step="2" value="36" aria-describedby="area-out"><output id="area-out" data-area-out>36 m²</output></div>
+          </div>
+          <div class="q">
+            <p>Material &amp; Ausführung</p>
+            <div class="opts opts--3">
+              <label class="opt"><input type="radio" name="m" value="1" checked><span>Solide<small>Betonstein, Saat, Standardgrößen</small></span></label>
+              <label class="opt"><input type="radio" name="m" value="1.3"><span>Gehoben<small>Feinsteinzeug, Rollrasen, größere Pflanzen</small></span></label>
+              <label class="opt"><input type="radio" name="m" value="1.7"><span>Naturstein<small>Granit, Basalt, Solitärgehölze</small></span></label>
+            </div>
+          </div>
+          <div class="q">
+            <p>Extras</p>
+            <div class="checks">
+              <label class="ck"><input type="checkbox" name="x" value="alt"><span>Alten Belag oder Rasen entfernen</span><small>+ 20–30 €/m²</small></label>
+              <label class="ck"><input type="checkbox" name="x" value="licht"><span>Gartenbeleuchtung</span><small>+ 1.400–2.600 €</small></label>
+              <label class="ck"><input type="checkbox" name="x" value="wasser"><span>Automatische Bewässerung</span><small>+ 1.800–3.200 €</small></label>
+            </div>
+          </div>
+        </form>
+        <aside class="result" aria-live="polite">
+          <svg class="stone" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 120c0-50 40-90 85-90s80 30 80 75-40 75-85 75S20 165 20 120Z" fill="currentColor"/></svg>
+          <small>Euer Richtpreis</small>
+          <p class="result__price" data-price>–</p>
+          <p class="result__sub" data-dur>–</p>
+          <ul data-lines></ul>
+          <a class="btn" href="#kontakt" data-take>Termin vor Ort anfragen <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <p class="fine">Inklusive Material, Entsorgung des Aushubs und 19 % MwSt. Richtwert für gut zugängliche Gärten im Landkreis Harburg und Lüneburg.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ueber-uns">
+    <div class="wrap about">
+      <figure class="about__img" data-in style="margin:0"><img src="img/pflanzen.webp" width="1200" height="800" alt="Gärtner pflanzt Stauden in ein Hochbeet aus Holz" loading="lazy" style="object-position:62% 50%"><figcaption class="about__badge"><b>Meister</b>betrieb seit 2009</figcaption></figure>
+      <div>
+        <p class="kicker" data-in>Über uns</p>
+        <h2 class="h2" data-in data-d="1">Ein Familienbetrieb aus Winsen.</h2>
+        <p data-in>Torben Wiese hat Feldstein 2009 als Gärtnermeister mit einem Transporter und einem Kollegen gegründet. Heute sind wir vierzehn Leute – Landschaftsgärtner, zwei Azubis und Lena, die im Büro dafür sorgt, dass Termine halten.</p>
+        <p data-in>Wir arbeiten im Umkreis von etwa 40 Kilometern um Winsen. So sind wir schnell da, kennen die Böden – sandig in der Heide, schwer in der Marsch – und wissen, welche Pflanzen hier wirklich wachsen.</p>
+        <div class="vals">
+          <div data-in><b>Feste Kolonnen</b><span>Keine Subunternehmer, keine wechselnden Gesichter.</span></div>
+          <div data-in data-d="1"><b>Regionale Baumschulen</b><span>Pflanzen, die das norddeutsche Wetter kennen.</span></div>
+          <div data-in data-d="2"><b>Saubere Baustelle</b><span>Abends gefegt, Zufahrt frei, Nachbarn informiert.</span></div>
+          <div data-in data-d="3"><b>Anwachsgarantie</b><span>Was im ersten Jahr eingeht, ersetzen wir.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker" data-in>Stimmen</p>
+      <h2 class="h2" data-in data-d="1" style="margin-top:16px">Was unsere Kunden sagen.</h2>
+      <div class="quotes">
+        <figure class="qt" data-in style="margin:0"><div class="qt__stars" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg></div><blockquote>„Der Starttermin stand drei Monate vorher fest – und sie standen tatsächlich an dem Montag um sieben vor der Tür.“</blockquote><footer><i>SK</i><p><b>Sabine K.</b><span>Terrasse, Buchholz</span></p></footer></figure>
+        <figure class="qt" data-in data-d="1" style="margin:0"><div class="qt__stars" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg></div><blockquote>„Wir hatten nur eine Wiese mit Maulwurfshügeln. Torben hat sich zwei Stunden Zeit genommen und am Ende hatten wir einen Plan, der zu uns passt.“</blockquote><footer><i>MJ</i><p><b>Malte &amp; Jana R.</b><span>Ganzer Garten, Stelle</span></p></footer></figure>
+        <figure class="qt" data-in data-d="2" style="margin:0"><div class="qt__stars" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" fill="currentColor"/></svg></div><blockquote>„Seit vier Jahren machen sie unsere Pflege. Die Hecke ist gerader als je zuvor und ich muss mich um nichts kümmern.“</blockquote><footer><i>HB</i><p><b>Heinz B.</b><span>Pflegevertrag, Winsen</span></p></footer></figure>
+      </div>
+      <p class="rating" data-in><b>4,9</b><span>Durchschnitt aus 138 Bewertungen<br>bei Google und MyHammer</span></p>
+    </div>
+  </section>
+
+  <section class="sec contact" id="kontakt">
+    <div class="wrap contact__grid">
+      <div>
+        <p class="kicker" data-in>Kontakt</p>
+        <h2 class="h2" data-in data-d="1">Lasst uns euren Garten ansehen.</h2>
+        <p class="lead" data-in data-d="2">Erzählt kurz, was ihr vorhabt. Wir melden uns innerhalb von zwei Werktagen und machen einen Termin vor Ort aus – kostenlos und unverbindlich.</p>
+        <div class="person" data-in><span class="person__mono" aria-hidden="true">LW</span><p><b>Lena Wiese</b><span>Büro &amp; Terminplanung</span><br><a href="tel:+4941710000000">04171 000 00 00</a></p></div>
+      </div>
+      <div class="form" data-in data-d="1">
+        <form data-form novalidate>
+          <div class="fgrid">
+            <div class="f"><label for="k-name">Name</label><input id="k-name" name="name" autocomplete="name" required></div>
+            <div class="f"><label for="k-tel">Telefon</label><input id="k-tel" name="tel" type="tel" autocomplete="tel" required></div>
+            <div class="f"><label for="k-mail">E-Mail</label><input id="k-mail" name="mail" type="email" autocomplete="email"></div>
+            <div class="f"><label for="k-ort">PLZ und Ort</label><input id="k-ort" name="ort" autocomplete="postal-code" placeholder="21423 Winsen"></div>
+            <div class="f f--full"><label for="k-was">Was habt ihr vor?</label><select id="k-was" name="was"><option>Terrasse</option><option>Rasen</option><option>Beete und Bepflanzung</option><option>Ganzer Garten</option><option>Gartenpflege</option><option>Etwas anderes</option></select></div>
+            <div class="f f--full"><label for="k-msg">Ein paar Worte dazu <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="k-msg" name="msg" placeholder="z. B. Terrasse ca. 40 m², alter Belag muss raus, gern bis Mai"></textarea></div>
+            <div class="f f--full"><span class="vh" id="drop-l">Fotos vom Garten</span><label class="drop"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="22" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 21 6-6 4 4 3-3 7 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-files><b>Fotos vom Garten</b> hinzufügen – hilft uns bei der Einschätzung</span><input type="file" accept="image/*" multiple data-file aria-labelledby="drop-l"></label></div>
+            <div class="f f--full"><p style="font-weight:600;font-size:14.5px;margin-bottom:8px" id="cb-l">Wann erreichen wir euch am besten?</p><div class="seg" role="radiogroup" aria-labelledby="cb-l"><label><input type="radio" name="zeit" value="vormittags" checked><span>Vormittags</span></label><label><input type="radio" name="zeit" value="nachmittags"><span>Nachmittags</span></label><label><input type="radio" name="zeit" value="abends"><span>Ab 17 Uhr</span></label></div></div>
+          </div>
+          <div class="form__foot">
+            <p>Wir nutzen eure Angaben nur, um uns bei euch zu melden.</p>
+            <button class="btn" type="submit">Anfrage senden <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+          </div>
+          <p class="err" role="alert" data-err hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div><a class="brand" href="#top"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M5 23c0-8 7-15 14-15 7 0 13 5 13 12 0 7-6 11-13 11-8 0-14-2-14-8Z" fill="#c8902e"/></svg><span><b>Feldstein</b><small>Garten- und Landschaftsbau</small></span></a><p>Planung, Bau und Pflege von Hausgärten zwischen Hamburg und Lüneburg.</p></div>
+      <p><b>Adresse</b>Luhdorfer Weg 40<br>21423 Winsen (Luhe)</p>
+      <p><b>Kontakt</b><a href="tel:+4941710000000">04171 000 00 00</a><br><a href="#kontakt">Anfrage stellen</a></p>
+      <p><b>Bürozeiten</b>Mo – Do 7 – 17 Uhr<br>Fr 7 – 14 Uhr</p>
+    </div>
+    <div class="foot__demo"><span>Demo-Website · fiktiver Betrieb · gestaltet von <a href="../../index.html#beispiele">Filip Kramar</a></span><span>Fotos: Unsplash</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const now=new Date();
+
+/* Wörter der Überschrift */
+const h1=$('[data-words]');
+h1.innerHTML=h1.innerHTML.replace(/<em>(.*?)<\/em>|([^\s<]+)/g,(m,em,w,i)=>em?`<span class="w"><span><em>${em}</em></span></span>`:`<span class="w"><span>${w}</span></span>`);
+$$('.w>span',h1).forEach((s,i)=>s.style.transitionDelay=(i*.06)+'s');
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
+
+/* Nav */
+const nav=$('[data-nav]');const onS=()=>nav.classList.toggle('on',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+const burger=$('[data-burger]'),mob=$('[data-mob]');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');document.body.style.overflow=o?'hidden':''};
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$$('a',mob).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+$('[data-week]').textContent='KW '+(()=>{const d=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return Math.ceil(((d-y)/864e5+1)/7)})();
+
+/* Leistungen: Bild folgt dem Zeiger */
+const fl=$('[data-float]');
+if(fine&&!reduce){
+  const imgs={};$$('[data-svcs] .svc').forEach(s=>{const src=s.dataset.img;if(!imgs[src]){const im=new Image();im.src=src;im.alt='';fl.appendChild(im);imgs[src]=im}});
+  let x=0,y=0,cx=0,cy=0,raf;
+  const loop=()=>{cx+=(x-cx)*.16;cy+=(y-cy)*.16;fl.style.left=cx+'px';fl.style.top=cy+'px';raf=requestAnimationFrame(loop)};
+  const list=$('[data-svcs]');
+  list.addEventListener('pointerenter',e=>{cx=x=e.clientX+170;cy=y=e.clientY;fl.classList.add('on');raf=requestAnimationFrame(loop)});
+  list.addEventListener('pointerleave',()=>{fl.classList.remove('on');cancelAnimationFrame(raf)});
+  list.addEventListener('pointermove',e=>{x=e.clientX+170;y=e.clientY;const s=e.target.closest('.svc');if(s)Object.entries(imgs).forEach(([k,im])=>im.classList.toggle('on',k===s.dataset.img))});
+}
+
+/* Projekte */
+const P=[
+ {t:'Kiesgarten mit Gräsern',o:'Buchholz i. d. N.',img:'kies',w:1400,h:933,c:['pflanzen','wege'],wide:1,f:[['Fläche','340 m²'],['Bauzeit','5 Wochen'],['Material','Elbkies, Cortenstahl-Kanten'],['Pflanzen','Gräser, Lavendel, Kugelahorn']],x:'Ein pflegeleichter Vorgarten ohne Schotterwüste: Kies als Mulch, dazwischen trockenheitsverträgliche Gräser und Stauden, die auch im Winter Struktur zeigen.'},
+ {t:'Rasen mit Trittplatten',o:'Seevetal-Maschen',img:'rasen',w:1400,h:1174,c:['wege'],f:[['Fläche','180 m²'],['Bauzeit','2 Wochen'],['Material','Rollrasen, Muschelkalk-Platten'],['Besonderheit','Mähkante aus Granit']],x:'Neuer Rollrasen auf verbessertem Boden, dazu große Trittplatten bis zum Gartenhaus – bündig verlegt, damit der Mäher einfach drüberfährt.'},
+ {t:'Rosenweg am alten Hof',o:'Lüneburg-Ochtmissen',img:'rosen',w:1400,h:788,c:['pflanzen','wege'],f:[['Länge','64 m'],['Bauzeit','3 Wochen'],['Material','Ziegelsplitt, Buchsbaum-Ersatz Ilex'],['Pflanzen','42 Strauchrosen']],x:'Ein Weg aus rotem Ziegelsplitt, gesäumt von Strauchrosen und niedrigen Ilex-Hecken statt Buchsbaum – schön und unempfindlich gegen den Zünsler.'},
+ {t:'Hochbeete aus Lärche',o:'Winsen (Luhe)',img:'hochbeet',w:1400,h:933,c:['pflanzen'],f:[['Umfang','6 Hochbeete'],['Bauzeit','4 Tage'],['Material','Sibirische Lärche, unbehandelt'],['Extra','Tropfbewässerung']],x:'Sechs Hochbeete in Arbeitshöhe mit Wühlmausgitter und Tropfschlauch – der Gemüsegarten für die Familie, ohne krummen Rücken.'},
+ {t:'Naturgarten mit Teich',o:'Jesteburg',img:'natur',w:1000,h:750,c:['wasser','pflanzen'],f:[['Fläche','900 m²'],['Bauzeit','8 Wochen'],['Teich','22 m², bis 1,2 m tief'],['Pflanzen','Heimische Stauden und Sträucher']],x:'Aus einer kahlen Rasenfläche wurde ein Garten für Libellen, Vögel und Kinder: Teich mit Flachwasserzone, Wildstauden und ein Holzsteg zum Sitzen.'},
+ {t:'Garten am Backsteinhaus',o:'Tostedt',img:'backstein',w:1400,h:933,c:['pflanzen','terrasse'],f:[['Fläche','650 m²'],['Bauzeit','6 Wochen'],['Material','Klinker, alter Feldstein'],['Pflanzen','Hortensien, Rosen, Eibe']],x:'Ein Garten, der zum Haus von 1912 passt: Klinkerterrasse, Beete mit Feldsteinkante aus dem eigenen Aushub und Hortensien, die im Schatten der Linde gedeihen.'},
+ {t:'Terrasse mit Feuerstelle',o:'Rosengarten-Nenndorf',img:'abend',w:1400,h:1050,c:['terrasse'],f:[['Fläche','60 m²'],['Bauzeit','3 Wochen'],['Material','Basalt, Cortenstahl'],['Licht','12 LED-Strahler, App-gesteuert']],x:'Eine Terrasse für lange Abende: Basaltplatten, eine eingelassene Feuerstelle und warmes Licht in den Beeten, das sich per Handy dimmen lässt.'},
+ {t:'Geschwungener Hauptweg',o:'Stelle',img:'weg',w:1400,h:933,c:['wege'],f:[['Länge','45 m'],['Bauzeit','10 Tage'],['Material','Betonpflaster, Rasenfugen'],['Besonderheit','versickerungsfähig']],x:'Ein breiter Weg vom Carport zur Haustür, mit sanftem Schwung um die alte Eiche – Regenwasser versickert direkt in den Fugen.'}
+];
+const grid=$('[data-grid]');
+grid.innerHTML=P.map((p,i)=>`<button type="button" class="card${p.wide?' wide':''}" data-i="${i}" data-c="${p.c.join(' ')}" data-in aria-label="Projekt ansehen: ${p.t}, ${p.o}"><img src="img/${p.img}.webp" width="${p.w}" height="${p.h}" alt="" loading="lazy"><span class="card__tags">${p.c.map(c=>`<span>${{pflanzen:'Bepflanzung',wege:'Wege',terrasse:'Terrasse',wasser:'Wasser'}[c]}</span>`).join('')}</span><span class="card__plus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="card__txt"><small>${p.o}</small><b>${p.t}</b></span></button>`).join('');
+$$('[data-chips] .chip').forEach(ch=>ch.addEventListener('click',()=>{$$('[data-chips] .chip').forEach(c=>c.setAttribute('aria-pressed',c===ch));const f=ch.dataset.f;
+  $$('.card',grid).forEach(c=>{const show=f==='alle'||c.dataset.c.split(' ').includes(f);c.classList.toggle('hide',!show);c.classList.toggle('wide',show&&f==='alle'&&!!P[c.dataset.i].wide);if(show&&!reduce){c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,.9,.24,1)'})}})}));
+const dlg=$('[data-dlg]');
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const p=P[c.dataset.i];
+  $('[data-d-img]').src='img/'+p.img+'.webp';$('[data-d-img]').alt=p.t;$('[data-d-place]').textContent=p.o;$('[data-d-title]').textContent=p.t;$('[data-d-text]').textContent=p.x;
+  $('[data-d-facts]').innerHTML=p.f.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+$$('[data-close]',dlg).forEach(b=>b.addEventListener('click',()=>dlg.close()));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* Gartenjahr */
+const M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],ML=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const Y=[
+ ['winter','Ruhe im Beet, Zeit zum Planen','Der Garten schläft, der Kalender nicht: Wer jetzt plant, bekommt im Frühjahr den Wunschtermin.',['Gehölze bei frostfreiem Wetter schneiden','Vogelhäuser reinigen','Kübelpflanzen kontrollieren'],['Planungen für das Frühjahr','Baumfällungen mit Genehmigung','Pflaster bei offenem Boden']],
+ ['winter','Letzte Chance für den großen Schnitt','Bis Ende Februar sind starke Rückschnitte an Hecken erlaubt – danach beginnt die Brutzeit.',['Hecken radikal zurückschneiden','Obstbäume auslichten','Sommerblüher wie Hibiskus schneiden'],['Heckenschnitt und Rodungen','Erdarbeiten für Terrassen','Material für die Saison bestellen']],
+ ['fruehling','Der Garten wacht auf','Wenn die Forsythie blüht, ist Zeit für den Rosenschnitt – und der Rasen bekommt seine erste Pflege.',['Rosen schneiden','Rasen vertikutieren und düngen','Stauden teilen'],['Terrassen und Wege','Rasenflächen vorbereiten','Pflanzungen von Gehölzen']],
+ ['fruehling','Säen, pflanzen, Teich putzen','Der Boden ist warm genug: Jetzt gehen Rasensaat und die meisten Stauden in die Erde.',['Rasen säen oder Rollrasen legen','Teich reinigen','Sommerzwiebeln setzen'],['Rollrasen und Neuanlagen','Bewässerung in Betrieb nehmen','Hochbeete bauen']],
+ ['fruehling','Nach den Eisheiligen','Ab Mitte Mai ist Frost kein Thema mehr – Zeit für Sommerblumen und empfindliche Kübelpflanzen.',['Sommerblumen pflanzen','Kübelpflanzen rausstellen','Rasen regelmäßig mähen'],['Pflanzungen','Terrassen mit Überdachung','Teichbau']],
+ ['sommer','Formschnitt um Johanni','Um den 24. Juni treiben Hecken kurz nicht weiter – der ideale Moment für einen schonenden Formschnitt.',['Hecken in Form schneiden','Verblühtes entfernen','Morgens gießen statt abends'],['Pflasterarbeiten in Hochsaison','Heckenschnitt','Beleuchtung einbauen']],
+ ['sommer','Hochsommer: gießen und genießen','Lieber selten und durchdringend gießen als täglich ein bisschen – so wurzeln Pflanzen tiefer.',['Lavendel nach der Blüte schneiden','Rasen nicht zu kurz mähen','Erdbeeren teilen'],['Terrassen und Holzdecks','Wasserspiele und Brunnen','Pflegeverträge']],
+ ['sommer','Die beste Zeit für neuen Rasen','Warmer Boden und mehr Regen: Ende August keimt Rasensaat schneller als im Frühjahr.',['Zweiter Heckenschnitt','Rasen neu säen','Herbstblüher pflanzen'],['Rasen-Neuanlagen','Planungen für den Herbst','Wege und Einfahrten']],
+ ['herbst','Pflanzzeit beginnt','Jetzt gepflanzt, haben Stauden und Sträucher bis zum Frühjahr Zeit, Wurzeln zu bilden.',['Stauden und Gräser pflanzen','Rasen mit Herbstdünger stärken','Blumenzwiebeln stecken'],['Große Pflanzungen','Hecken setzen','Teiche winterfest machen']],
+ ['herbst','Hauptpflanzzeit für Gehölze','Bäume, Hecken und Rosen wachsen jetzt am besten an – viele als günstige Ware ohne Topf.',['Laub auf die Beete statt in die Tonne','Rosen pflanzen','Kübelpflanzen reinholen'],['Wurzelnackte Hecken','Bäume pflanzen','Laub- und Herbstpflege']],
+ ['herbst','Den Garten einpacken','Wasserleitungen entleeren, empfindliche Pflanzen schützen – dann darf der Winter kommen.',['Außenwasserhähne entleeren','Rosen anhäufeln','Gartengeräte säubern'],['Winterschutz','Letzte Pflanzungen bei offenem Boden','Planungsgespräche']],
+ ['winter','Zeit für Pläne – und Gutscheine','Der Garten ruht. Ideal, um in Ruhe über das nächste Jahr zu sprechen – oder Pflege zu verschenken.',['Weihnachtsbaum später als Mulch nutzen','Wege streuen statt salzen','Futterstellen auffüllen'],['Entwürfe fürs Frühjahr','Gehölzschnitt bei mildem Wetter','Gutscheine für Gartenpflege']]
+];
+const SN={winter:'Winter',fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst'};
+const mo=$('[data-months]'),ind=$('[data-ind]');
+M.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='mon';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.setAttribute('aria-label',ML[i]);b.tabIndex=-1;b.innerHTML=m+(i===now.getMonth()?'<span class="now">jetzt</span>':'');mo.appendChild(b)});
+const mons=$$('.mon',mo);
+const setMon=(i,focus)=>{const d=Y[i];mons.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});if(focus)mons[i].focus();
+  const b=mons[i];ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft-5}px)`;
+  $('[data-y-season]').textContent=ML[i]+' · '+SN[d[0]];$('[data-y-title]').textContent=d[1];$('[data-y-text]').textContent=d[2];
+  $('[data-y-garden]').innerHTML=d[3].map(x=>`<li>${x}</li>`).join('');$('[data-y-we]').innerHTML=d[4].map(x=>`<li>${x}</li>`).join('');
+  $$('[data-season]').forEach(im=>im.classList.toggle('on',im.dataset.season===d[0]));$('[data-y-cap]').textContent=SN[d[0]];
+  const pn=$('[data-ypanel]');pn.classList.remove('swap');void pn.offsetWidth;pn.classList.add('swap')};
+mons.forEach((b,i)=>{b.addEventListener('click',()=>setMon(i));b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();setMon((i+k+12)%12,true)}})});
+setMon(now.getMonth());addEventListener('resize',()=>{const b=mons.find(b=>b.getAttribute('aria-selected')==='true');ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft-5}px)`});
+
+/* Rechner */
+const R={terrasse:{min:10,max:120,def:36,st:2,lo:110,hi:150,unit:'m²',days:a=>Math.ceil(a/9)+3,name:'Terrasse'},rasen:{min:30,max:600,def:150,st:10,lo:13,hi:19,unit:'m²',days:a=>Math.ceil(a/120)+1,name:'Rasen'},beete:{min:5,max:150,def:25,st:1,lo:48,hi:85,unit:'m²',days:a=>Math.ceil(a/15)+1,name:'Beete'},garten:{min:100,max:1500,def:400,st:20,lo:85,hi:150,unit:'m²',days:a=>Math.ceil(a/30)+5,name:'Ganzer Garten'}};
+const cf=$('[data-calc]'),area=$('#area'),aout=$('[data-area-out]'),price=$('[data-price]'),dur=$('[data-dur]'),lines=$('[data-lines]');
+const eur=n=>new Intl.NumberFormat('de-DE').format(Math.round(n/100)*100)+' €';
+let shown=[0,0],anim;
+const tween=(a,b)=>{cancelAnimationFrame(anim);if(reduce){price.textContent=eur(b[0])+' – '+eur(b[1]);shown=b;return}const s=shown.slice(),t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/600),e=1-Math.pow(1-p,3);const v=[s[0]+(b[0]-s[0])*e,s[1]+(b[1]-s[1])*e];price.textContent=eur(v[0])+' – '+eur(v[1]);if(p<1)anim=requestAnimationFrame(step);else shown=b};anim=requestAnimationFrame(step)};
+const fillRange=()=>area.style.setProperty('--p',((area.value-area.min)/(area.max-area.min)*100)+'%');
+let cur='terrasse';
+function calc(){const v=cf.v.value,r=R[v];if(v!==cur){cur=v;area.min=r.min;area.max=r.max;area.step=r.st;area.value=r.def}
+  const a=+area.value,m=+cf.m.value;aout.textContent=a+' m²';fillRange();
+  let lo=a*r.lo*m,hi=a*r.hi*m;const L=[[`${r.name}, ${a} m²`,eur(lo)+' – '+eur(hi)]];
+  const x=$$('input[name=x]:checked',cf).map(i=>i.value);
+  if(x.includes('alt')){lo+=a*20;hi+=a*30;L.push(['Altes entfernen und entsorgen',eur(a*20)+' – '+eur(a*30)])}
+  if(x.includes('licht')){lo+=1400;hi+=2600;L.push(['Gartenbeleuchtung','1.400 – 2.600 €'])}
+  if(x.includes('wasser')){lo+=1800;hi+=3200;L.push(['Bewässerung','1.800 – 3.200 €'])}
+  lo=Math.max(lo,2500);hi=Math.max(hi,3200);
+  tween(shown,[lo,hi]);const d=r.days(a)+(x.includes('alt')?2:0)+(x.includes('wasser')?2:0)+(x.includes('licht')?1:0);
+  dur.textContent='Bauzeit etwa '+(d<10?d+' Arbeitstage':Math.round(d/5)+' Wochen');
+  lines.innerHTML=L.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('');
+}
+cf.addEventListener('input',calc);calc();
+$('[data-take]').addEventListener('click',()=>{const r=R[cf.v.value];const sel=$('#k-was');sel.value={terrasse:'Terrasse',rasen:'Rasen',beete:'Beete und Bepflanzung',garten:'Ganzer Garten'}[cf.v.value];const x=$$('input[name=x]:checked',cf).map(i=>i.closest('.ck').querySelector('span').textContent);$('#k-msg').value=`${r.name}, ca. ${area.value} m², ${$('input[name=m]:checked',cf).closest('.opt').querySelector('span').firstChild.textContent.trim()}${x.length?', '+x.join(', '):''}. Richtpreis laut Rechner: ${price.textContent}.`});
+
+/* Kontakt */
+const form=$('[data-form]'),err=$('[data-err]');
+$('[data-file]').addEventListener('change',e=>{const n=e.target.files.length;$('[data-files]').innerHTML=n?`<b>${n} ${n===1?'Foto':'Fotos'}</b> ausgewählt`:'<b>Fotos vom Garten</b> hinzufügen – hilft uns bei der Einschätzung'});
+form.addEventListener('submit',e=>{e.preventDefault();const req=[$('#k-name'),$('#k-tel')];let bad=req.filter(f=>!f.value.trim());req.forEach(f=>f.setAttribute('aria-invalid',bad.includes(f)));
+  if(bad.length){err.textContent='Bitte Name und Telefonnummer eintragen – dann rufen wir zurück.';err.hidden=false;bad[0].focus();return}
+  const name=$('#k-name').value.trim().split(' ')[0].replace(/[<>&"]/g,'');
+  form.parentElement.innerHTML=`<div class="ok" role="status"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 44c0-17 13-31 28-31s26 11 26 26-12 23-27 23c-17 0-27-4-27-18Z" fill="#c8902e"/><path d="m24 38 8 8 16-17" fill="none" stroke="#1f2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Danke, ${name}!</h3><p>Lena meldet sich innerhalb von zwei Werktagen ${$('input[name=zeit]:checked').value} bei euch, um einen Termin im Garten auszumachen.</p><small>Demo: Es wurde nichts verschickt.</small></div>`});
+
+/* Reveal + Zähler */
+if('IntersectionObserver' in window&&!reduce){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  $$('[data-in]').forEach(el=>io.observe(el));
+  const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,end=+el.dataset.count,t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+  $$('[data-count]').forEach(el=>co.observe(el));
+}else $$('[data-in]').forEach(el=>el.classList.add('in'));
+})();
+</script>
+</body>
+</html>

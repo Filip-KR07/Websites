@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ewer – Küche am Wasser · Stade</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Saisonale norddeutsche Küche am Hansehafen in Stade. Fisch vom Kutter, Gemüse aus Kehdingen, Wein aus kleinen Gütern. Tisch online reservieren.">
+<meta name="theme-color" content="#173029">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173029'/%3E%3Cpath d='M15 5v19M15 6l9 16h-9M15 9l-7 13h7' fill='none' stroke='%23f3eee4' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6 25c3 2 17 2 20 0' stroke='%23d08a5c' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/*
+  VOICE   Ruhig, norddeutsch, ein bisschen trocken. Wir reden über Zutaten, nicht über uns.
+  IDEA    Ein Ewer war das Arbeitsboot der Elbe – flach, robust, immer beladen. So ist die Küche.
+  PICTURE Große Serifenschrift neben einem Teller im Bogenfenster; eine Tafel, die jeden Tag anders ist.
+  COLOUR  Flaschengrün und Leinen als Grund, Rost als einziger Akzent.
+  TYPE    Instrument Serif für Überschriften (kursiv für Betonung), Hanken Grotesk für Text.
+*/
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--green:#173029;--green2:#20403a;--green3:#2c5149;--paper:#f3eee4;--paper2:#e9e1d2;--card:#fbf8f2;--ink:#1a1c19;--muted:#5b5d55;--rust:#a7461f;--rust2:#8c3a19;--peach:#e2a27b;--line:#d5cab7;--ease:cubic-bezier(.2,.8,.2,1);--serif:"Instrument Serif",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:.95;letter-spacing:-.01em}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--rust)}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.wrap{max-width:1260px;margin:0 auto;padding:0 max(22px,4.2vw)}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.num{font-family:var(--serif);font-style:italic;font-size:20px;letter-spacing:0;text-transform:none;color:var(--rust)}
+.btn{--bg:var(--rust);--fg:#fff;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--bg);color:var(--fg);font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background-color .3s,transform .3s var(--ease)}
+.btn:hover{background:var(--rust2)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn--line{--bg:transparent;--fg:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn--line:hover{background:var(--ink);color:var(--paper)}
+.btn--paper{--bg:var(--paper);--fg:var(--green)}
+.btn--paper:hover{background:#fff}
+.sec{padding:clamp(84px,11vw,150px) 0}
+.head{display:grid;gap:18px;margin-bottom:clamp(40px,5vw,64px)}
+.head h2{font-size:clamp(48px,6.4vw,92px)}
+.head p.lead{max-width:540px;color:var(--muted);font-size:18px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:30;transition:background-color .35s,box-shadow .35s}
+.nav.on{background:rgba(243,238,228,.94);-webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav__in{display:flex;align-items:center;gap:28px;height:84px;transition:height .35s}
+.nav.on .nav__in{height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav__links{display:flex;gap:30px}
+.nav__links a{text-decoration:none;font-weight:500;font-size:15.5px;position:relative;padding:6px 0}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav__links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.burger{display:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--paper2);cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:1.5px;background:var(--ink);transition:transform .35s var(--ease),top .35s var(--ease)}
+.burger span:first-child{top:19px}.burger span:last-child{top:26px}
+.menu-open .burger span:first-child{top:22.5px;transform:rotate(45deg)}
+.menu-open .burger span:last-child{top:22.5px;transform:rotate(-45deg)}
+.mob{position:fixed;inset:0;z-index:25;background:var(--green);color:var(--paper);padding:110px max(22px,4.2vw) 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .6s var(--ease);visibility:hidden}
+.menu-open .mob{transform:none;visibility:visible}
+.mob a{font-family:var(--serif);font-size:48px;line-height:1.15;text-decoration:none}
+.mob a em{color:var(--peach)}
+.mob p{margin-top:auto;color:#b9c4bd;font-size:15px}
+.menu-open .nav{background:transparent;box-shadow:none;color:var(--paper)}
+.menu-open .nav .logo small{color:#b9c4bd}
+.menu-open .burger{background:var(--green3)}.menu-open .burger span{background:var(--paper)}
+
+/* Hero */
+.hero{padding:calc(84px + clamp(28px,5vw,64px)) 0 clamp(60px,8vw,110px);position:relative}
+.hero__grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,80px);align-items:end}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:500;margin-bottom:28px}
+.status i{width:8px;height:8px;border-radius:50%;background:#3f8f5e;box-shadow:0 0 0 4px rgba(63,143,94,.16)}
+.status.closed i{background:var(--rust);box-shadow:0 0 0 4px rgba(167,70,31,.14)}
+.hero h1{font-size:clamp(62px,9.2vw,148px);line-height:.9}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .l>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.ready .hero h1 .l>span{transform:none}
+.hero h1 .l:nth-child(2)>span{transition-delay:.09s}.hero h1 .l:nth-child(3)>span{transition-delay:.18s}
+.hero__lead{max-width:470px;margin:30px 0 34px;font-size:19px;color:#3d3f39}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero__facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(48px,6vw,76px);padding-top:22px;border-top:1px solid var(--line)}
+.hero__facts b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin-bottom:4px}
+.hero__facts span{font-size:14.5px;color:var(--muted);line-height:1.45;display:block}
+.arch{position:relative;margin:0}
+.arch__img{border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5.15;background:var(--paper2);clip-path:inset(100% 0 0 0 round 999px 999px 18px 18px);transition:clip-path 1.4s var(--ease) .15s}
+.ready .arch__img{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}
+.arch__img img{width:100%;height:100%;object-fit:cover;object-position:42% 50%;transform:scale(1.12);transition:transform 2.4s var(--ease) .15s}
+.ready .arch__img img{transform:scale(1)}
+.tag{position:absolute;left:-28px;bottom:42px;background:var(--card);border-radius:14px;padding:16px 18px 15px;box-shadow:0 18px 40px -18px rgba(23,48,41,.35);max-width:250px;opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease) 1s,transform .8s var(--ease) 1s}
+.ready .tag{opacity:1;transform:none}
+.tag small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.tag b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.1;margin:5px 0 4px}
+.tag span{font-size:14px;color:var(--muted);display:block}
+.tag em{display:block;font-style:normal;font-family:var(--serif);font-size:22px;color:var(--rust);margin-top:6px}
+.ring{position:absolute;right:-18px;top:-22px;width:118px;height:118px;color:var(--green)}
+.ring text{font:600 10.5px/1 "Hanken Grotesk",sans-serif;letter-spacing:.24em;text-transform:uppercase;fill:currentColor}
+.ring g{transform-origin:60px 60px;animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+/* Tageskarte */
+.board{background:var(--green);color:var(--paper);border-radius:28px;display:grid;grid-template-columns:1fr .86fr;overflow:hidden;position:relative}
+.board__txt{padding:clamp(34px,5vw,72px)}
+.board .eyebrow{color:#aebdb4}
+.board h2{font-size:clamp(46px,5.6vw,82px);margin:18px 0 10px}
+.board h2 em{color:var(--peach)}
+.board__date{font-size:17px;color:#c4cfc8}
+.board__date b{color:var(--paper);font-weight:600}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:22px 0;border-bottom:1px dashed rgba(243,238,228,.24)}
+.dish:first-of-type{margin-top:28px;border-top:1px dashed rgba(243,238,228,.24)}
+.dish h3{font-size:29px;line-height:1.1}
+.dish p{grid-column:1;color:#b9c4bd;font-size:15.5px}
+.dish strong{grid-row:1;grid-column:2;font-family:var(--serif);font-weight:400;font-size:27px;white-space:nowrap}
+.board__note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:15px;color:#c4cfc8}
+.board__note svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--peach)}
+.board__img{position:relative;min-height:420px}
+.board__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.board__img figcaption{position:absolute;left:20px;bottom:20px;background:rgba(23,48,41,.86);color:var(--paper);font-size:14px;padding:9px 14px;border-radius:999px}
+
+/* Karte */
+.menu{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(36px,6vw,96px);align-items:start}
+.menu__pic{position:sticky;top:100px;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--paper2)}
+.menu__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.menu__pic img.on{opacity:1;transform:none}
+.menu__pic figcaption{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;gap:12px;align-items:flex-end;color:#fff;font-size:14px;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.menu__pic figcaption b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.05;text-shadow:0 1px 16px rgba(0,0,0,.45)}
+.tabs{display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--paper2);width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:28px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--muted);transition:background-color .3s,color .3s}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px -8px rgba(23,48,41,.25)}
+.panel{animation:fade .6s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.item{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:4px 14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:clamp(25px,2.4vw,31px);line-height:1.1}
+.item h3 abbr{font-family:"Hanken Grotesk",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-decoration:none;border:1px solid #6c8f5f;color:#4c6e40;border-radius:999px;padding:2px 7px;vertical-align:middle;margin-left:8px;position:relative;top:-3px}
+.item i{border-bottom:1.5px dotted #b4a993;transform:translateY(-5px)}
+.item strong{font-family:var(--serif);font-weight:400;font-size:26px;white-space:nowrap}
+.item p{grid-column:1/-1;color:var(--muted);font-size:15.5px;max-width:560px}
+.menu__foot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:34px;padding:22px 24px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.menu__foot b{font-family:var(--serif);font-weight:400;font-size:28px;display:block;line-height:1.1}
+.menu__foot span{color:var(--muted);font-size:15px}
+.menu__foot small{font-size:13.5px;color:var(--muted);flex-basis:100%}
+
+/* Haus */
+.house{background:var(--paper2)}
+.house__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,100px);align-items:center}
+.collage{position:relative;padding-bottom:16%}
+.collage__a{border-radius:22px;overflow:hidden;aspect-ratio:5/4}
+.collage__b{position:absolute;right:-4%;bottom:0;width:44%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:0 0 0 10px var(--paper2)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.house h2{font-size:clamp(46px,5.4vw,80px);margin:18px 0 26px}
+.house__txt p{color:#3d3f39;margin-bottom:16px;max-width:520px}
+.house__txt p:first-of-type::first-letter{font-family:var(--serif);float:left;font-size:76px;line-height:.82;padding:6px 10px 0 0;color:var(--rust)}
+.sign{display:flex;align-items:center;gap:14px;margin-top:28px}
+.sign svg{width:120px;height:44px;color:var(--green)}
+.sign span{font-size:14.5px;color:var(--muted);line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:clamp(60px,7vw,96px);border-top:1px solid #cdbfa8;padding-top:30px}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,5vw,70px);line-height:1}
+.stats span{font-size:15px;color:var(--muted)}
+
+/* Abende */
+.ev{display:grid;grid-template-columns:110px 1fr auto;gap:24px 36px;align-items:center;padding:30px 0;border-top:1px solid var(--line);position:relative}
+.ev:last-child{border-bottom:1px solid var(--line)}
+.ev::before{content:"";position:absolute;inset:0 calc(-1*max(22px,2vw));border-radius:18px;background:var(--card);opacity:0;transition:opacity .35s;z-index:-1}
+.ev:hover::before{opacity:1}
+.evs{position:relative;z-index:0}
+.ev__d{font-family:var(--serif);line-height:.9}
+.ev__d b{display:block;font-weight:400;font-size:64px}
+.ev__d span{font-family:"Hanken Grotesk",sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+.ev h3{font-size:clamp(30px,3vw,40px);margin-bottom:8px}
+.ev p{color:var(--muted);max-width:620px}
+.ev__meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ev__meta span{font-size:13.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--paper2)}
+
+/* Reservieren */
+.res{background:var(--green);color:var(--paper)}
+.res__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,6vw,90px);align-items:start}
+.res .eyebrow{color:#aebdb4}
+.res h2{font-size:clamp(50px,6vw,88px);margin:18px 0 24px}
+.res h2 em{color:var(--peach)}
+.res__info{color:#c4cfc8;max-width:400px}
+.res__list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.res__list li{display:flex;gap:12px;font-size:15.5px;color:#d6ded9}
+.res__list svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--peach)}
+.res__phone{display:inline-block;margin-top:30px;font-family:var(--serif);font-size:34px;text-decoration:none;border-bottom:1px solid rgba(243,238,228,.35)}
+.book{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 70px -30px rgba(0,0,0,.45)}
+.book fieldset{border:0;padding:0;margin:0 0 26px}
+.book legend{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding:0;display:flex;width:100%;justify-content:space-between}
+.book legend span{letter-spacing:0;text-transform:none;font-weight:500}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:thin}
+.day{flex:none;width:66px;padding:10px 0 11px;border:0;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:center;scroll-snap-align:start;transition:background-color .25s,box-shadow .25s,color .25s}
+.day small{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.day b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
+.day em{display:block;font-style:normal;font-size:11.5px;color:var(--muted)}
+.day:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--ink)}
+.day[aria-pressed=true]{background:var(--green);color:var(--paper);box-shadow:none}
+.day[aria-pressed=true] small,.day[aria-pressed=true] em{color:#c4cfc8}
+.day:disabled{cursor:not-allowed;background:transparent;opacity:.55}
+.day:disabled b{text-decoration:line-through;text-decoration-thickness:1px}
+.row2{display:grid;grid-template-columns:auto 1fr;gap:26px}
+.step{display:inline-flex;align-items:center;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:var(--paper)}
+.step button{width:46px;height:46px;border:0;border-radius:50%;background:transparent;font-size:22px;line-height:1;cursor:pointer}
+.step button:hover:not(:disabled){background:var(--paper2)}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:92px;text-align:center;font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:12px 18px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:15px;transition:background-color .25s,box-shadow .25s}
+.seg input:checked+span{background:var(--green);color:var(--paper);box-shadow:none}
+.seg input:focus-visible+span{outline:2px solid var(--rust);outline-offset:2px}
+.seg input:disabled+span{opacity:.5;cursor:not-allowed;text-decoration:line-through}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time{padding:12px 0;border:0;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:15px;cursor:pointer;transition:background-color .25s,box-shadow .25s,color .25s}
+.time:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--ink)}
+.time[aria-pressed=true]{background:var(--rust);color:#fff;box-shadow:none}
+.time:disabled{cursor:not-allowed;color:#a39d90;background:transparent;text-decoration:line-through}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.f input,.f textarea{width:100%;border:0;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);padding:14px 15px;font:inherit;font-size:16px;color:var(--ink);transition:box-shadow .25s}
+.f textarea{min-height:84px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--green)}
+.f--full{grid-column:1/-1}
+.f input[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--rust)}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:22px;border-top:1px dashed var(--line)}
+.sum p{font-size:15.5px;color:var(--muted)}
+.sum p b{display:block;color:var(--ink);font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
+.err{color:var(--rust2);font-size:14.5px;font-weight:600;margin-top:12px}
+.ok{text-align:center;padding:30px 10px}
+.ok svg{width:70px;height:70px;margin:0 auto 16px;color:var(--green)}
+.ok h3{font-size:44px;margin-bottom:10px}
+.ok p{color:var(--muted)}
+.ok small{display:block;margin-top:16px;font-size:13.5px;color:var(--muted)}
+
+/* Galerie */
+.gal{display:grid;grid-template-columns:1.3fr .7fr 1fr;grid-template-rows:280px 280px;gap:16px}
+.gal figure{margin:0;border-radius:20px;overflow:hidden;position:relative}
+.gal figure:first-child{grid-row:span 2}
+.gal figure:nth-child(4){grid-column:2/4}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:14px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+
+/* Anfahrt */
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:start}
+.visit h2{font-size:clamp(48px,6vw,86px);margin:18px 0 30px}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours th,.hours td{text-align:left;padding:13px 0;border-bottom:1px solid var(--line);font-weight:400}
+.hours td{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{font-weight:700}
+.hours tr.today th::after{content:"heute";margin-left:10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--rust);padding:3px 8px;border-radius:999px;vertical-align:2px}
+.hours .rest{color:var(--muted)}
+.addr{margin-top:30px;display:grid;gap:6px;font-size:16.5px}
+.addr a{font-weight:600}
+.map{border-radius:24px;overflow:hidden;background:#dfe5df;position:relative;aspect-ratio:1.15}
+.map svg{width:100%;height:100%;display:block}
+.pin{transform-origin:50% 100%;animation:pin 2.8s var(--ease) infinite}
+@keyframes pin{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.map__card{position:absolute;left:18px;bottom:18px;right:18px;max-width:320px;background:var(--card);border-radius:16px;padding:16px 18px;font-size:14.5px;box-shadow:0 14px 30px -16px rgba(0,0,0,.35)}
+.map__card b{font-family:var(--serif);font-weight:400;font-size:24px;display:block;line-height:1.1;margin-bottom:4px}
+.map__card span{color:var(--muted)}
+
+/* Footer */
+.foot{background:var(--green);color:var(--paper);padding:clamp(70px,9vw,120px) 0 34px}
+.foot__big{font-family:var(--serif);font-size:clamp(60px,11vw,170px);line-height:.9;letter-spacing:-.02em}
+.foot__big em{color:var(--peach)}
+.foot__cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:clamp(50px,6vw,80px);padding-top:30px;border-top:1px solid rgba(243,238,228,.18);font-size:15.5px;color:#c4cfc8}
+.foot__cols b{display:block;color:var(--paper);font-weight:600;margin-bottom:8px}
+.foot__cols a{text-decoration:none}
+.foot__cols a:hover{text-decoration:underline}
+.foot__demo{margin-top:46px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#9fb0a7}
+.foot__demo a{color:var(--paper)}
+
+/* Reveal */
+.js [data-in]{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js [data-in].in{opacity:1;transform:none}
+.js [data-in="img"]{opacity:1;transform:none;clip-path:inset(12% 0 0 0 round 20px);transition:clip-path 1.3s var(--ease)}
+.js [data-in="img"].in{clip-path:inset(0 0 0 0 round 20px)}
+[data-d="1"]{transition-delay:.08s!important}[data-d="2"]{transition-delay:.16s!important}[data-d="3"]{transition-delay:.24s!important}
+
+@media (max-width:1020px){
+  .nav__links{display:none}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .hero__grid,.board,.menu,.house__grid,.res__grid,.visit{grid-template-columns:1fr}
+  .arch{max-width:520px;margin:10px auto 0;width:100%}
+  .tag{left:-8px}
+  .menu__pic{position:relative;top:0;aspect-ratio:16/10}
+  .board__img{min-height:320px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:240px 240px 240px}
+  .gal figure:first-child{grid-row:auto;grid-column:1/-1}
+  .gal figure:nth-child(4){grid-column:auto}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .hero h1{font-size:clamp(52px,15vw,80px)}
+  .hero__facts{grid-template-columns:1fr;gap:16px}
+  .hero__facts b{font-size:26px}
+  .ring{width:96px;height:96px;right:-6px;top:-14px}
+  .ev{grid-template-columns:76px 1fr;gap:10px 20px}
+  .ev__d b{font-size:52px}
+  .ev .btn{grid-column:1/-1;justify-self:start}
+  .row2,.fields{grid-template-columns:1fr}
+  .times{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:1fr;grid-template-rows:none}
+  .gal figure{aspect-ratio:4/3}
+  .gal figure:first-child{grid-column:auto}
+  .foot__cols{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr auto}
+  .item i{display:none}
+  .item h3 abbr{top:-2px}
+  .mob a{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .l>span,.tag{transform:none;opacity:1}
+  .arch__img{clip-path:none}.arch__img img{transform:none}
+  .js [data-in],.js [data-in="img"]{opacity:1;transform:none;clip-path:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#karte">Zur Speisekarte springen</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="Ewer – zur Startseite">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M16 4v22M16 5l10 18H16M16 9l-8 14h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 27c4 2.6 20 2.6 24 0" fill="none" stroke="#a7461f" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span><b>Ewer</b><small>Küche am Wasser</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Hauptmenü">
+      <a href="#tafel">Tageskarte</a><a href="#karte">Karte</a><a href="#haus">Das Haus</a><a href="#abende">Abende</a><a href="#anfahrt">Anfahrt</a>
+    </nav>
+    <a class="btn" href="#reservieren">Tisch reservieren</a>
+    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mob" data-burger><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mob" id="mob" aria-label="Mobiles Menü" data-mob>
+  <a href="#tafel">Tageskarte</a><a href="#karte">Die Karte</a><a href="#haus">Das Haus</a><a href="#abende">Abende</a><a href="#reservieren"><em>Tisch reservieren</em></a><a href="#anfahrt">Anfahrt</a>
+  <p>Wasser West 12 · 21682 Stade · Mi–So geöffnet</p>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="status" data-status><i></i><span>Öffnungszeiten werden geladen</span></p>
+        <h1><span class="l"><span>Was die Elbe</span></span><span class="l"><span><em>heute</em> bringt,</span></span><span class="l"><span>kommt auf den Tisch.</span></span></h1>
+        <p class="hero__lead">Saisonale norddeutsche Küche am Stader Hansehafen. Fisch vom Kutter, Gemüse aus Kehdingen, Wein von kleinen Gütern – und eine Karte, die mit dem Wetter wechselt.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#reservieren">Tisch reservieren <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--line" href="#karte">Zur Karte</a>
+        </div>
+        <div class="hero__facts">
+          <p><b>Täglich frisch</b><span>Fisch von zwei Kuttern aus Cuxhaven</span></p>
+          <p><b>40 km</b><span>So weit fährt unser Gemüse höchstens</span></p>
+          <p><b>42 Plätze</b><span>dazu 18 auf der Terrasse am Wasser</span></p>
+        </div>
+      </div>
+      <figure class="arch">
+        <div class="arch__img"><img src="img/hero.webp" width="2000" height="1333" alt="Angerichteter Teller mit Fisch und Gemüse auf einem gedeckten Tisch mit Weingläsern" fetchpriority="high"></div>
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#f3eee4"/><g><text><textPath href="#c">Stade · Hansehafen · seit 2017 · </textPath></text></g><path d="M60 44v30M60 45l13 22H60M60 51l-10 16h10" fill="none" stroke="#173029" stroke-width="1.6" stroke-linejoin="round"/><path d="M45 76c5 3 25 3 30 0" fill="none" stroke="#a7461f" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <figcaption class="tag"><small>Heute empfohlen</small><b>Zander auf der Haut</b><span>Senfsauce, Bohnen, Speck</span><em>28,50 €</em></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="tafel" style="padding-top:0">
+    <div class="wrap">
+      <div class="board" data-in>
+        <div class="board__txt">
+          <p class="eyebrow"><span class="num" style="color:var(--peach)">01</span> Tageskarte</p>
+          <h2>Heute auf <em>der Tafel</em></h2>
+          <p class="board__date">Stand <b data-today>heute</b>, 11:30 Uhr – solange der Vorrat reicht.</p>
+          <div class="dish"><h3>Heringsstipp</h3><strong>16,50 €</strong><p>Hausgemacht mit Apfel und Zwiebel, dazu Bratkartoffeln mit Speck</p></div>
+          <div class="dish"><h3>Seelachs vom Kutter „Anna“</h3><strong>23,00 €</strong><p>Auf der Haut gebraten, Senf-Dill-Sauce, Gurkengemüse, Salzkartoffeln</p></div>
+          <div class="dish"><h3>Apfelkuchen mit Streuseln</h3><strong>6,50 €</strong><p>Äpfel aus dem Alten Land, geschlagene Sahne</p></div>
+          <p class="board__note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 19c3 0 3-2 6-2s3 2 6 2 3-2 6-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 3v7M8.5 6.5 12 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Der Kutter „Anna“ hat heute um 6:40 Uhr in Cuxhaven festgemacht. Um 9 Uhr lag der Fisch bei uns in der Küche.</span></p>
+        </div>
+        <figure class="board__img" style="margin:0"><img src="img/lachs.webp" width="1200" height="800" alt="Gebratenes Fischfilet auf dunklem Teller mit Gemüse" loading="lazy"><figcaption>Fisch des Tages</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="karte" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow" data-in><span class="num">02</span> Die Karte</p>
+        <h2 data-in data-d="1">Wechselt mit der Saison,<br><em>nicht</em> mit dem Trend.</h2>
+      </div>
+      <div class="menu">
+        <figure class="menu__pic" data-in="img" style="margin:0">
+          <img class="on" data-pic="0" src="img/fisch.webp" width="1200" height="1800" alt="Fischgericht in tiefem Teller mit Kräutern" loading="lazy">
+          <img data-pic="1" src="img/pfanne.webp" width="1200" height="1500" alt="Fisch in der Pfanne mit Spinat und Sahnesauce" loading="lazy">
+          <img data-pic="2" src="img/bowl.webp" width="1200" height="1800" alt="Kleines Gericht in dunkler Schale" loading="lazy">
+          <img data-pic="3" src="img/wein.webp" width="1200" height="800" alt="Menschen stoßen mit Rotwein an" loading="lazy">
+          <figcaption><b data-pic-cap>Fischsuppe „Hafen“</b><span>Winterkarte</span></figcaption>
+        </figure>
+        <div>
+          <div class="tabs" role="tablist" aria-label="Speisekarte">
+            <button class="tab" role="tab" id="t0" aria-selected="true" aria-controls="p0">Vorspeisen</button>
+            <button class="tab" role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">Hauptgänge</button>
+            <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Nachtisch</button>
+            <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Wein &amp; mehr</button>
+          </div>
+          <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0" data-cap="Fischsuppe „Hafen“">
+            <div class="item"><h3>Fischsuppe „Hafen“</h3><i></i><strong>11,50 €</strong><p>Safran, Fenchel, Rouille, geröstetes Graubrot</p></div>
+            <div class="item"><h3>Krabbenbrot</h3><i></i><strong>14,50 €</strong><p>Nordseekrabben, Rührei, Schnittlauch, Brot vom Holzofen</p></div>
+            <div class="item"><h3>Rote Bete &amp; Ziegenkäse<abbr title="vegetarisch">VEG</abbr></h3><i></i><strong>12,00 €</strong><p>Gebeizt und geröstet, Haselnuss, Apfel aus dem Alten Land</p></div>
+            <div class="item"><h3>Matjes-Tatar</h3><i></i><strong>13,00 €</strong><p>Gurke, Dill, Schmand, kleine Kartoffelrösti</p></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" data-cap="Scholle Finkenwerder Art" hidden>
+            <div class="item"><h3>Zander auf der Haut</h3><i></i><strong>28,50 €</strong><p>Senfsauce, grüne Bohnen, Speck, Petersilienkartoffeln</p></div>
+            <div class="item"><h3>Scholle Finkenwerder Art</h3><i></i><strong>26,00 €</strong><p>Mit Speck und Krabben, Bratkartoffeln, Gurkensalat</p></div>
+            <div class="item"><h3>Kalbsbäckchen</h3><i></i><strong>27,50 €</strong><p>Sechs Stunden geschmort, Selleriepüree, glasierte Möhren</p></div>
+            <div class="item"><h3>Kürbis-Risotto<abbr title="vegetarisch">VEG</abbr></h3><i></i><strong>21,00 €</strong><p>Salbei, Bergkäse aus Kehdingen, geröstete Kerne</p></div>
+            <div class="item"><h3>Fang des Tages</h3><i></i><strong>Tagespreis</strong><p>Was der Kutter bringt – fragt uns am Tisch</p></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" data-cap="Rote Grütze" hidden>
+            <div class="item"><h3>Rote Grütze<abbr title="vegetarisch">VEG</abbr></h3><i></i><strong>8,50 €</strong><p>Mit Vanillesauce, so wie früher</p></div>
+            <div class="item"><h3>Buttermilch-Panna-cotta<abbr title="vegetarisch">VEG</abbr></h3><i></i><strong>9,00 €</strong><p>Sanddorn, zerbröselter Butterkeks</p></div>
+            <div class="item"><h3>Käse aus der Region<abbr title="vegetarisch">VEG</abbr></h3><i></i><strong>13,50 €</strong><p>Drei Sorten, Feigensenf, Früchtebrot</p></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" data-cap="Riesling, Mosel" hidden>
+            <div class="item"><h3>Riesling, Mosel</h3><i></i><strong>7,50 / 34 €</strong><p>Trocken, mineralisch – unser Fischwein · 0,15 l / Flasche</p></div>
+            <div class="item"><h3>Muscadet, Loire</h3><i></i><strong>7,50 / 33 €</strong><p>Salzig, frisch, perfekt zu Austern und Krabben</p></div>
+            <div class="item"><h3>Spätburgunder, Ahr</h3><i></i><strong>8,50 / 39 €</strong><p>Kühle Frucht, passt zu Zander und Kalb</p></div>
+            <div class="item"><h3>Holunder-Limonade</h3><i></i><strong>4,80 €</strong><p>Selbst angesetzt, mit Minze · 0,4 l</p></div>
+            <div class="item"><h3>Apfelschorle aus dem Alten Land</h3><i></i><strong>3,90 €</strong><p>Naturtrüb · 0,4 l</p></div>
+          </div>
+          <div class="menu__foot">
+            <p><b>Menü des Abends</b><span>Vier Gänge nach Wahl der Küche · 64 €, mit Weinbegleitung 92 €</span></p>
+            <a class="btn btn--line" href="#reservieren">Tisch dafür reservieren</a>
+            <small>Allergene und Zusatzstoffe nennen wir euch gern am Tisch. Fast alles geht auch ohne Gluten oder Laktose.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec house" id="haus">
+    <div class="wrap">
+      <div class="house__grid">
+        <div class="collage">
+          <figure class="collage__a" data-in="img" style="margin:0"><img src="img/stube.webp" width="1600" height="1068" alt="Gedeckter Holztisch in der Gaststube mit weiß getünchten Backsteinwänden" loading="lazy"></figure>
+          <figure class="collage__b" data-in="img" data-d="2" style="margin:0"><img src="img/koch.webp" width="1200" height="1847" alt="Koch richtet in der offenen Küche einen Teller an" loading="lazy"></figure>
+        </div>
+        <div class="house__txt">
+          <p class="eyebrow" data-in><span class="num">03</span> Das Haus</p>
+          <h2 data-in data-d="1">Flach, robust,<br><em>immer beladen.</em></h2>
+          <p data-in>Ein Ewer war das Arbeitsboot der Elbe: Er brachte Torf, Obst und Fisch in die Stadt und kam mit allem zurecht, was das Wasser ihm bot. So verstehen wir unsere Küche – ehrlich, ohne Schnickschnack und mit dem, was gerade da ist.</p>
+          <p data-in>Jule kocht, Hannes kümmert sich um die Gäste und den Wein. Seit 2017 sitzen wir im alten Speicher am Hansehafen, mit Blick auf die Boote und den Schwedenspeicher gegenüber.</p>
+          <div class="sign" data-in>
+            <svg viewBox="0 0 120 44" aria-hidden="true"><path d="M4 30c6-14 10-22 14-22 3 0-2 22 1 22s7-16 11-16c3 0-1 13 3 13 5 0 9-14 14-14 3 0 0 9 3 9 4 0 7-6 10-6m8-6c-3 8-5 14-3 15 3 1 8-9 11-9 2 0 0 7 3 7 4 0 9-8 14-8 3 0 3 5 6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Jule &amp; Hannes Brodersen<br>Gastgeber</span>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <p data-in><b data-count="2017">2017</b><span>eröffnet im alten Speicher</span></p>
+        <p data-in data-d="1"><b data-count="11">11</b><span>Höfe und Fischer, mit denen wir arbeiten</span></p>
+        <p data-in data-d="2"><b data-count="86">86</b><span>Weine, fast alle von kleinen Gütern</span></p>
+        <p data-in data-d="3"><b data-count="4">4</b><span>neue Karten im Jahr – eine pro Saison</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="abende">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow" data-in><span class="num">04</span> Abende im Ewer</p>
+        <h2 data-in data-d="1">Mehr als <em>Essen gehen.</em></h2>
+        <p class="lead" data-in data-d="2">Kleine Runden, lange Tische, ein Thema. Die Plätze sind begrenzt – am besten direkt mit reservieren.</p>
+      </div>
+      <div class="evs" data-events>
+        <article class="ev" data-in data-rule="firstThu">
+          <p class="ev__d"><b data-ev-day>–</b><span data-ev-month>Datum</span></p>
+          <div><h3>Weinabend „Elbe trifft Loire“</h3><p>Hannes öffnet fünf Weine von der Loire, Jule kocht vier kleine Gänge dazu. Erzählt wird viel, gestanden wird nicht.</p><p class="ev__meta"><span>19 Uhr</span><span>69 € pro Person</span><span>jeden 1. Donnerstag</span></p></div>
+          <button class="btn btn--line" type="button" data-ev-book="Weinabend „Elbe trifft Loire“">Platz sichern</button>
+        </article>
+        <article class="ev" data-in data-rule="wed">
+          <p class="ev__d"><b data-ev-day>–</b><span data-ev-month>Datum</span></p>
+          <div><h3>Kutterabend</h3><p>Drei Gänge aus dem, was am Morgen vom Kutter kam. Ihr wisst vorher nicht, was es gibt – wir übrigens auch nicht.</p><p class="ev__meta"><span>ab 17:30 Uhr</span><span>39 € pro Person</span><span>jeden Mittwoch</span></p></div>
+          <button class="btn btn--line" type="button" data-ev-book="Kutterabend">Platz sichern</button>
+        </article>
+        <article class="ev" data-in data-rule="lastSat">
+          <p class="ev__d"><b data-ev-day>–</b><span data-ev-month>Datum</span></p>
+          <div><h3>Kochkurs: Fisch filetieren</h3><p>Plattfisch, Rundfisch, Gräten – Jule zeigt, wie es geht. Danach essen wir zusammen, was ihr geschafft habt.</p><p class="ev__meta"><span>11–15 Uhr</span><span>89 € pro Person</span><span>max. 8 Plätze</span></p></div>
+          <button class="btn btn--line" type="button" data-ev-book="Kochkurs: Fisch filetieren">Platz sichern</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec res" id="reservieren">
+    <div class="wrap res__grid">
+      <div>
+        <p class="eyebrow" data-in><span class="num" style="color:var(--peach)">05</span> Reservieren</p>
+        <h2 data-in data-d="1">Wir halten <em>euch einen Tisch</em> frei.</h2>
+        <p class="res__info" data-in>Wählt Tag, Uhrzeit und Personen – ihr bekommt innerhalb von zwei Stunden eine Bestätigung per Mail.</p>
+        <ul class="res__list" data-in>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tische halten wir 15 Minuten für euch frei.</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ab 9 Personen bitte kurz anrufen.</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Hunde sind in der Gaststube willkommen.</li>
+        </ul>
+        <a class="res__phone" href="tel:+4941411234567" data-in>04141 123 45 67</a>
+      </div>
+      <div class="book" data-in data-d="1">
+        <form data-book novalidate>
+          <fieldset>
+            <legend>Tag <span data-month-label></span></legend>
+            <div class="days" data-days></div>
+          </fieldset>
+          <div class="row2">
+            <fieldset>
+              <legend>Personen</legend>
+              <div class="step"><button type="button" data-p="-1" aria-label="Eine Person weniger">−</button><output data-persons aria-live="polite">2 Personen</output><button type="button" data-p="1" aria-label="Eine Person mehr">+</button></div>
+            </fieldset>
+            <fieldset>
+              <legend>Platz</legend>
+              <div class="seg" data-area>
+                <label><input type="radio" name="bereich" value="Gaststube" checked><span>Gaststube</span></label>
+                <label><input type="radio" name="bereich" value="Am Fenster"><span>Am Fenster</span></label>
+                <label><input type="radio" name="bereich" value="Terrasse" data-terrace><span>Terrasse</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <fieldset>
+            <legend>Uhrzeit <span data-time-hint>grau = ausgebucht</span></legend>
+            <div class="times" data-times></div>
+          </fieldset>
+          <div class="fields">
+            <div class="f"><label for="r-name">Name</label><input id="r-name" name="name" autocomplete="name" required></div>
+            <div class="f"><label for="r-tel">Telefon oder E-Mail</label><input id="r-tel" name="kontakt" autocomplete="email" required></div>
+            <div class="f f--full"><label for="r-note">Anmerkung <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="r-note" name="note" placeholder="Geburtstag, Allergien, Kinderstuhl …"></textarea></div>
+          </div>
+          <div class="sum">
+            <p>Eure Auswahl<b data-sum>–</b></p>
+            <button class="btn" type="submit">Anfrage senden <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <p class="err" data-err role="alert" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="gal-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow" data-in><span class="num">06</span> Eindrücke</p>
+        <h2 id="gal-h" data-in data-d="1">Ein Abend <em>am Hafen.</em></h2>
+      </div>
+      <div class="gal">
+        <figure data-in="img"><img src="img/gaeste.webp" width="1600" height="1067" alt="Gäste essen gemeinsam an einem langen Tisch" loading="lazy" style="object-position:38% 50%"><figcaption>Freitagabend in der Stube</figcaption></figure>
+        <figure data-in="img" data-d="1"><img src="img/kraeuter.webp" width="1000" height="1500" alt="Hände hacken frische Kräuter auf einem Brett" loading="lazy"><figcaption>Kräuter aus dem eigenen Beet</figcaption></figure>
+        <figure data-in="img" data-d="2"><img src="img/abend.webp" width="1400" height="933" alt="Gastraum am Abend mit warmem Licht" loading="lazy"><figcaption>Die Stube am Abend</figcaption></figure>
+        <figure data-in="img" data-d="1"><img src="img/wein.webp" width="1200" height="800" alt="Gäste stoßen mit Rotwein an" loading="lazy" style="object-position:50% 40%"><figcaption>Weinabend im Ewer</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="anfahrt" style="padding-top:0">
+    <div class="wrap visit">
+      <div>
+        <p class="eyebrow" data-in><span class="num">07</span> Anfahrt &amp; Zeiten</p>
+        <h2 data-in data-d="1">Direkt am <em>Hansehafen.</em></h2>
+        <table class="hours" data-in data-hours>
+          <caption class="vh">Öffnungszeiten</caption>
+          <tbody>
+            <tr data-dow="1"><th scope="row">Montag</th><td class="rest">Ruhetag</td></tr>
+            <tr data-dow="2"><th scope="row">Dienstag</th><td class="rest">Ruhetag</td></tr>
+            <tr data-dow="3"><th scope="row">Mittwoch</th><td>17 – 23 Uhr</td></tr>
+            <tr data-dow="4"><th scope="row">Donnerstag</th><td>17 – 23 Uhr</td></tr>
+            <tr data-dow="5"><th scope="row">Freitag</th><td>17 – 23 Uhr</td></tr>
+            <tr data-dow="6"><th scope="row">Samstag</th><td>12 – 23 Uhr</td></tr>
+            <tr data-dow="0"><th scope="row">Sonntag</th><td>12 – 21 Uhr</td></tr>
+          </tbody>
+        </table>
+        <div class="addr" data-in>
+          <p><b>Ewer – Küche am Wasser</b></p>
+          <p>Wasser West 12 · 21682 Stade</p>
+          <p>5 Minuten zu Fuß vom Bahnhof · Parkplatz Am Hafen</p>
+        </div>
+      </div>
+      <figure class="map" data-in="img" style="margin:0" aria-label="Lageplan: Das Restaurant liegt direkt am Hansehafen, gegenüber dem Schwedenspeicher">
+        <svg viewBox="0 0 600 520" aria-hidden="true">
+          <rect width="600" height="520" fill="#e4e7df"/>
+          <g fill="#d6dbd2"><rect x="30" y="40" width="130" height="90" rx="8"/><rect x="190" y="30" width="110" height="110" rx="8"/><rect x="420" y="40" width="150" height="80" rx="8"/><rect x="40" y="380" width="120" height="110" rx="8"/><rect x="430" y="390" width="140" height="100" rx="8"/><rect x="330" y="30" width="60" height="60" rx="8"/></g>
+          <path d="M-20 300C80 290 150 230 230 230s140 70 250 60 160-60 160-60v80c-40 10-90 60-170 60s-150-60-240-60-120 50-250 40Z" fill="#b8ccc6"/>
+          <path d="M228 230c10 40 6 90-8 150l60 2c12-60 14-110 6-148Z" fill="#b8ccc6"/>
+          <g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"><path d="M0 180h600"/><path d="M180 180V0"/><path d="M400 180V0"/><path d="M0 460h600"/><path d="M320 460V360"/></g>
+          <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 10"><path d="M150 210c40 4 60 10 72 18"/></g>
+          <text x="38" y="170" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="600" fill="#5b5d55">Wasser West</text>
+          <text x="270" y="318" font-family="Instrument Serif,serif" font-style="italic" font-size="24" fill="#3e5f58">Hansehafen</text>
+          <text x="448" y="88" font-family="Hanken Grotesk,sans-serif" font-size="12" font-weight="600" fill="#5b5d55">Schwedenspeicher</text>
+          <g class="pin"><path d="M196 196c0-17 13-30 30-30s30 13 30 30c0 22-30 44-30 44s-30-22-30-44Z" fill="#a7461f"/><circle cx="226" cy="196" r="10" fill="#f3eee4"/></g>
+        </svg>
+        <figcaption class="map__card"><b>Wasser West 12</b><span>Eingang auf der Hafenseite, die Tür mit dem kleinen Segel.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__big">Bis bald<br><em>am Hafen.</em></p>
+    <div class="foot__cols">
+      <p><b>Ewer – Küche am Wasser</b>Wasser West 12<br>21682 Stade</p>
+      <p><b>Reservierung</b><a href="tel:+4941411234567">04141 123 45 67</a><br><a href="#reservieren">Online reservieren</a></p>
+      <p><b>Geöffnet</b>Mi – Fr ab 17 Uhr<br>Sa &amp; So ab 12 Uhr</p>
+    </div>
+    <div class="foot__demo"><span>Demo-Website · fiktiver Betrieb · gestaltet von <a href="../../index.html#beispiele">Filip Kramar</a></span><span>Fotos: Unsplash</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],WS=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],MS=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const HOURS={0:[12,21],3:[17,23],4:[17,23],5:[17,23],6:[12,23]};
+const now=new Date();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
+
+/* Nav */
+const nav=$('[data-nav]');const onScroll=()=>nav.classList.toggle('on',scrollY>30);onScroll();addEventListener('scroll',onScroll,{passive:true});
+const burger=$('[data-burger]'),mob=$('[data-mob]');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');document.body.style.overflow=o?'hidden':''};
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$$('a',mob).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* Status + Datum */
+const st=$('[data-status]'),h=now.getHours()+now.getMinutes()/60,d=now.getDay(),t=HOURS[d];
+let msg,open=false;
+if(t&&h>=t[0]&&h<t[1]){open=true;msg='Jetzt geöffnet · bis '+t[1]+' Uhr'}
+else if(t&&h<t[0]){msg='Heute geöffnet ab '+t[0]+' Uhr'}
+else{let n=1;while(!HOURS[(d+n)%7])n++;const nd=(d+n)%7;msg='Geschlossen · '+(n===1?'morgen':WD[nd])+' ab '+HOURS[nd][0]+' Uhr'}
+st.classList.toggle('closed',!open&&!(t&&h<t[0]));$('span',st).textContent=msg;
+$('[data-today]').textContent=WD[d]+', '+now.getDate()+'. '+MO[now.getMonth()];
+const tr=$(`[data-hours] tr[data-dow="${d}"]`);if(tr)tr.classList.add('today');
+
+/* Karte: Tabs */
+const tabs=$$('[role=tab]'),pics=$$('[data-pic]'),cap=$('[data-pic-cap]');
+const sel=i=>{tabs.forEach((b,j)=>{const on=i===j;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;const p=document.getElementById(b.getAttribute('aria-controls'));p.hidden=!on;if(on)cap.textContent=p.dataset.cap});pics.forEach((p,j)=>p.classList.toggle('on',i===j))};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>sel(i));b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const n=(i+k+tabs.length)%tabs.length;sel(n);tabs[n].focus()}})});
+
+/* Abende: nächste Termine */
+const nextDate=rule=>{const x=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(rule==='wed'){do{x.setDate(x.getDate()+1)}while(x.getDay()!==3);return x}
+  for(let m=0;m<3;m++){const y=now.getFullYear(),mo=now.getMonth()+m;let c;
+    if(rule==='firstThu'){c=new Date(y,mo,1);while(c.getDay()!==4)c.setDate(c.getDate()+1)}
+    else{c=new Date(y,mo+1,0);while(c.getDay()!==6)c.setDate(c.getDate()-1)}
+    if(c>x)return c}
+};
+$$('[data-rule]').forEach(ev=>{const dt=nextDate(ev.dataset.rule);ev._date=dt;$('[data-ev-day]',ev).textContent=dt.getDate();$('[data-ev-month]',ev).textContent=WS[dt.getDay()]+' · '+MS[dt.getMonth()]});
+
+/* Reservierung */
+const form=$('[data-book]'),daysEl=$('[data-days]'),timesEl=$('[data-times]'),sum=$('[data-sum]'),err=$('[data-err]');
+const S={date:null,time:null,p:2,area:'Gaststube'};
+const key=x=>x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();
+const hash=s=>{let v=7;for(const c of s)v=(v*31+c.charCodeAt(0))%9973;return v};
+const days=[];for(let i=0;i<42;i++){const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);days.push(x)}
+const openDay=x=>!!HOURS[x.getDay()];
+daysEl.innerHTML=days.map((x,i)=>`<button type="button" class="day" data-i="${i}" aria-pressed="false" ${openDay(x)?'':'disabled'} aria-label="${WD[x.getDay()]}, ${x.getDate()}. ${MO[x.getMonth()]}${openDay(x)?'':' – Ruhetag'}"><small>${i===0?'Heute':WS[x.getDay()]}</small><b>${x.getDate()}</b><em>${openDay(x)?MS[x.getMonth()]:'Ruhetag'}</em></button>`).join('');
+const slots=x=>{const t=HOURS[x.getDay()];const out=[];if(!t)return out;const start=t[0]===12?12:17;for(let m=start*60;m<=Math.min(t[1]-2,21)*60;m+=30){if(t[0]===12&&m>14*60&&m<17.5*60)continue;out.push(m)}return out};
+const fmt=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const terrOpen=x=>x.getMonth()>=4&&x.getMonth()<=8;
+function renderTimes(){const x=S.date;const list=slots(x);const isToday=key(x)===key(now);const nowM=now.getHours()*60+now.getMinutes();
+  timesEl.innerHTML=list.map(m=>{const full=(hash(key(x)+m+S.area)%100)<(S.p>4?42:24)||(isToday&&m<nowM+60);return `<button type="button" class="time" data-m="${m}" aria-pressed="${S.time===m&&!full}" ${full?'disabled aria-label="'+fmt(m)+' Uhr – ausgebucht"':''}>${fmt(m)}</button>`}).join('');
+  if(S.time!==null&&!$(`.time[data-m="${S.time}"]:not(:disabled)`,timesEl))S.time=null;
+  const ter=$('[data-terrace]');ter.disabled=!terrOpen(x);ter.parentElement.title=ter.disabled?'Die Terrasse ist von Mai bis September geöffnet':'';if(ter.disabled&&ter.checked){$('input[value="Gaststube"]',form).checked=true;S.area='Gaststube'}
+  renderSum()}
+function setDay(i){S.date=days[i];$$('.day',daysEl).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));$('[data-month-label]').textContent=MO[S.date.getMonth()]+' '+S.date.getFullYear();renderTimes()}
+function renderSum(){const x=S.date;sum.textContent=`${WD[x.getDay()]}, ${x.getDate()}. ${MO[x.getMonth()]} · ${S.time===null?'Uhrzeit wählen':fmt(S.time)+' Uhr'} · ${S.p} ${S.p===1?'Person':'Personen'} · ${S.area}`}
+daysEl.addEventListener('click',e=>{const b=e.target.closest('.day');if(b&&!b.disabled)setDay(+b.dataset.i)});
+timesEl.addEventListener('click',e=>{const b=e.target.closest('.time');if(!b||b.disabled)return;S.time=+b.dataset.m;$$('.time',timesEl).forEach(t=>t.setAttribute('aria-pressed',t===b));err.hidden=true;renderSum()});
+const pOut=$('[data-persons]'),pBtns=$$('[data-p]');
+const setP=v=>{S.p=Math.max(1,Math.min(8,v));pOut.textContent=S.p+' '+(S.p===1?'Person':'Personen');pBtns[0].disabled=S.p<=1;pBtns[1].disabled=S.p>=8;renderTimes()};
+pBtns.forEach(b=>b.addEventListener('click',()=>setP(S.p+ +b.dataset.p)));
+$('[data-area]').addEventListener('change',e=>{S.area=e.target.value;renderTimes()});
+const nowMin=now.getHours()*60+now.getMinutes();
+const first=days.findIndex(x=>openDay(x)&&slots(x).some(m=>key(x)!==key(now)||m>=nowMin+60));
+setDay(first);setP(2);
+$$('[data-ev-book]').forEach(b=>b.addEventListener('click',()=>{const ev=b.closest('[data-rule]');const i=days.findIndex(x=>key(x)===key(ev._date));if(i>=0)setDay(i);$('#r-note').value=b.dataset.evBook+' – bitte Plätze für uns reservieren.';$('#reservieren').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>{const a=$('.day[aria-pressed=true]',daysEl);if(a)a.scrollIntoView({block:'nearest',inline:'center'})},600)}));
+form.addEventListener('submit',e=>{e.preventDefault();const n=$('#r-name'),c=$('#r-tel');let bad=[];
+  [n,c].forEach(f=>{const v=!f.value.trim();f.setAttribute('aria-invalid',v);if(v)bad.push(f)});
+  if(S.time===null){err.textContent='Bitte wählt noch eine Uhrzeit.';err.hidden=false;timesEl.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return}
+  if(bad.length){err.textContent='Bitte tragt noch Name und Kontakt ein.';err.hidden=false;bad[0].focus();return}
+  const x=S.date;form.parentElement.innerHTML=`<div class="ok" role="status"><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="33" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M35 16v32M35 17l13 24H35M35 24l-10 17h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 52c6 3.4 22 3.4 28 0" fill="none" stroke="#a7461f" stroke-width="1.8" stroke-linecap="round"/></svg><h3>Danke, ${n.value.trim().split(' ')[0].replace(/[<>&"]/g,'')}!</h3><p>${WD[x.getDay()]}, ${x.getDate()}. ${MO[x.getMonth()]} um ${fmt(S.time)} Uhr für ${S.p} ${S.p===1?'Person':'Personen'}.<br>Die Bestätigung kommt innerhalb von zwei Stunden.</p><small>Demo: Es wurde nichts verschickt.</small></div>`});
+
+/* Reveal + Zähler */
+if('IntersectionObserver' in window&&!reduce){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  $$('[data-in]').forEach(el=>io.observe(el));
+  const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,end=+el.dataset.count,start=end>1000?end-40:0,t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1400),v=Math.round(start+(end-start)*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+  $$('[data-count]').forEach(el=>co.observe(el));
+}else $$('[data-in]').forEach(el=>el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
