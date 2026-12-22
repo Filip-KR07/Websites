@@ -84,19 +84,20 @@ Die Fotos liegen in `assets/site/img/foto/` und heißen wie die Branche (`cafe-1
 
 ## Veröffentlichen
 
-Die Seite ist zurzeit **nicht online**. `.github/workflows/pages.yml` veröffentlicht nur den Kundenentwurf unter `/bmw-gmbh/`
-und läuft nur bei Änderungen auf dem Branch `claude/trusting-turing-gqxiqh`.
+`.github/workflows/pages.yml` stellt die Website und den Kundenentwurf unter `/bmw-gmbh/` zusammen und lädt beides zu GitHub Pages
+hoch. Das läuft bei jeder Änderung auf dem Haupt-Branch `claude/trusting-turing-gqxiqh` oder von Hand über **Actions → Run workflow**.
 
-Zum Freischalten ersetzt du dort den Schritt „Startseite vorerst leer“ durch diesen und bringst die neue Website auf den Branch,
-von dem veröffentlicht wird:
+Was von der Website öffentlich ist, steht in `tools/website-zusammenstellen.sh`. Kommt eine neue Seite dazu, trägst du sie dort ein.
+So kannst du dir das Ergebnis vorher ansehen:
 
-```yaml
-      - name: Website zusammenstellen
-        run: sh tools/website-zusammenstellen.sh _site
+```sh
+sh tools/website-zusammenstellen.sh _site
+python3 -m http.server --directory _site
 ```
 
-Das Skript kopiert nur, was öffentlich sein soll. Der Schritt aus dem älteren Commit `c0d4443` passt nicht mehr, ihm fehlen die
-neuen Ordner.
+Wieder offline nehmen: im Workflow den Schritt „Website zusammenstellen“ durch „Startseite vorerst leer“ aus Commit `9fd2aa8` ersetzen.
+
+`404.html` erscheint bei falschen Adressen. Die Seite kann unter jeder Adresse auftauchen, deshalb beginnen dort alle Pfade mit `/`.
 
 Die Domain `kramar-studio.de` steht in den Kopfdaten der HTML-Dateien, in `sitemap.xml`, `robots.txt` und `CNAME`.
 

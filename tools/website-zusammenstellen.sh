@@ -6,7 +6,7 @@ ziel="${1:-_site}"
 mkdir -p "$ziel/assets/bestellung"
 ziel="$(cd "$ziel" && pwd)"
 cd "$(dirname "$0")/.."
-cp index.html bestellen.html bezahlen.html widerrufen.html impressum.html datenschutz.html agb.html \
+cp index.html bestellen.html bezahlen.html widerrufen.html impressum.html datenschutz.html agb.html 404.html \
    favicon.svg site.webmanifest robots.txt sitemap.xml CNAME "$ziel/"
 cp -R assets/site "$ziel/assets/"
 cp assets/bestellung/config.js assets/bestellung/bestellung.js "$ziel/assets/bestellung/"

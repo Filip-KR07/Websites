@@ -1,10 +1,9 @@
-name: GitHub Pages (kramar-studio.de, vorerst nur Kundenentwurf)
+name: GitHub Pages (kramar-studio.de, Website + Kundenentwurf)
 
-# Die eigene Seite (Bestellseite) ist vorerst offline: kramar-studio.de zeigt nur eine leere Fehlerseite.
-# Online ist nur der Kundenentwurf unter kramar-studio.de/bmw-gmbh/ (noindex, nur per Link erreichbar).
-# Alle Dateien der Bestellseite, Persoenliche Seite, Case Studies und Demos bleiben im Repo.
-# Bestellseite wieder online: den Schritt "Nur Bestellseite zusammenstellen" aus Commit c0d4443 zurueckholen.
-# Spaeter wieder alles veroeffentlichen: tools/build-site.py (Website + Demos) verwenden.
+# Online sind die Website von Filip Kramar und der Kundenentwurf unter
+# kramar-studio.de/bmw-gmbh/ (noindex, nur per Link erreichbar).
+# Was von der Website oeffentlich ist, steht in tools/website-zusammenstellen.sh. Alles andere bleibt im Repo.
+# Website wieder offline nehmen: den Schritt "Startseite vorerst leer" aus Commit 9fd2aa8 zurueckholen.
 
 on:
   push:
@@ -28,11 +27,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Startseite vorerst leer (nur Fehlerseite)
-        run: |
-          mkdir -p _site
-          cp CNAME _site/
-          cp tools/404-leer.html _site/404.html
+      - name: Website zusammenstellen
+        run: sh tools/website-zusammenstellen.sh _site
       - name: Kundenentwurf Mueller & Winger (kramar-studio.de/bmw-gmbh/)
         run: |
           cp -r bmw-gmbh _site/bmw-gmbh
