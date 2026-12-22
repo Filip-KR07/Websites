@@ -167,6 +167,13 @@
   .look__griff b { top: 29px; }
   .form-1 { left: -7cqw; top: -5cqh; width: 25cqw; } .form-2 { left: 29cqw; top: -7cqh; width: 22cqw; } .form-5 { left: 66cqw; top: -5cqh; width: 34cqw; } .form-3, .form-4 { display: none; }
 }
+/* Flache Fenster, etwa kleine Laptops: Ränder enger, damit die Schrift groß bleibt und die Kante sie trifft */
+@container (min-width: 720px) and (max-height: 600px) and (min-aspect-ratio: 1/1) {
+  .poster { --w: min(100cqw - 2 * var(--rand), (100cqh - 158px) / .352); bottom: 116px; }
+  .look__fuss, .cta-treffer { bottom: 22px; }
+  .look__cta, .cta-treffer { height: 60px; }
+  .look__fuss .lang { display: none; } .look__fuss .kurz { display: inline; }
+}
 .look:not(.ist-da) *, .hero.steht .look * { animation-play-state: paused !important; }
 
 /* Stil-Leiste */

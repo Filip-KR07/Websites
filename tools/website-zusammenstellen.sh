@@ -1,9 +1,11 @@
 #!/bin/sh
 # Stellt die Website zum Veröffentlichen zusammen: nur, was öffentlich sein soll.
-# Aufruf aus dem Hauptordner: sh tools/website-zusammenstellen.sh _site
+# Aufruf: sh tools/website-zusammenstellen.sh _site
 set -eu
 ziel="${1:-_site}"
 mkdir -p "$ziel/assets/bestellung"
+ziel="$(cd "$ziel" && pwd)"
+cd "$(dirname "$0")/.."
 cp index.html bestellen.html bezahlen.html widerrufen.html impressum.html datenschutz.html agb.html \
    favicon.svg site.webmanifest robots.txt sitemap.xml CNAME "$ziel/"
 cp -R assets/site "$ziel/assets/"

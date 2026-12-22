@@ -223,14 +223,16 @@
     $$('[data-q]').forEach(function (e) { var v = q.get(e.getAttribute('data-q')); if (v) { e.textContent = v; var z = e.closest('[data-q-zeile]'); if (z) z.hidden = false; } });
     if (q.get('nr')) dauer.set('bestellung-nr', q.get('nr'));
     if (q.get('email')) dauer.set('bestellung-email', q.get('email'));
-    var bezahlt = q.has('bezahlt');
-    $$('[data-head]').forEach(function (e) { e.hidden = e.getAttribute('data-head') !== (bezahlt ? 'paid' : 'offer'); });
-    if (bezahlt) zeige('paid');
+    function kopf(bezahlt) {
+      $$('[data-head]').forEach(function (e) { e.hidden = e.getAttribute('data-head') !== (bezahlt ? 'paid' : 'offer'); });
+      if (bezahlt) zeige('paid');
+    }
+    kopf(q.has('bezahlt'));
     wachen(pay);
     pay.addEventListener('submit', function (ev) {
       ev.preventDefault(); meldung(pay, '');
       if (!pruefeAlle(pay)) return;
-      if (istDemo(C.stripePaymentLink)) { location.search = '?bezahlt=1&demo=1'; return; }
+      if (istDemo(C.stripePaymentLink)) { kopf(true); scrollTo(0, 0); return; }
       if (fehlt(C.stripePaymentLink)) { meldung(pay, 'Die Online-Zahlung ist gerade noch nicht freigeschaltet. Schreib mir kurz an ' + MAIL + ', dann schicke ich dir den Zahlungslink.'); return; }
       var url = new URL(C.stripePaymentLink);
       if (q.get('nr')) url.searchParams.set('client_reference_id', q.get('nr').replace(/[^\w-]/g, '_'));
