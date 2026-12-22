@@ -87,10 +87,6 @@ Die Fotos liegen in `assets/site/img/foto/` und heißen wie die Branche (`cafe-1
 `.github/workflows/pages.yml` stellt die Website und den Kundenentwurf unter `/bmw-gmbh/` zusammen und lädt beides zu GitHub Pages
 hoch. Das läuft bei jeder Änderung auf dem Haupt-Branch `claude/trusting-turing-gqxiqh` oder von Hand über **Actions → Run workflow**.
 
-**Achtung, Stand 22. Dezember 2026:** Die Website wurde vom Branch `claude/eloquent-gates-eazgv7` aus veröffentlicht. Auf dem
-Haupt-Branch liegt noch der alte Ablauf mit der leeren Startseite. Bis der neue Stand dort übernommen ist, nimmt jede Änderung auf dem
-Haupt-Branch die Website wieder offline. Bei **Run workflow** muss solange `claude/eloquent-gates-eazgv7` ausgewählt sein.
-
 Was von der Website öffentlich ist, steht in `tools/website-zusammenstellen.sh`. Kommt eine neue Seite dazu, trägst du sie dort ein.
 So kannst du dir das Ergebnis vorher ansehen:
 

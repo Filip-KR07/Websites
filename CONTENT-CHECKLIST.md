@@ -1,7 +1,7 @@
 # Noch offen
 
-Die Website ist seit dem 22. Dezember 2026 online. Hier stehen die Zugänge und Angaben, die noch fehlen und die nur du hast. Nach jeder
-Änderung musst du neu veröffentlichen (`README.md`, Abschnitt „Veröffentlichen“).
+Die Website ist seit dem 22. Dezember 2026 online. Hier stehen die Zugänge und Angaben, die noch fehlen und die nur du hast. Änderungen
+auf dem Haupt-Branch gehen automatisch online (`README.md`, Abschnitt „Veröffentlichen“).
 
 ## Muss
 
