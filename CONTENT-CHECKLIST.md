@@ -1,6 +1,7 @@
-# Vor dem Start
+# Noch offen
 
-Was an der neuen Website noch fehlt. Texte, Preise und Bilder sind fertig, hier geht es um Zugänge und Angaben, die nur du hast.
+Die Website ist seit dem 22. Dezember 2026 online. Hier stehen die Zugänge und Angaben, die noch fehlen und die nur du hast. Nach jeder
+Änderung musst du neu veröffentlichen (`README.md`, Abschnitt „Veröffentlichen“).
 
 ## Muss
 
@@ -18,7 +19,7 @@ Was an der neuen Website noch fehlt. Texte, Preise und Bilder sind fertig, hier 
 
 - [ ] Foto von dir im Abschnitt „Über mich“.
 - [ ] Echte Kundenseiten statt der ausgedachten Beispiele, sobald du die Erlaubnis hast (Anleitung in `README.md`, Abschnitt „Beispiele“).
-- [ ] Nach dem Start die Seite in der [Google Search Console](https://search.google.com/search-console) anmelden.
+- [ ] Die Seite in der [Google Search Console](https://search.google.com/search-console) anmelden.
 
 ## Veröffentlichen
 
