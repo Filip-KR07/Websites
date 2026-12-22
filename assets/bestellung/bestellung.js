@@ -122,6 +122,7 @@
   function zeige(name, wurzel) { $$('[data-state]', wurzel).forEach(function (s) { s.hidden = s.getAttribute('data-state') !== name; }); }
 
   /* ---------- Anfrage ---------- */
+  $$('form').forEach(function (f) { f.noValidate = true; }); // Fehler zeigen wir selbst an, direkt am Feld
   var form = $('#order-form');
   if (form) (function () {
     var brief = $('[data-brief]'), stil = null, dateien = [];

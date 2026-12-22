@@ -12,6 +12,7 @@
 <link rel="preload" href="assets/site/fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/site/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site/css/basis.css">
+<noscript><style>.brief { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
@@ -79,12 +80,13 @@
     <div>
       <!-- Link aus der Angebots-Mail: bezahlen.html?kunde=…&nr=…&email=… -->
       <section data-state="offer" aria-label="Bestellen">
-        <form class="kasse" id="pay-form" novalidate>
+        <form class="kasse" id="pay-form">
           <h2>Bestellen</h2>
           <div class="feld"><label class="haken" for="p-agb"><input id="p-agb" type="checkbox" name="agb" required data-fehlt="Ohne dieses Häkchen geht es nicht weiter."><span>Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB</a> und habe die <a href="agb.html#widerruf" target="_blank" rel="noopener">Widerrufsbelehrung</a> gelesen.</span></label></div>
           <div class="feld"><label class="haken" for="p-start"><input id="p-start" type="checkbox" name="start" required data-fehlt="Ohne dieses Häkchen darf ich erst nach 14 Tagen anfangen."><span>Ich verlange ausdrücklich, dass du vor Ablauf der Widerrufsfrist mit der Arbeit beginnst. Mir ist bekannt, dass mein Widerrufsrecht erlischt, sobald die Website vollständig geliefert ist.</span></label></div>
           <p class="kasse__summe"><span>Eine Website mit bis zu fünf Abschnitten, einmalig</span><b data-cfg="preis">499&nbsp;€</b></p>
           <p class="meldung error" role="alert" hidden></p>
+          <noscript><p><b>Zum Bestellen muss JavaScript an sein.</b> Oder schreib mir eine Mail an <a href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a>, dann schicke ich dir den Zahlungslink.</p></noscript>
           <button class="knopf knopf--dunkel" type="submit" data-t="Zahlungspflichtig bestellen"><span>Zahlungspflichtig bestellen</span></button>
           <p class="klein">Danach geht es zu Stripe. Dort zahlst du mit Karte, Apple Pay, Google Pay, Klarna oder SEPA-Lastschrift. Fertig ist die Website in etwa <span data-cfg="lieferzeit">7 Tagen</span> nach der Zahlung, sobald ich deine Inhalte habe.</p>
         </form>
@@ -94,7 +96,7 @@
       <section data-state="paid" aria-label="Dateien schicken" hidden>
         <h2>Schick mir, was du schon hast</h2>
         <p>Logo, Fotos, Texte, Speisekarte. Es darf auch unsortiert sein, und du kannst jederzeit etwas nachreichen.</p>
-        <form class="formular" id="upload-form" novalidate style="margin-top: 28px">
+        <form class="formular" id="upload-form" style="margin-top: 28px">
           <div class="feld"><label for="u-mail">E-Mail aus deiner Anfrage</label><input id="u-mail" name="email" type="email" autocomplete="email" inputmode="email" required data-fehlt="Die brauche ich, um deine Dateien zuzuordnen." data-form="Da stimmt etwas an der Adresse nicht."></div>
           <div class="feld"><span class="feld__name" id="u-dat">Dateien</span>
             <div class="ablage" data-drop><input type="file" multiple aria-labelledby="u-dat" accept="image/*,.pdf,.doc,.docx,.txt,.svg,.ai,.eps,.zip"><span><b>Dateien aussuchen</b> oder hier ablegen, je bis 10 MB</span></div>

@@ -31,7 +31,7 @@
 .cta-treffer:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 7px var(--tinte); outline-offset: 0; }
 .buehne:has(.cta-treffer:active) .look__cta { transform: scale(.97); }
 
-@container (max-width: 719px) {
+@container (max-width: 719px) or (max-aspect-ratio: 1/1) {
   .poster { --w: min(100cqw - 2 * var(--rand), (100cqh - 236px) / .80); bottom: 194px; }
   .z1 { display: none; }
   .za, .zb { display: flex; }
@@ -40,12 +40,13 @@
   .z2 { --zh: calc(var(--w) * .235); }
   .look__fuss { flex-direction: column-reverse; align-items: flex-start; gap: 18px; font-size: 17px; bottom: 24px; }
   .look__fuss p { max-width: none; min-height: 4.08em; }
-  .look-warm .look__fuss, .look-verspielt .look__fuss { font-size: 16px; }
-  .look__cta, .cta-treffer { height: 58px; width: calc(100cqw - 2 * var(--rand)); max-width: 340px; }
+  .look-verspielt .look__fuss { font-size: 16px; }
+  .look__cta, .cta-treffer { height: 58px; width: calc(100cqw - 2 * var(--rand) - 60px); max-width: 340px; }
+  .look__fuss .lang { display: none; }
   .cta-treffer { bottom: 24px; }
   .look__griff b { top: 76px; width: 40px; height: 52px; margin: -26px 0 0 -20px; }
 }
-@container (min-width: 720px) and (max-width: 1000px) { .look__fuss { font-size: 17px; gap: 22px; } .look__fuss p { max-width: 34ch; } }
+@container (min-width: 720px) and (max-width: 1000px) and (min-aspect-ratio: 1/1) { .look__fuss { font-size: 17px; gap: 22px; } .look__fuss p { max-width: 38ch; } }
 
 /* Klar */
 .look-klar { --l-bg: #fff; --l-fg: #0c0c0d; --r1: 8.257; --r2: 5.498; --ra: 3.275; --rb: 4.849; --ls: -.03em; --v: -.047; }
@@ -53,7 +54,7 @@
 .look-klar .z2, .look-klar .zb { --v: -.01; }
 .look-klar .look__cta { background: #0c0c0d; color: #fff; font-family: var(--breit); font-size: 17px; }
 .look-klar .kreis { position: absolute; width: min(56cqw, 92cqh); aspect-ratio: 1; border-radius: 50%; background: var(--gelb); left: 27cqw; top: -18cqh; }
-@container (max-width: 719px) { .look-klar .kreis { width: 88cqw; left: 26cqw; top: -8cqh; } }
+@container (max-width: 719px) or (max-aspect-ratio: 1/1) { .look-klar .kreis { width: 88cqw; left: 26cqw; top: -8cqh; } }
 
 /* Edel */
 .look-edel { --l-bg: #07382b; --l-fg: #f3e3c0; --r1: 5.96; --r2: 4.09; --ra: 2.44; --rb: 3.34; --ls: -.025em; --v: .02; }
@@ -66,7 +67,7 @@
 .look-edel .glanz { position: absolute; inset: 0; background: linear-gradient(112deg, transparent 38%, rgb(255 250 225 / .30) 50%, transparent 62%); mix-blend-mode: soft-light; animation: glanz 7s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
 @keyframes stoff { from { transform: scale(1.02) translate(-1.6%, 1%); } to { transform: scale(1.09) translate(1.6%, -1.4%); } }
 @keyframes glanz { from { transform: translateX(-90%); } 60%, to { transform: translateX(90%); } }
-@container (max-width: 719px) { .look-edel .stoff { background-image: url(../img/seide-hoch.webp); } .look-edel .look__fuss { font-size: 18px; } }
+@container (max-width: 719px) or (max-aspect-ratio: 1/1) { .look-edel .stoff { background-image: url(../img/seide-hoch.webp); } .look-edel .look__fuss { font-size: 18px; } }
 
 /* Laut */
 .look-laut { --l-bg: #ff4314; --l-fg: #ffd3ee; --r1: 8.05; --r2: 5.376; --ra: 3.27; --rb: 4.65; --ls: -.03em; --v: -.03; }
@@ -78,7 +79,7 @@
 .look-laut .strahl { position: absolute; left: 50%; top: 40%; width: 220cqmax; height: 220cqmax; margin: -110cqmax 0 0 -110cqmax; background: repeating-conic-gradient(#ff5b22 0 6deg, transparent 6deg 12deg); animation: dreh 90s linear infinite; }
 .look-laut .sticker { position: absolute; left: 43cqw; top: 3.4cqh; width: min(22cqw, 30cqh); aspect-ratio: 1; animation: dreh 18s linear infinite; }
 .look-laut .sticker svg { width: 100%; height: 100%; overflow: visible; }
-@container (max-width: 719px) { .look-laut .sticker { left: 52cqw; top: 14cqh; width: min(42cqw, 26cqh); } }
+@container (max-width: 719px) or (max-aspect-ratio: 1/1) { .look-laut .sticker { left: 52cqw; top: 14cqh; width: min(42cqw, 26cqh); } }
 @keyframes dreh { to { transform: rotate(1turn); } }
 
 /* Warm */
@@ -86,6 +87,7 @@
 .look-warm .z { font-family: "Caprasimo"; }
 .look-warm .z2 { --v: .005; }
 .look-warm .look__fuss { font-family: "Young Serif"; font-size: 18px; }
+@container (max-width: 719px) or (max-aspect-ratio: 1/1) { .look-warm .look__fuss { font-size: clamp(15px, 4.4cqw, 17px); } }
 .look-warm .look__cta { background: #4c1430; color: #ffe3c4; border-radius: 40px; }
 .look-warm .wand { position: absolute; inset: 0; background: radial-gradient(120% 130% at 78% 8%, #ffe2ae, #fbc78f 46%, #ee9f6c); }
 .look-warm .laub { position: absolute; inset: -10%; mix-blend-mode: multiply; background: 0 0 / cover no-repeat; transform-origin: 0 0; }
@@ -119,7 +121,7 @@
 .zirkel i { position: absolute; inset: 0; animation: dreh 14s linear infinite; }
 .zirkel i::before { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; background: #fff; border-radius: 50%; }
 .zirkel i::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 50%; width: 1px; background: #fff; }
-@container (max-width: 719px) { .zirkel { left: 34cqw; top: 5cqh; width: min(70cqw, 34cqh); } .look-technisch .look__fuss { font-size: 13px; } .mass-h { display: none; } }
+@container (max-width: 719px) or (max-aspect-ratio: 1/1) { .zirkel { left: 34cqw; top: 5cqh; width: min(70cqw, 34cqh); } .look-technisch .look__fuss { font-size: 13px; } .mass-h { display: none; } }
 
 /* Verspielt */
 .look-verspielt { --l-bg: #cdb9ff; --l-fg: #37107a; --r1: 6.29; --r2: 4.27; --ra: 2.47; --rb: 3.67; --ls: -.01em; --v: -.012; }
@@ -135,9 +137,25 @@
 .form-4 { left: 57cqw; bottom: 4cqh; width: min(13cqw, 20cqh); } .form-4 i { animation-delay: -3s !important; }
 .form-5 { left: 69cqw; top: -2cqh; width: min(18cqw, 28cqh); } .form-5 i { animation-duration: 7s !important; }
 .form-6 { left: 87cqw; bottom: 2.5cqh; width: min(9cqw, 14cqh); } .form-6 i { animation-duration: 5s !important; animation-delay: -2.4s !important; }
+@container (max-width: 1500px) { .form-4 { left: 71cqw; } }
+@container (min-width: 720px) and (max-width: 1160px) { .form-4 { display: none; } }
 @keyframes schwebe { from { transform: translateY(-7%) rotate(-7deg); } to { transform: translateY(7%) rotate(6deg); } }
-@container (max-width: 719px) {
-  .form-1 { left: 3cqw; top: 3cqh; width: 30cqw; } .form-2 { left: 36cqw; top: 1cqh; width: 26cqw; } .form-3 { left: 20cqw; top: 17cqh; width: 24cqw; } .form-4 { left: 70cqw; bottom: 21cqh; width: 26cqw; } .form-5 { left: 63cqw; top: 6cqh; width: 36cqw; } .form-6 { display: none; }
+@container (max-width: 719px) or (max-aspect-ratio: 1/1) {
+  .form-1 { left: 3cqw; top: 3cqh; width: 30cqw; } .form-2 { left: 36cqw; top: 1cqh; width: 26cqw; } .form-3 { left: 20cqw; top: 17cqh; width: 24cqw; } .form-4 { left: 45cqw; bottom: auto; top: 21cqh; width: 22cqw; } .form-5 { left: 63cqw; top: 6cqh; width: 36cqw; } .form-6 { display: none; }
+}
+/* Tablet im Hochformat: Der Text darf größer sein */
+@container (min-width: 720px) and (max-aspect-ratio: 1/1) {
+  .poster { --w: min(100cqw - 2 * var(--rand), (100cqh - 262px) / .80); bottom: 222px; }
+  .look .look__fuss { font-size: 21px; } .look-technisch .look__fuss { font-size: 17px; }
+  .look__fuss p { max-width: 38ch; } .look__fuss .lang { display: inline; }
+}
+/* Ganz schmale Handys: Der Text braucht vier Zeilen */
+@container (max-width: 345px) { .poster { --w: min(100cqw - 2 * var(--rand), (100cqh - 260px) / .80); bottom: 218px; } }
+/* Kurze Handys und Tablets im Hochformat: Über der Schrift ist kaum Platz, die Formen rücken an den Rand */
+@container ((max-width: 719px) and (max-height: 580px)) or ((min-width: 720px) and (max-aspect-ratio: 1/1)) {
+  .look-laut .sticker { top: 3cqh; }
+  .look__griff b { top: 29px; }
+  .form-1 { left: -7cqw; top: -5cqh; width: 25cqw; } .form-2 { left: 29cqw; top: -7cqh; width: 22cqw; } .form-5 { left: 66cqw; top: -5cqh; width: 34cqw; } .form-3, .form-4 { display: none; }
 }
 .look:not(.ist-da) *, .hero.steht .look * { animation-play-state: paused !important; }
 
@@ -164,6 +182,7 @@
   .stile [data-stil=klar] { font-size: 16px; } .stile [data-stil=edel] { font-size: 23px; } .stile [data-stil=warm], .stile [data-stil=verspielt] { font-size: 20px; } .stile [data-stil=technisch] { font-size: 14px; }
   .stile__pause { position: absolute !important; right: 0; bottom: 100%; width: 52px; height: 52px !important; border: 0 !important; color: #fff; mix-blend-mode: difference; z-index: 6; }
 }
+@media (max-width: 719px) { .stile__pause { right: calc(var(--rand) - 6px); bottom: calc(100% + 27px); } }
 
 /* ---------- Beispiele ---------- */
 .bsp__vor { padding: clamp(72px, 10vw, 168px) var(--rand) clamp(36px, 4.5vw, 72px); display: grid; gap: 20px; }
@@ -273,11 +292,10 @@
 .ich__bild i { font-style: normal; display: block; }
 .ich__bild .weg { position: absolute; left: 0; top: 0; }
 .ich__bild .weg[data-n=p] { left: 100%; }
-.ich__bild .neu { transform: translateY(-130%); }
-.ich__name:not(.laeuft):not(.fertig) [data-n=r1], .ich__name:not(.laeuft):not(.fertig) [data-n=r2] { transform: translateX(.66em); }
-.ich__name:not(.laeuft):not(.fertig) .weg[data-n=p], .ich__name.laeuft .weg[data-n=p] { margin-left: .66em; }
-.ich__name.fertig .weg { visibility: hidden; }
-.ich__name.fertig .neu { transform: none; }
+/* Nur während der Animation: erst steht da der Name mit den Buchstaben zu viel, dann fallen sie heraus */
+.ich__name.vorher [data-n=f] { transform: translateY(-130%); }
+.ich__name.vorher [data-n=r1], .ich__name.vorher [data-n=r2] { transform: translateX(.66em); }
+.ich__bild .weg[data-n=p] { margin-left: .66em; }
 .ich__text { margin-top: clamp(28px, 4vw, 64px); display: grid; gap: 18px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.48; }
 .ich__text p { max-width: 50ch; }
 .ich__gross { font-size: clamp(25px, 3.1vw, 50px); line-height: 1.14; letter-spacing: -.02em; font-weight: 500; max-width: 22ch !important; }
@@ -319,7 +337,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .stilwahl button { text-decoration: underline; text-underline-offset: .18em; padding: 10px 0; }
 [data-stil-farben] { display: flex; width: 66px; height: 34px; flex: none; box-shadow: 0 0 0 1px rgb(0 0 0 / .15); }
 [data-stil-farben] b { flex: 1; }
-.stil-link { width: fit-content; font-weight: 500; padding: 4px 0; }
+.stil-link { width: fit-content; font-weight: 500; padding: 10px 0; margin: -6px 0; }
 .anfrage__los { justify-self: start; min-width: 270px; }
 @media (max-width: 619px) { .anfrage__los { width: 100%; } }
 

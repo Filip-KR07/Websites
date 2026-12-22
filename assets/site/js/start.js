@@ -254,20 +254,21 @@
     $$('.mail', post).forEach(function (m) { o.observe(m); });
   })();
 
-  /* Philipp wird Filip */
+  /* Aus dem Namen fallen die Buchstaben heraus, die zu viel sind. In der Seite selbst steht er immer richtig. */
   (function () {
-    var name = $('[data-name]'); if (!name) return;
-    var t = {}; $$('[data-n]', name).forEach(function (i) { t[i.dataset.n] = i; });
-    if (ruhig || !t.ph.animate) { name.classList.add('fertig'); return; }
+    var name = $('[data-name]'); if (!name || ruhig || !name.animate) return;
+    var bild = $('.ich__bild', name), t = {};
+    bild.insertAdjacentHTML('afterbegin', '<i class="weg" data-n="ph">Ph</i>'); bild.insertAdjacentHTML('beforeend', '<i class="weg" data-n="p">p</i>');
+    $$('[data-n]', name).forEach(function (i) { t[i.dataset.n] = i; });
+    name.classList.add('vorher');
     wenn(name, .7, function () {
       var dx = t.ph.offsetWidth - t.f.offsetWidth, rest = [t.r1, t.r2];
-      name.classList.add('laeuft');
+      name.classList.remove('vorher');
       var fall = [{ transform: 'none', easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'translateY(22%) rotate(5deg)', offset: .3, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'translateY(190%) rotate(24deg)' }];
       t.ph.animate(fall.map(function (k) { return Object.assign({}, k, { transform: k.transform.replace(/rotate\((\d+)/, 'rotate(-$1') }); }), { duration: 760, delay: 650, fill: 'both' });
-      t.p.animate(fall, { duration: 760, delay: 800, fill: 'both' });
-      t.f.animate([{ transform: 'translateY(-130%)' }, { transform: 'none' }], { duration: 620, delay: 1120, easing: RAUS, fill: 'both' });
-      rest.forEach(function (r, i) { r.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 640, delay: 1160 + i * 40, easing: HIN, fill: 'both' }); });
-      setTimeout(function () { name.classList.add('fertig'); }, 2100);
+      t.p.animate(fall, { duration: 760, delay: 800, fill: 'both' }).finished.then(function () { t.ph.remove(); t.p.remove(); }, function () {});
+      t.f.animate([{ transform: 'translateY(-130%)' }, { transform: 'none' }], { duration: 620, delay: 1120, easing: RAUS, fill: 'backwards' });
+      rest.forEach(function (r, i) { r.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 640, delay: 1160 + i * 40, easing: HIN, fill: 'backwards' }); });
     });
   })();
 })();

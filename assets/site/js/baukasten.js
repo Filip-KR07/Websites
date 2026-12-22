@@ -142,6 +142,18 @@
     var b = rahmen.clientWidth, h = rahmen.clientHeight, w = z.geraet === 'handy' ? 390 : schmal.matches && z.geraet === 'computer' && b < 560 ? 980 : 1180, m = b / w;
     var roll = blatt.querySelector('.blatt__roll'); roll.style.width = w + 'px'; roll.style.height = h / m + 'px'; roll.style.transform = 'scale(' + m + ')';
   }
+  /* Lange Wörter und lange Betriebsnamen: Was nicht in seine Spalte passt, wird kleiner gesetzt */
+  function passe(blatt) {
+    var roll = blatt.querySelector('.blatt__roll'), m = roll.getBoundingClientRect().width / roll.offsetWidth || 1, g = document.createRange();
+    $$('h1, h2, .nav b, .k, li b, li span', blatt).forEach(function (el) {
+      el.style.fontSize = '';
+      var p = el.parentElement, c = getComputedStyle(p), pr = p.getBoundingClientRect(), rechts = pr.right - parseFloat(c.paddingRight) * m, platz = rechts - pr.left - parseFloat(c.paddingLeft) * m;
+      g.selectNodeContents(el); var t = g.getBoundingClientRect(), innen = getComputedStyle(el), rand = (parseFloat(innen.paddingLeft) + parseFloat(innen.paddingRight)) * m, eigen = el.getBoundingClientRect().width - rand;
+      if (!t.width) return;
+      var f = Math.min(1, (platz - rand) / t.width, t.right > rechts + 1 ? (rechts - t.left) / t.width : 1, innen.display !== 'inline' && t.width > eigen + 1 ? eigen / t.width : 1);
+      if (f < .995 && f > .2) el.style.fontSize = (parseFloat(innen.fontSize) * f * .985).toFixed(2) + 'px';
+    });
+  }
   function neuesBlatt() {
     var b = BRANCHEN[z.branche], d = document.createElement('div');
     d.className = 'blatt-v'; d.innerHTML = '<div class="blatt__gegen"><div class="blatt__roll"><div class="v v-' + z.stil + '">' + SEITEN[z.stil](b) + '</div></div></div><i class="blatt__kante"></i>';
@@ -154,7 +166,8 @@
     var alt = vorn, neu = neuesBlatt(), i = alt ? abschnitt(alt.querySelector('.blatt__roll')) : 0;
     $$('.blatt-v', rahmen).forEach(function (b) { if (b !== alt) b.remove(); });
     if (alt) { alt.getAnimations().forEach(function (a) { a.finish(); }); stelle(alt, 0); alt.classList.add('alt'); }
-    rahmen.appendChild(neu); mass(neu); vorn = neu;
+    rahmen.appendChild(neu); mass(neu); vorn = neu; passe(neu);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (vorn === neu) passe(neu); });
     var roll = neu.querySelector('.blatt__roll'); if (i) roll.scrollTop = $$('[data-ab]', roll)[i].offsetTop;
     beschrifte();
     if (!alt || sofort || ruhig) { stelle(neu, 0); if (alt) alt.remove(); return; }
@@ -190,9 +203,9 @@
 
   wurzel.addEventListener('input', function (e) {
     var t = e.target, v = vorn && vorn.querySelector('.v'); if (!v) return;
-    if (t.id === 'b-name') { z.name = t.value; setzeText(v); beschrifte(); }
+    if (t.id === 'b-name') { z.name = t.value; setzeText(v); passe(vorn); beschrifte(); }
     else if (t.id === 'b-ecken') { z.ecken = +t.value; setzeWerte(v); beschrifte(); }
-    else if (t.id === 'b-schrift') { z.schrift = +t.value; setzeWerte(v); beschrifte(); }
+    else if (t.id === 'b-schrift') { z.schrift = +t.value; setzeWerte(v); passe(vorn); beschrifte(); }
     else if (t.id === 'b-bewegung') { z.bewegung = +t.value; setzeWerte(v); v.classList.remove('nochmal'); void v.offsetWidth; v.classList.add('nochmal'); vorn.querySelector('.blatt__roll').scrollTo({ top: 0 }); beschrifte(); }
     else if (t.type === 'color') { z.eigen = t.value; setzeWerte(v); $$('[name=b-farbe]').forEach(function (r) { r.checked = false; }); var s = t.nextElementSibling; s.className = 'an'; s.style.background = t.value; beschrifte(); }
   });

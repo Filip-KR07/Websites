@@ -22,9 +22,9 @@ $('#gravur').addEventListener('focus', () => { if (ring) { clearTimeout(zeit); r
 $('[data-termin]').addEventListener('click', () => $('#werkstatt').scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth' }));
 
 /* ---------- Ring starten. Ohne WebGL bleibt ein Foto stehen. ---------- */
-function lage() { if (ring) breit.matches ? ring.versatz(.18, .0) : ring.versatz(0, 0); }
+function lage() { if (ring) breit.matches ? ring.versatz(.18, 0) : ring.versatz(0, .035); }
 Promise.all([document.fonts.load('400 40px Imbue'), document.fonts.load('600 40px Hanken')]).catch(() => {}).then(() => {
-  try { ring = starte(lein, ruhig); window.ring = ring; ring.setze(w); lage(); lein.classList.add('da'); if (!ruhig) ring.dreh(3.2); lies(); } catch (e) { const i = new Image(); i.src = 'img/solitaer.webp'; i.alt = 'Goldring mit Brillant'; i.style.cssText = 'width:100%;height:100%;object-fit:cover;opacity:.9'; lein.replaceWith(i); $('[data-tipp]').remove(); }
+  try { ring = starte(lein, ruhig); window.ring = ring; ring.setze(w); lage(); lein.classList.add('da'); if (!ruhig) ring.dreh(3.2); lies(); } catch (e) { const i = new Image(); i.src = 'img/solitaer.webp'; i.alt = 'Goldring mit Brillant'; i.className = 'ersatz'; lein.replaceWith(i); $('[data-tipp]').remove(); }
 });
 breit.addEventListener('change', lage); lein.addEventListener('pointerdown', () => $('[data-tipp]').classList.add('weg'), { once: true }); addEventListener('scroll', () => $('[data-tipp]').classList.add('weg'), { once: true, passive: true });
 

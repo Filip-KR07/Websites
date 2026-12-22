@@ -10,6 +10,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .buehne { position: relative; margin-top: calc(var(--demo-h) * -1); background: radial-gradient(58vw 62svh at 69% 44svh, #7d2633, rgb(100 27 40 / .7) 42%, transparent 78%) 0 0 / 100% 100svh no-repeat fixed, linear-gradient(var(--rot), var(--tief)); }
 .ring { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; }
 .ring::before { content: ""; position: absolute; inset: 0; background: radial-gradient(44vw 56svh at 69% 48%, rgb(255 116 24 / .55), rgb(255 90 10 / .16) 50%, transparent 74%); opacity: 0; transition: opacity 600ms ease; } .ring[data-stufe=guss]::before { opacity: 1; } .ring canvas { position: relative; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity 700ms ease; } .ring canvas.da { opacity: 1; } .ring canvas:active { cursor: grabbing; }
+/* Ohne WebGL: Foto statt 3D-Ring */
+.ring .ersatz { position: absolute; right: 0; top: 76px; width: 56%; height: calc(100% - 76px); object-fit: cover; object-position: 50% 0; mask: linear-gradient(90deg, transparent, #000 42%), linear-gradient(transparent, #000 110px); mask-composite: intersect; }
 .ring__tipp { position: absolute; right: var(--rand); bottom: 34px; color: var(--matt); transition: opacity 300ms ease; pointer-events: none; } .ring__tipp.weg { opacity: 0; }
 .entwurf, .entstehung { position: relative; z-index: 1; pointer-events: none; } .entwurf a, .entwurf form > * { pointer-events: auto; }
 .entwurf { min-height: 100svh; padding: var(--demo-h) var(--rand) 30px; display: grid; grid-template-rows: auto 1fr auto; gap: 24px; }
@@ -43,9 +45,11 @@ input[type=range] { appearance: none; width: 100%; height: 44px; margin: 0; curs
 @media (min-width: 1000px) { .vitrine ul { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; } .vitrine li:nth-child(even) { margin-top: clamp(30px, 5vw, 80px); } .werkstatt { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 899px) {
   .buehne { background: linear-gradient(var(--rot), var(--tief)); }
-  .ring { height: 47svh; margin-bottom: 0; z-index: 2; background: radial-gradient(90% 80% at 50% 48%, #7d2633, #5a1826 55%, var(--rot) 100%); box-shadow: 0 1px 0 var(--linie); } .ring__tipp { bottom: 12px; right: 18px; }
+  .ring .ersatz { width: 100%; top: 44px; height: calc(100% - 44px); mask: linear-gradient(transparent, #000 60px); object-position: 50% 0; }
+  .ring { height: max(47svh, 370px); margin-bottom: 0; z-index: 2; background: radial-gradient(90% 80% at 50% 48%, #7d2633, #5a1826 55%, var(--rot) 100%); box-shadow: 0 1px 0 var(--linie); } .ring__tipp { bottom: 12px; right: 18px; }
   .buehne { display: flow-root; margin-top: 0; } .entwurf { position: static; display: flex; flex-direction: column; min-height: 0; padding-top: 26px; } .kopf { position: absolute; z-index: 3; inset: 0 var(--rand) auto; padding: 12px 0; } .kopf nav { gap: 20px; } .kopf nav a:first-child { display: none; } .entwurf__text { align-self: start; } .entwurf h1 { font-size: 15vw; } .entwurf__text p { font-size: 18px; margin-top: 12px; }
   .wahl { font-size: 17px; } .wahl fieldset { grid-template-columns: 94px minmax(0, 1fr); } .zeile { grid-template-columns: 94px minmax(0, 1fr) auto; } .ring::before { background: radial-gradient(80vw 30svh at 50% 48%, rgb(255 116 24 / .6), rgb(255 90 10 / .16) 50%, transparent 74%); } .wahl fieldset > div { gap: 0 14px; }
   .entstehung { padding-top: 90px; } .entstehung li { min-height: 66svh; align-content: start; padding-top: 42px; } .entstehung li:last-child { min-height: 60svh; } .entstehung h2 { font-size: 13vw; padding-bottom: 60px; }
 }
+@media (max-width: 350px) { .ring { height: 330px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ring canvas { transition-duration: 1ms; } }
