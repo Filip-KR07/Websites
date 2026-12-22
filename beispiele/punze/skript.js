@@ -22,7 +22,9 @@ $('#gravur').addEventListener('focus', () => { if (ring) { clearTimeout(zeit); r
 $('[data-termin]').addEventListener('click', () => $('#werkstatt').scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth' }));
 
 /* ---------- Ring starten. Ohne WebGL bleibt ein Foto stehen. ---------- */
-function lage() { if (ring) breit.matches ? ring.versatz(.18, 0) : ring.versatz(0, .035); }
+// In flachen Fenstern rutscht der Ring etwas tiefer, damit der Stein die Navigation nicht berührt
+function lage() { if (ring) breit.matches ? ring.versatz(.18, Math.min(.06, Math.max(0, 120 / innerHeight - .146))) : ring.versatz(0, .035); }
+addEventListener('resize', lage);
 Promise.all([document.fonts.load('400 40px Imbue'), document.fonts.load('600 40px Hanken')]).catch(() => {}).then(() => {
   try { ring = starte(lein, ruhig); window.ring = ring; ring.setze(w); lage(); lein.classList.add('da'); if (!ruhig) ring.dreh(3.2); lies(); } catch (e) { const i = new Image(); i.src = 'img/solitaer.webp'; i.alt = 'Goldring mit Brillant'; i.className = 'ersatz'; lein.replaceWith(i); $('[data-tipp]').remove(); }
 });
