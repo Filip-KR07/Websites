@@ -1,72 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4EFE6">
-<meta name="robots" content="noindex,nofollow">
-<link rel="canonical" href="https://kramar-studio.de/widerrufen">
-<title>Vertrag widerrufen — Filip Kramar</title>
+<title>Vertrag widerrufen bei Filip Kramar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Widerruf eines Website-Auftrags online erklären.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://kramar-studio.de/widerrufen.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/bestellung/bestellung.css?v=20261208">
+<link rel="preload" href="assets/site/fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/site/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site/css/basis.css">
 </head>
 <body>
-<a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="top"><div class="top__in">
-  <a class="top__brand" href="index.html">Filip <em>Kramar</em></a>
-  <a class="top__back" href="index.html">Zur Startseite</a>
-</div></header>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
 
-<div class="head">
-  <p class="eyebrow">Widerrufsfunktion</p>
-  <h1>Vertrag <em>widerrufen</em></h1>
-  <p class="lead">Hier kannst du einen Auftrag innerhalb der Widerrufsfrist widerrufen. Den Eingang bestätige ich dir umgehend per Mail. Einen Grund musst du nicht nennen.</p>
+<header class="kopf kopf--ruhig">
+  <a class="marke" href="index.html">Filip Kramar</a>
+  <nav aria-label="Hauptmenü">
+    <ul>
+      <li><a href="index.html#beispiele">Beispiele</a></li>
+      <li><a href="index.html#baukasten">Stil ausprobieren</a></li>
+      <li><a href="index.html#preis">Preis</a></li>
+      <li><a href="index.html#ablauf">Ablauf</a></li>
+      <li><a href="index.html#ueber-mich">Über mich</a></li>
+      <li><a href="index.html#fragen">Fragen</a></li>
+    </ul>
+  </nav>
+  <button class="kopf__menue" type="button" popovertarget="menue">Menü</button>
+</header>
+
+<div class="menue" id="menue" popover>
+  <div class="menue__kopf"><span class="marke">Filip Kramar</span><button type="button" popovertarget="menue" popovertargetaction="hide">Schließen</button></div>
+  <nav class="menue__liste" aria-label="Menü">
+    <a href="index.html#beispiele">Beispiele</a>
+    <a href="index.html#baukasten">Stil ausprobieren</a>
+    <a href="index.html#preis">Preis</a>
+    <a href="index.html#ablauf">Ablauf</a>
+    <a href="index.html#ueber-mich">Über mich</a>
+    <a href="index.html#fragen">Fragen</a>
+    <a href="index.html#anfrage">Angebot anfordern</a>
+  </nav>
+  <p class="menue__fuss"><a href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a></p>
 </div>
 
-<div class="shell" style="grid-template-columns:minmax(0,720px);grid-template-areas:'main'">
-  <main id="main" class="card">
-    <section class="state" data-state="form" aria-label="Widerruf">
-      <form class="form" id="widerruf-form" novalidate>
-        <div class="group">
-          <p class="group__title"><span>01</span>Deine Angaben</p>
-          <div class="group__body">
-            <div class="field"><label for="w-name">Name</label><input class="input" id="w-name" name="name" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="w-mail">E-Mail für die Eingangsbestätigung</label><input class="input" id="w-mail" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="w-nr">Angebots- oder Bestellnummer <span class="opt">(falls zur Hand)</span></label><input class="input" id="w-nr" name="bestellung" type="text"></div>
-            <div class="field"><label for="w-datum">Bestellt am <span class="opt">(ungefähr reicht)</span></label><input class="input" id="w-datum" name="bestellt_am" type="text" placeholder="TT.MM.JJJJ"></div>
-          </div>
+<main class="blatt" id="inhalt">
+  <h1>Vertrag widerrufen</h1>
+
+  <div data-state="form">
+    <p class="blatt__vor">Als Verbraucher hast du dafür nach der Bestellung 14 Tage Zeit. Einen Grund musst du nicht nennen. Den Eingang bestätige ich dir umgehend per Mail.</p>
+    <div class="spalten">
+      <form class="formular" id="widerruf-form" novalidate>
+        <div class="feld"><label for="w-name">Dein Name</label><input id="w-name" name="name" type="text" autocomplete="name" required data-fehlt="Ohne Namen kann ich den Widerruf nicht zuordnen."></div>
+        <div class="feld"><label for="w-mail">E-Mail <small>dorthin geht die Eingangsbestätigung</small></label><input id="w-mail" name="email" type="email" autocomplete="email" inputmode="email" required data-fehlt="Wohin soll die Eingangsbestätigung gehen?" data-form="Da stimmt etwas an der Adresse nicht."></div>
+        <div class="paar">
+          <div class="feld"><label for="w-nr">Angebotsnummer <small>falls zur Hand</small></label><input id="w-nr" name="bestellung" type="text" autocomplete="off"></div>
+          <div class="feld"><label for="w-datum">Bestellt am <small>ungefähr reicht</small></label><input id="w-datum" name="bestellt_am" type="text" autocomplete="off" placeholder="TT.MM.JJJJ"></div>
         </div>
-        <div class="group">
-          <p class="group__title"><span>02</span>Bestätigen</p>
-          <div class="group__body">
-            <p class="intro" style="margin:0">Hiermit widerrufe ich den von mir geschlossenen Vertrag über die Erstellung einer Website.</p>
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-            <div class="foot">
-              <button class="btn" type="submit"><span>Widerruf bestätigen</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <p class="error" role="alert" hidden></p>
-            </div>
-          </div>
-        </div>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <p>Hiermit widerrufe ich den von mir geschlossenen Vertrag über die Erstellung einer Website.</p>
+        <p class="meldung error" role="alert" hidden></p>
+        <button class="knopf" type="submit" data-t="Widerruf bestätigen"><span>Widerruf bestätigen</span></button>
+        <p class="klein">Lieber per Mail oder Brief? Schreib an <a href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a> oder an Filip Kramar, Brombeerweg 20, 21217 Seevetal. Eine Vorlage dafür steht in den <a href="agb.html#formular">AGB</a>, dort findest du auch die <a href="agb.html#widerruf">Widerrufsbelehrung</a>.</p>
       </form>
-    </section>
 
-    <section class="state" data-state="sent" hidden tabindex="-1">
-      <span class="stamp" aria-hidden="true">Widerruf erhalten</span>
-      <h2>Dein Widerruf ist eingegangen.</h2>
-      <p class="intro">Eingegangen am <b data-out="zeit" style="font-weight:500;color:var(--ink)"></b>. Eine Eingangsbestätigung schicke ich dir umgehend an <b data-out="email" style="font-weight:500;color:var(--ink)"></b>. Bereits gezahltes Geld bekommst du innerhalb von 14 Tagen über dieselbe Zahlungsart zurück, abzüglich eines anteiligen Betrags für schon erbrachte Arbeit, wenn du einem vorzeitigen Beginn zugestimmt hattest.</p>
-      <p class="demo" data-demo hidden>Vorschau: Es wurde nichts verschickt.</p>
-    </section>
-  </main>
-</div>
+      <div class="brief brief--kurz" aria-hidden="true" data-brief>
+        <div class="brief__blatt">
+          <p class="brief__kopf"><span>An</span>Filip Kramar</p>
+          <p class="brief__kopf"><span>Von</span><b data-b="email" data-leer="deine E-Mail"></b></p>
+          <p class="brief__kopf"><span>Betreff</span>Widerruf</p>
+          <div class="brief__text">
+            <p>Hiermit widerrufe ich den von mir geschlossenen Vertrag über die Erstellung einer Website.</p>
+            <p data-wenn="bestellung">Angebotsnummer: <b data-b="bestellung"></b></p>
+            <p data-wenn="bestellt_am">Bestellt am: <b data-b="bestellt_am"></b></p>
+            <p><b data-b="name" data-leer="dein Name"></b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<footer class="bottom">
-  <a href="impressum.html">Impressum</a>
-  <a href="datenschutz.html">Datenschutz</a>
-  <a href="agb.html">AGB &amp; Widerruf</a>
-  <a href="widerrufen.html">Vertrag widerrufen</a>
+  <div class="gesendet" data-state="sent" hidden tabindex="-1">
+    <h2 data-dank>Dein Widerruf ist eingegangen</h2>
+    <div data-gesendet>
+      <p>Eingegangen am <b data-out="zeit"></b>. Die Bestätigung geht umgehend an <b data-out="email"></b>. Bereits gezahltes Geld bekommst du innerhalb von 14 Tagen über dieselbe Zahlungsart zurück, abzüglich eines anteiligen Betrags für schon erbrachte Arbeit, wenn du einem vorzeitigen Beginn zugestimmt hattest.</p>
+    </div>
+    <p data-permail hidden>Dein Mailprogramm müsste sich gerade geöffnet haben, der Widerruf steht schon drin. Erst wenn du die Mail dort abschickst, ist er bei mir. Es zählt der Zeitpunkt, zu dem du sie abschickst.</p>
+    <p class="gesendet__inhalt" data-out="inhalt"></p>
+    <p data-demo hidden>Das hier ist eine Vorschau, es wurde nichts verschickt.</p>
+    <div class="selbst" data-selbst hidden>
+      <p>Falls sich nichts geöffnet hat: Kopier den Text und schick ihn an <a href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a>.</p>
+      <textarea readonly rows="9" data-selbst-text aria-label="Text deines Widerrufs"></textarea>
+      <button class="knopf" type="button" data-kopieren data-t="Text kopieren">Text kopieren</button>
+    </div>
+  </div>
+</main>
+
+<footer class="fuss">
+  <p class="fuss__satz">Etwas unklar? Schreib mir.</p>
+  <a class="fuss__mail" href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a>
+  <div class="fuss__reihe">
+    <a href="index.html">Startseite</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="agb.html">AGB</a>
+    <a class="fuss__widerruf" href="widerrufen.html">Vertrag widerrufen</a>
+  </div>
 </footer>
-<script src="assets/bestellung/config.js?v=20261208"></script>
-<script src="assets/bestellung/bestellung.js?v=20261208"></script>
+<script src="assets/bestellung/config.js"></script>
+<script src="assets/bestellung/bestellung.js" defer></script>
 </body>
 </html>

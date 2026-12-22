@@ -33,6 +33,9 @@ const stufen = $$('[data-stufe]'); let jetzt = 'fertig', geplant = false;
 function stufe() { geplant = false; const m = innerHeight * (breit.matches ? .55 : .72); let s = 'fertig'; for (const l of stufen) if (l.getBoundingClientRect().top + (breit.matches ? innerHeight * .28 : 0) < m) s = l.dataset.stufe; if (s !== jetzt) { jetzt = s; $('.ring').dataset.stufe = s; if (ring) ring.setze({ stufe: s }); } }
 addEventListener('scroll', () => { if (!geplant) { geplant = true; requestAnimationFrame(stufe); } }, { passive: true }); stufe();
 
+/* ---------- Fertige Ringe: die Reihe ist auf dem Handy seitlich scrollbar, dann auch per Tastatur ---------- */
+const reihe = $('[data-reihe]'), reiheTab = () => { if (breit.matches && innerWidth >= 1000) reihe.removeAttribute('tabindex'); else reihe.tabIndex = 0; }; reiheTab(); addEventListener('resize', reiheTab);
+
 /* ---------- Termine: die nächsten vier Tage, an denen offen ist ---------- */
 const heute = new Date(), tage = []; for (let i = 1; tage.length < 4; i++) { const d = new Date(heute); d.setDate(d.getDate() + i); const t = d.getDay(); if (t >= 3 && !(d.getMonth() === 11 && d.getDate() > 23) && !(d.getMonth() === 0 && d.getDate() < 3)) tage.push(d); if (i > 30) break; }
 $('[data-tage]').innerHTML = tage.map((d, i) => `<label><input type="radio" name="tag" value="${d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}"${i ? '' : ' checked'}><span>${d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '')}<b>${d.getDate()}.${d.getMonth() + 1}.</b></span></label>`).join('');

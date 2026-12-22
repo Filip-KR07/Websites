@@ -5,14 +5,14 @@
   var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, klemme = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   /* Name, Datei, Hintergrund, große Schrift, Text, Kugelfarbe für die Torte, Zutaten, vegan */
   var SORTEN = [
-    ['Erdbeer', 'erdbeer', '#ff9db4', '#e3123f', '#4d0417', '#f0798f', 'Erdbeeren, Zucker, ein Spritzer Zitrone', 1],
+    ['Erdbeer', 'erdbeer', '#ffa9be', '#d30a36', '#4d0417', '#f0798f', 'Erdbeeren, Zucker, ein Spritzer Zitrone', 1],
     ['Pistazie', 'pistazie', '#cfe08a', '#4f7a1c', '#1d2e06', '#b3bf6e', 'geröstete Pistazien, Milch, Meersalz', 0],
     ['Schoko', 'schoko', '#5a2c1a', '#ffb59a', '#ffe9dd', '#5b2f1e', 'dunkler Kakao, Wasser statt Milch', 1],
-    ['Vanille', 'vanille', '#ffe9a8', '#e39a00', '#4a3000', '#f6dfa0', 'mit echten Schoten, man sieht die Punkte', 0],
-    ['Zitrone', 'zitrone', '#fff23d', '#ff6a00', '#3d3200', '#f7ea6a', 'der ganze Saft und ein bisschen Schale', 1],
+    ['Vanille', 'vanille', '#ffe9a8', '#b87000', '#4a3000', '#f6dfa0', 'mit echten Schoten, man sieht die Punkte', 0],
+    ['Zitrone', 'zitrone', '#fff23d', '#ec5500', '#3d3200', '#f7ea6a', 'der ganze Saft und ein bisschen Schale', 1],
     ['Heidelbeer', 'heidelbeer', '#a99bf0', '#4321a8', '#1d0a5c', '#6e5aa8', 'Heidelbeeren und Joghurt', 0],
     ['Minze', 'minze', '#a9eed6', '#0e8f6d', '#053d2e', '#9edcc4', 'Pfefferminze und dunkle Schokolade', 0],
-    ['Mango', 'mango', '#ffbe4d', '#e8420c', '#4a1600', '#f8a935', 'reife Mangos, sonst fast nichts', 1],
+    ['Mango', 'mango', '#ffc255', '#d23200', '#4a1600', '#f8a935', 'reife Mangos, sonst fast nichts', 1],
     ['Haselnuss', 'haselnuss', '#e0b184', '#7a3e12', '#371802', '#b98352', 'dunkel geröstet und fein gemahlen', 0],
     ['Stracciatella', 'stracciatella', '#f1ede4', '#1c1c1c', '#1c1c1c', '#f3efe6', 'Sahneeis mit Schokosplittern', 0]
   ].map(function (s) { return { n: s[0], d: 'img/' + s[1] + '.webp', bg: s[2], w: s[3], i: s[4], k: s[5], z: s[6], v: s[7] }; });
@@ -90,7 +90,7 @@
 
   /* ---------- Vitrine ---------- */
   var jetzt = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' })); $('[data-tag]').textContent = 'Heute, ' + ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][jetzt.getDay()] + ',';
-  $('[data-vitrine]').innerHTML = SORTEN.map(function (s, i) { return '<li><button type="button" class="fach" data-f="' + i + '" style="--b:' + s.bg + ';--w:' + s.w + ';--i:' + s.i + '" aria-label="' + s.n + ' auf die Waffel legen"><b>' + s.n + '</b><span>' + s.z + '</span><img src="' + s.d + '" width="560" height="448" alt="" loading="lazy">' + (s.v ? '<em>vegan</em>' : '') + '</button></li>'; }).join('');
+  $('[data-vitrine]').innerHTML = SORTEN.map(function (s, i) { return '<li><button type="button" class="fach" data-f="' + i + '" style="--b:' + s.bg + ';--w:' + s.w + ';--i:' + s.i + '"><b>' + s.n + '</b><span>' + s.z + '</span><img src="' + s.d + '" width="560" height="448" alt="" loading="lazy">' + (s.v ? '<em>vegan</em>' : '') + '<i class="nur-vorleser">Auf die Waffel legen</i></button></li>'; }).join('');
   $('[data-vitrine]').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); setTimeout(function () { wirf(+b.dataset.f); }, ruhig ? 0 : 750); });
 
   /* ---------- Eistorte ---------- */

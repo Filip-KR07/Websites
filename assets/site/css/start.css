@@ -200,7 +200,7 @@
 .an .bsp__fenster { position: sticky; top: var(--kopf); height: calc(100svh - var(--kopf)); min-height: 520px; overflow: hidden; }
 .an .karte, .an .karte__rahmen { position: absolute; inset: 0; }
 .an .karte { will-change: transform; }
-.an .karte::before { content: ""; position: absolute; z-index: 2; left: -1px; top: 0; bottom: 0; width: 3px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .28); }
+.an .karte::before { content: ""; position: absolute; z-index: 2; left: -4px; top: 0; bottom: 0; width: 3px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .28); }
 .an .karte:first-child::before { display: none; }
 .an .karte__innen { position: absolute; inset: 0; will-change: transform; grid-template-rows: auto minmax(0, 1fr); padding-top: 24px; }
 .an .karte__bild { width: min(100%, 420px); justify-self: center; }
@@ -227,19 +227,7 @@
 .preis__text > p { max-width: 46ch; }
 .preis__text h3 { font-size: 21px; margin: 40px 0 10px; }
 .preis__text .knopf { margin-top: 36px; }
-.bon { width: 100%; max-width: 470px; justify-self: center; font-stretch: 86%; font-variant-numeric: tabular-nums; }
-.bon__schlitz { height: 18px; background: var(--tinte); border-radius: 9px; position: relative; z-index: 1; }
-.bon__fenster { overflow: hidden; margin: -9px 14px 0; padding: 0 0 26px; }
-.bon__papier { position: relative; filter: drop-shadow(0 12px 14px rgb(90 70 0 / .24)); }
-.bon__blatt { background: #fff; padding: 40px 26px 44px; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
-.bon__kopf { display: grid; text-align: center; margin-bottom: 24px; font-size: 16px; }
-.bon__kopf b { font-family: var(--breit); font-weight: 400; font-size: 21px; letter-spacing: -.03em; font-stretch: 100%; }
-.bon__papier li, .bon__zeile, .bon__summe { display: flex; justify-content: space-between; gap: 18px; padding: 4px 0; font-size: 17px; line-height: 1.32; }
-.bon__papier li:not(.bon__haupt) { padding-left: 16px; }
-.bon__papier li span:last-child { color: var(--leise); }
-.bon__haupt, .bon__haupt span:last-child { font-weight: 700; color: var(--tinte) !important; }
-.bon__summe { margin-top: 18px; border-top: 2px dashed var(--tinte); padding-top: 14px; font-size: 25px; font-weight: 700; }
-.bon__fuss { margin-top: 22px; font-size: 16px; line-height: 1.38; color: var(--leise); }
+.preis__text .knopf--dunkel::after { background: #fff; }
 @media (min-width: 960px) {
   .preis__teile { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); }
   .preis__text { align-self: center; }
@@ -249,6 +237,7 @@
 /* ---------- Ablauf ---------- */
 .ablauf { padding: clamp(88px, 11vw, 176px) var(--rand) clamp(80px, 10vw, 150px); }
 .ablauf__vor { display: grid; gap: 20px; }
+.ablauf__vor h2 { font-size: clamp(34px, 5.7vw, 100px); }
 .post { margin-top: clamp(48px, 6vw, 96px); display: grid; gap: clamp(28px, 3vw, 44px); }
 .mail { display: grid; gap: 12px; }
   .mail__wann { text-wrap: balance; }
@@ -312,13 +301,14 @@
 /* ---------- Anfrage ---------- */
 .anfrage { padding: clamp(96px, 12vw, 190px) var(--rand) clamp(88px, 11vw, 176px); scroll-margin-top: -40px; }
 .anfrage__vor { display: grid; gap: 20px; }
+.anfrage .gesendet { margin-top: 0; }
 .anfrage__teile { margin-top: clamp(40px, 5vw, 80px); display: grid; gap: 48px clamp(32px, 5vw, 96px); }
 @media (min-width: 1020px) { .anfrage__teile { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
 fieldset { border: 0; padding: 0; min-width: 0; }
 .feld--wahl legend { padding: 0; margin-bottom: 9px; }
 .wahl { display: flex; flex-wrap: wrap; gap: 8px; }
 .wahl label { position: relative; cursor: pointer; }
-.wahl input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.wahl input { position: absolute; z-index: 1; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 .wahl span { display: block; padding: 11px 15px 10px; background: var(--grau); line-height: 1.25; transition: background-color 140ms ease, transform 140ms var(--raus); }
 .wahl input:checked + span { background: var(--tinte); color: #fff; }
 .wahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; }
@@ -333,30 +323,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .anfrage__los { justify-self: start; min-width: 270px; }
 @media (max-width: 619px) { .anfrage__los { width: 100%; } }
 
-.brief { display: none; }
-@media (min-width: 1020px) {
-  .brief { display: block; position: sticky; top: calc(var(--kopf) + 32px); align-self: start; perspective: 1400px; }
-  .brief__blatt { background: #fff; box-shadow: 0 0 0 2px var(--tinte), 14px 14px 0 2px var(--gelb); padding: 26px 30px 34px; font-size: 18px; line-height: 1.46; min-height: 440px; will-change: transform; }
-  .brief__kopf { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid #d9d9d5; overflow-wrap: anywhere; }
-  .brief__kopf span { color: var(--leise); min-width: 64px; }
-  .brief__kopf i { font-style: normal; }
-  .brief__text { padding-top: 22px; display: grid; gap: 14px; }
-  .brief__text ul { padding-left: 1.1em; list-style: square; }
-  .brief b { font-weight: 600; overflow-wrap: anywhere; }
-  .brief b.leer { font-weight: 400; color: #77777d; background: linear-gradient(#77777d, #77777d) 0 100% / 100% 1px no-repeat; }
-  .brief .neu { animation: tippen 420ms ease; }
-}
-@keyframes tippen { from { background-color: var(--gelb); } to { background-color: transparent; } }
-.brief.fliegt .brief__blatt { transform: translate(18vw, -46vh) rotateZ(14deg) scale(.42); opacity: 0; transition: transform 620ms cubic-bezier(.5, 0, .75, 0), opacity 200ms ease 420ms; }
 
-.gesendet { margin-top: clamp(40px, 5vw, 80px); background: var(--gelb); padding: clamp(28px, 5vw, 80px); outline: none; }
-.gesendet h2 { font-size: clamp(34px, 6vw, 96px) !important; max-width: none !important; overflow-wrap: anywhere; }
-.gesendet p { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; max-width: 52ch; margin-top: 20px; overflow-wrap: anywhere; }
-.selbst { margin-top: 28px; display: grid; gap: 14px; max-width: 720px; justify-items: start; }
-.selbst textarea { width: 100%; border: 0; background: #fff; padding: 18px; font-size: 16px; line-height: 1.45; resize: vertical; }
-.gesendet .knopf { background: var(--tinte); color: #fff; }
-.gesendet .knopf::after { background: #fff; color: var(--tinte); }
-.gesendet__zurueck { margin-top: 28px; text-decoration: underline; text-underline-offset: .18em; padding: 10px 0; }
 
 /* Schriften der Beispiel-Betriebe */
 @font-face { font-family: "Anybody"; src: url(../fonts/anybody.woff2) format("woff2"); font-weight: 200 900; font-stretch: 50% 150%; font-display: swap; }

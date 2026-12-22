@@ -266,6 +266,15 @@
   if (wf) (function () {
     wachen(wf);
     $('#w-mail').value = dauer.get('bestellung-email'); $('#w-nr').value = dauer.get('bestellung-nr');
+    var brief = $('[data-brief]');
+    function male() {
+      ['name', 'email', 'bestellung', 'bestellt_am'].forEach(function (n) {
+        var w = wf.elements[n].value.trim();
+        $$('[data-b="' + n + '"]', brief).forEach(function (b) { b.textContent = w || b.dataset.leer || ''; b.classList.toggle('leer', !w); });
+        $$('[data-wenn="' + n + '"]', brief).forEach(function (e) { e.hidden = !w; });
+      });
+    }
+    if (brief) { wf.addEventListener('input', male); male(); }
     wf.addEventListener('submit', function (ev) {
       ev.preventDefault(); meldung(wf, '');
       if (!pruefeAlle(wf)) return;

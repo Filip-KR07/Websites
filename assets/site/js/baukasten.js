@@ -174,7 +174,7 @@
     $('[data-url]').textContent = url();
     rahmen.setAttribute('aria-label', 'Vorschau: ' + (z.name.trim() || BRANCHEN[z.branche].name) + ', Stil ' + beschreibung());
     $('[data-farbname]').textContent = farben(z).name;
-    $$('[data-geraet]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.geraet === z.geraet)); });
+    $$('button[data-geraet]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.geraet === z.geraet)); });
     $$('[data-dunkel]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.dunkel === '1') === z.dunkel)); });
     $$('[name=b-stil]').forEach(function (r) { r.checked = r.value === z.stil; });
     $('#b-branche').value = z.branche; $('#b-ecken').value = z.ecken; $('#b-schrift').value = z.schrift; $('#b-bewegung').value = z.bewegung;
