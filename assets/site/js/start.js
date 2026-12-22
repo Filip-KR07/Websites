@@ -48,7 +48,8 @@
       var el = $('[data-look="' + k + '"]', buehne); el.insertAdjacentHTML('beforeend', griff);
       ebenen[k] = new Ebene(el, $('.look__innen', el)); ebenen[k].setze(1);
     });
-    var ruheX = function () { return buehne.offsetWidth < 720 ? .58 : .66; };
+    /* Ruheplatz der Kante, passend zur Textbreite in start.css */
+    var ruheX = function () { return buehne.offsetWidth < 720 || buehne.offsetHeight > buehne.offsetWidth ? .68 : .634; };
     var basis = 'klar', naechste = 'edel', wechselt = false, an = !ruhig, sichtbar = true, uhr = 0, zieht = null;
     var nach = function (k) { return stile[(stile.indexOf(k) + 1) % stile.length]; };
 
@@ -261,7 +262,12 @@
     bild.insertAdjacentHTML('afterbegin', '<i class="weg" data-n="ph">Ph</i>'); bild.insertAdjacentHTML('beforeend', '<i class="weg" data-n="p">p</i>');
     $$('[data-n]', name).forEach(function (i) { t[i.dataset.n] = i; });
     name.classList.add('vorher');
-    wenn(name, .7, function () {
+    var sicht = new IntersectionObserver(function (e) {
+      if (e[0].intersectionRatio >= .35) { sicht.disconnect(); spiele(); }
+      else if (!e[0].isIntersecting && e[0].boundingClientRect.bottom < 0) { sicht.disconnect(); name.classList.remove('vorher'); t.ph.remove(); t.p.remove(); }
+    }, { threshold: [0, .35] });
+    sicht.observe(name);
+    function spiele() {
       var dx = t.ph.offsetWidth - t.f.offsetWidth, rest = [t.r1, t.r2];
       name.classList.remove('vorher');
       var fall = [{ transform: 'none', easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'translateY(22%) rotate(5deg)', offset: .3, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'translateY(190%) rotate(24deg)' }];
@@ -269,6 +275,6 @@
       t.p.animate(fall, { duration: 760, delay: 800, fill: 'both' }).finished.then(function () { t.ph.remove(); t.p.remove(); }, function () {});
       t.f.animate([{ transform: 'translateY(-130%)' }, { transform: 'none' }], { duration: 620, delay: 1120, easing: RAUS, fill: 'backwards' });
       rest.forEach(function (r, i) { r.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 640, delay: 1160 + i * 40, easing: HIN, fill: 'backwards' }); });
-    });
+    }
   })();
 })();
