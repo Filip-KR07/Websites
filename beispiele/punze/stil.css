@@ -1,0 +1,51 @@
+@font-face { font-family: "Imbue"; src: url(../../assets/site/fonts/imbue.woff2) format("woff2"); font-weight: 300 600; font-display: swap; }
+@font-face { font-family: "Hanken"; src: url(../../assets/site/fonts/hanken.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --rot: #3a0c18; --tief: #22050c; --hell: #f7e6df; --matt: #d8b3ab; --linie: rgb(247 230 223 / .22); --rand: clamp(18px, 3.300vw, 60px); --raus: cubic-bezier(0.23, 1, 0.32, 1); }
+html { scroll-behavior: smooth; background: var(--tief); }
+body { font: 400 18px/1.5 "Hanken", Arial, sans-serif; color: var(--hell); }
+h1, h2, h3, .marke { font-family: "Imbue", Didot, "Bodoni MT", Georgia, serif; font-weight: 300; line-height: .92; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(50px, 7.400vw, 128px); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--hell); outline-offset: 4px; }
+
+.buehne { position: relative; margin-top: calc(var(--demo-h) * -1); background: radial-gradient(58vw 62svh at 69% 44svh, #7d2633, rgb(100 27 40 / .7) 42%, transparent 78%) 0 0 / 100% 100svh no-repeat fixed, linear-gradient(var(--rot), var(--tief)); }
+.ring { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; }
+.ring::before { content: ""; position: absolute; inset: 0; background: radial-gradient(44vw 56svh at 69% 48%, rgb(255 116 24 / .55), rgb(255 90 10 / .16) 50%, transparent 74%); opacity: 0; transition: opacity 600ms ease; } .ring[data-stufe=guss]::before { opacity: 1; } .ring canvas { position: relative; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity 700ms ease; } .ring canvas.da { opacity: 1; } .ring canvas:active { cursor: grabbing; }
+.ring__tipp { position: absolute; right: var(--rand); bottom: 34px; color: var(--matt); transition: opacity 300ms ease; pointer-events: none; } .ring__tipp.weg { opacity: 0; }
+.entwurf, .entstehung { position: relative; z-index: 1; pointer-events: none; } .entwurf a, .entwurf form > * { pointer-events: auto; }
+.entwurf { min-height: 100svh; padding: var(--demo-h) var(--rand) 30px; display: grid; grid-template-rows: auto 1fr auto; gap: 24px; }
+.kopf { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; } .kopf a { text-decoration: none; } .kopf nav { display: flex; gap: 30px; }
+.kopf nav a { padding: 6px 0; background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat; transition: background-size 260ms var(--raus); } @media (hover: hover) and (pointer: fine) { .kopf nav a:hover { background-size: 100% 1px; background-position: 0 100%; } }
+.marke { font-size: 42px; font-weight: 400; }
+.entwurf__text { align-self: end; max-width: 500px; } .entwurf h1 { font-size: clamp(56px, 7.200vw, 122px); } .entwurf__text p { margin-top: 16px; font-size: 20px; color: var(--matt); max-width: 24em; }
+.wahl { width: min(528px, 100%); border-top: 1px solid var(--linie); }
+fieldset { border: 0; padding: 0; min-width: 0; }
+.wahl fieldset, .zeile { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--linie); min-height: 48px; } .wahl legend { float: left; padding: 0; } .wahl fieldset > div { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 15px; margin: 0; } .wahl legend { grid-row: 1; color: var(--matt); } .zeile label { color: var(--matt); }
+.wahl fieldset label { position: relative; cursor: pointer; } .wahl fieldset input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.wahl fieldset span { display: flex; align-items: center; gap: 6px; padding: 11px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat; transition: background-size 240ms var(--raus), color 160ms ease; color: #eccfc7; } .wahl fieldset input:checked + span { background-size: 100% 1px; color: #fff; } .wahl input:focus-visible + span { outline: 2px solid var(--hell); outline-offset: 2px; }
+.wahl i { width: 15px; height: 15px; border-radius: 50%; background: linear-gradient(135deg, var(--a), var(--b) 48%, var(--a) 52%, var(--b)); }
+.zeile { grid-template-columns: 104px minmax(0, 1fr) auto; } .zeile input[type=text] { grid-column: 2 / -1; background: none; border: 0; height: 48px; padding: 0; font-family: "Imbue", Georgia, serif; font-size: 27px; outline-offset: 0; } .zeile input::placeholder { color: rgb(247 230 223 / .55); }
+input[type=range] { appearance: none; width: 100%; height: 44px; margin: 0; cursor: pointer; background: linear-gradient(var(--matt), var(--matt)) 50% / 100% 1px no-repeat; } input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border-radius: 50%; border: 4px solid #e3b45a; background: var(--rot); } input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; border: 4px solid #e3b45a; background: var(--rot); } .zeile output { min-width: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.preis { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 18px; } .preis b { font-family: "Imbue", Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+.preis button, .termin > button { background: var(--hell); color: var(--rot); font-weight: 600; padding: 17px 26px 18px; line-height: 1.1; transition: transform 160ms var(--raus), background-color 160ms ease; } .preis button:active, .termin > button:active { transform: scale(.97); } @media (hover: hover) and (pointer: fine) { .preis button:hover, .termin > button:hover { background: #fff; } }
+
+.entstehung { padding: 24svh var(--rand) 0; } .entstehung h2 { max-width: 8.500em; }
+.entstehung li { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 18px; } .entstehung li:last-child { min-height: 112svh; } .entstehung h3 { font-size: clamp(44px, 5.200vw, 92px); max-width: 6.500em; } .entstehung li p { max-width: 23em; font-size: 21px; color: #ecd2ca; }
+
+.vitrine { position: relative; z-index: 2; background: #efe3e0; color: #2a0810; padding: clamp(80px, 9vw, 150px) 0 clamp(80px, 9vw, 150px); } .vitrine h2 { padding: 0 var(--rand); max-width: 8.500em; }
+.vitrine ul { margin-top: clamp(36px, 5vw, 80px); display: grid; grid-auto-flow: column; grid-auto-columns: min(74vw, 420px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--rand) 14px; scroll-padding: 0 var(--rand); scrollbar-width: none; } .vitrine ul::-webkit-scrollbar { display: none; }
+.vitrine li { scroll-snap-align: start; } .vitrine li img { width: 100%; } .vitrine h3 { font-size: 40px; font-weight: 400; margin: 18px 0 8px; } .vitrine li p { color: #6b3a42; } .vitrine li p:last-child { color: #2a0810; font-weight: 600; margin-top: 2px; }
+.werkstatt { position: relative; z-index: 2; background: var(--rot); padding: clamp(80px, 9vw, 150px) var(--rand); display: grid; gap: 56px clamp(32px, 6vw, 110px); } .werkstatt__text { display: grid; gap: 26px; align-content: start; } .werkstatt__text p { max-width: 27em; font-size: 20px; color: #ecd2ca; } address { font-style: normal; } address a { text-underline-offset: 4px; }
+.termin { display: grid; gap: 30px; align-content: start; } .termin legend { padding: 0 0 12px; color: var(--matt); } .termin fieldset div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--linie); border: 1px solid var(--linie); }
+.termin label { position: relative; cursor: pointer; background: var(--rot); } .termin input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .termin label span { display: grid; justify-items: center; gap: 2px; padding: 15px 4px 16px; line-height: 1.2; transition: background-color 160ms ease, color 160ms ease; } .termin label b { font-family: "Imbue", Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1; font-variant-numeric: lining-nums; } .termin input:checked + span { background: var(--hell); color: var(--rot); } .termin input:focus-visible + span { outline: 2px solid #fff; outline-offset: -4px; }
+.termin__wahl { font-size: 20px; } .termin > button { justify-self: start; }
+.fuss { position: relative; z-index: 2; background: var(--tief); color: var(--matt); padding: 24px var(--rand) max(28px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; font-size: 17px; }
+
+@media (min-width: 1000px) { .vitrine ul { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; } .vitrine li:nth-child(even) { margin-top: clamp(30px, 5vw, 80px); } .werkstatt { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 899px) {
+  .buehne { background: linear-gradient(var(--rot), var(--tief)); }
+  .ring { height: 47svh; margin-bottom: 0; z-index: 2; background: radial-gradient(90% 80% at 50% 48%, #7d2633, #5a1826 55%, var(--rot) 100%); box-shadow: 0 1px 0 var(--linie); } .ring__tipp { bottom: 12px; right: 18px; }
+  .buehne { display: flow-root; margin-top: 0; } .entwurf { position: static; display: flex; flex-direction: column; min-height: 0; padding-top: 26px; } .kopf { position: absolute; z-index: 3; inset: 0 var(--rand) auto; padding: 12px 0; } .kopf nav { gap: 20px; } .kopf nav a:first-child { display: none; } .entwurf__text { align-self: start; } .entwurf h1 { font-size: 15vw; } .entwurf__text p { font-size: 18px; margin-top: 12px; }
+  .wahl { font-size: 17px; } .wahl fieldset { grid-template-columns: 94px minmax(0, 1fr); } .zeile { grid-template-columns: 94px minmax(0, 1fr) auto; } .ring::before { background: radial-gradient(80vw 30svh at 50% 48%, rgb(255 116 24 / .6), rgb(255 90 10 / .16) 50%, transparent 74%); } .wahl fieldset > div { gap: 0 14px; }
+  .entstehung { padding-top: 90px; } .entstehung li { min-height: 66svh; align-content: start; padding-top: 42px; } .entstehung li:last-child { min-height: 60svh; } .entstehung h2 { font-size: 13vw; padding-bottom: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ring canvas { transition-duration: 1ms; } }

@@ -1,0 +1,38 @@
+/* Leiste und Hinweis, die auf allen Beispiel-Websites gleich sind. Alles andere gehört dem jeweiligen Beispiel. */
+@font-face { font-family: "Special Gothic"; src: url(../fonts/special-gothic.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Special Gothic Expanded"; src: url(../fonts/special-gothic-expanded.woff2) format("woff2"); font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+img, video { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:where(a) { color: inherit; }
+:where(ul, ol) { list-style: none; padding: 0; }
+.nur-vorleser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+:root { --demo-h: 46px; }
+.demo { height: var(--demo-h); display: flex; align-items: stretch; justify-content: space-between; background: #0c0c0d; color: #fff; font: 400 16px/1.2 "Special Gothic", Arial, sans-serif; letter-spacing: 0; position: relative; z-index: 80; view-transition-name: demo; }
+.demo a { display: flex; align-items: center; text-decoration: none; font-family: "Special Gothic Expanded", Arial, sans-serif; font-size: 14px; letter-spacing: -.02em; white-space: nowrap; padding: 0 16px; }
+.demo p { align-self: center; color: #c9c9ce; margin-right: auto; padding-left: 4px; }
+.demo .demo__los { background: #ffd900; color: #0c0c0d; }
+.demo a:focus-visible { outline: 3px solid #ffd900; outline-offset: -4px; }
+.demo .demo__los:focus-visible { outline-color: #0c0c0d; }
+.demo b { font-weight: 400; }
+@media (max-width: 640px) { .demo a { padding: 0 13px; } .demo p { font-size: 15px; } .demo b { display: none; } }
+
+.demo-hinweis { position: fixed; z-index: 90; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); width: min(520px, calc(100vw - 24px)); background: #0c0c0d; color: #fff; padding: 18px 20px; font: 400 17px/1.4 "Special Gothic", Arial, sans-serif; letter-spacing: 0; transform: translate(-50%, 0); transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; box-shadow: 0 12px 40px rgb(0 0 0 / .35); }
+.demo-hinweis.weg { transform: translate(-50%, 24px); opacity: 0; pointer-events: none; }
+.demo-hinweis a { color: #ffd900; }
+@media (prefers-reduced-motion: reduce) { .demo-hinweis { transition: opacity 200ms ease; } .demo-hinweis.weg { transform: translate(-50%, 0); } }
+
+/* Seitenwechsel: dieselbe wandernde Kante wie auf der Hauptseite */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: 620ms; }
+  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: demo-kante 620ms cubic-bezier(0.77, 0, 0.175, 1) both; mix-blend-mode: normal; }
+  @keyframes demo-kante { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+}

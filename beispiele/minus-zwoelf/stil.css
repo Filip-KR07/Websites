@@ -1,0 +1,64 @@
+@font-face { font-family: "Modak"; src: url(../../assets/site/fonts/modak.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Rethink"; src: url(../../assets/site/fonts/rethink.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+:root { --bg: #ff9db4; --wort: #e3123f; --ink: #4d0417; --rand: clamp(16px, 3vw, 52px); --raus: cubic-bezier(0.23, 1, 0.32, 1); --hin: cubic-bezier(0.77, 0, 0.175, 1); }
+html { scroll-behavior: smooth; }
+body { font: 600 19px/1.45 "Rethink", Arial, sans-serif; color: #1b1410; background: #fff; }
+h1, h2, .modak { font-family: "Modak", "Arial Black", Arial, sans-serif; font-weight: 400; line-height: .8; letter-spacing: -.005em; }
+h2 { font-size: clamp(50px, 8.600vw, 142px); text-wrap: balance; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #1b1410; outline-offset: 3px; }
+
+.theke { position: relative; height: calc(100svh - var(--demo-h)); min-height: 600px; background: var(--bg); color: var(--ink); overflow: hidden; transition: background-color 420ms ease, color 300ms ease; user-select: none; -webkit-user-select: none; }
+.kopf { position: absolute; inset: 0 0 auto; z-index: 6; padding: 20px var(--rand); } .kopf nav { display: flex; gap: 24px; justify-content: flex-end; } .kopf a { text-decoration: none; padding: 6px 0; font-weight: 700; }
+.wort { position: absolute; inset: 24px 0 138px; color: var(--wort); transition: color 420ms ease; display: grid; grid-template-rows: 1fr 1fr; font-size: min(28vw, 47svh); line-height: .74; }
+.wort span { display: block; align-self: center; } .wort span:first-child { padding-left: 2vw; } .wort span:last-child { text-align: right; padding-right: 2vw; }
+.turm { position: absolute; left: 50%; bottom: 118px; width: 0; height: 0; z-index: 3; }
+.turm__mass { position: absolute; left: 0; bottom: 0; transform-origin: 0 100%; }
+.waffel { position: absolute; bottom: 0; max-width: none; will-change: transform; }
+.kugel { position: absolute; max-width: none; will-change: transform; pointer-events: none; }
+.flug { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; will-change: transform; max-width: none; }
+.zettel { position: absolute; z-index: 5; left: var(--rand); bottom: 168px; max-width: 250px; display: grid; gap: 4px; justify-items: start; }
+.zettel__preis { display: grid; font-size: 21px; line-height: 1.2; } .zettel__preis b { font-weight: 700; } .zettel__preis span { font-family: "Modak", Arial, sans-serif; font-weight: 400; font-size: 58px; line-height: .95; font-variant-numeric: tabular-nums; }
+.zettel button { font-weight: 700; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; } .zettel button[hidden] { display: none; }
+.ablage { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: 150px; display: flex; justify-content: space-between; padding: 0 calc(var(--rand) - 8px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ablage::-webkit-scrollbar { display: none; }
+.ablage li { flex: 1 0 auto; display: grid; justify-items: center; } .ablage button { width: 116px; height: 150px; display: grid; align-content: end; justify-items: center; font-weight: 700; font-size: 17px; line-height: 1.1; padding-bottom: 14px; letter-spacing: -.01em; }
+.ablage img { width: 112px; height: auto; margin-bottom: 4px; transition: transform 320ms cubic-bezier(.3, 1.6, .5, 1); }
+.ablage button:active img { transform: translateY(4px) scale(.94); }
+@media (hover: hover) and (pointer: fine) { .ablage button:hover img { transform: translateY(-14px) rotate(-7deg); } .ablage button:active:hover img { transform: translateY(-4px) scale(.95); } }
+
+.sorten { position: relative; padding: clamp(170px, 17vw, 290px) var(--rand) clamp(80px, 9vw, 150px); }
+.tropfen { position: absolute; left: 0; top: -1px; width: 100%; height: clamp(120px, 15vw, 230px); transform-origin: 0 0; fill: var(--bg); transition: fill 420ms ease; }
+.vitrine { margin-top: clamp(40px, 5vw, 80px); display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.fach { position: relative; background: var(--b); color: var(--i); height: clamp(250px, 27vw, 390px); overflow: hidden; border-radius: 22px; padding: 20px 20px; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; text-align: left; }
+.fach b { display: block; font-family: "Modak", Arial, sans-serif; font-weight: 400; font-size: clamp(25px, 2.500vw, 40px); line-height: .9; color: var(--w); letter-spacing: 0; } .fach span { display: block; margin-top: 8px; font-size: 17px; line-height: 1.3; }
+.fach img { position: absolute; left: 50%; bottom: -26%; width: 122%; max-width: none; transform: translateX(-50%); transition: transform 460ms cubic-bezier(.3, 1.4, .5, 1); }
+.fach em { position: absolute; right: 16px; bottom: 14px; z-index: 1; font-style: normal; background: #fff; color: #1b1410; border-radius: 99px; padding: 5px 12px 6px; font-size: 16px; line-height: 1.1; }
+@media (hover: hover) and (pointer: fine) { .fach:hover img { transform: translateX(-50%) translateY(-16%) rotate(6deg); } }
+.fach:active img { transform: translateX(-50%) scale(.97); }
+
+.torte { background: #a9eed6; color: #053d2e; padding: clamp(70px, 8vw, 130px) var(--rand); display: grid; gap: 40px clamp(30px, 5vw, 90px); align-items: center; }
+.torte__bild svg { width: 100%; height: auto; overflow: visible; } .torte [data-g] { transition: transform 420ms cubic-bezier(.3, 1.4, .5, 1); transform-origin: 320px 470px; } .torte [data-u], .torte [data-o] { transition: fill 260ms ease; }
+.gruss { font-family: "Modak", Arial, sans-serif; font-size: 46px; fill: #fff; paint-order: stroke; stroke: #4a1f10; stroke-width: 6px; letter-spacing: 2px; stroke-linejoin: round; }
+.torte__form { display: grid; gap: 22px; } .torte h2 { font-size: clamp(44px, 6vw, 98px); color: #0e8f6d; } .torte fieldset { border: 0; padding: 0; min-width: 0; } .torte legend, .torte label[for] { font-weight: 700; padding: 0; margin-bottom: 8px; }
+.wahl { display: flex; flex-wrap: wrap; gap: 8px; } .wahl label, .punkte label { position: relative; cursor: pointer; } .torte input[type=radio] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.wahl span { display: block; padding: 12px 20px 13px; border-radius: 99px; background: #fff; line-height: 1.15; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--raus); } .wahl input:checked + span { background: #053d2e; color: #fff; } .wahl label:active span { transform: scale(.97); }
+.punkte { display: grid; grid-template-columns: repeat(5, minmax(0, 62px)); gap: 4px; margin-left: -6px; } .punkte span { display: block; aspect-ratio: 62 / 54; border-radius: 16px; transition: background-color 160ms ease, transform 160ms var(--raus); } .punkte span img { width: 100%; } .punkte input:checked + span { background: #053d2e; } .punkte label:active span { transform: scale(.94); }
+.torte input:focus-visible + span { outline: 3px solid #053d2e; outline-offset: 2px; }
+.zeile { display: grid; } .zeile input[type=text] { background: #fff; border: 0; border-radius: 16px; padding: 15px 18px; width: 100%; font-weight: 600; } .zeile--kerze { grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; } .zeile--kerze label { grid-column: 1 / -1; margin-bottom: 0 !important; }
+.torte input[type=range] { appearance: none; height: 44px; background: linear-gradient(#053d2e, #053d2e) 50% / 100% 4px no-repeat; margin: 0; cursor: pointer; } .torte input[type=range]::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #ff7a00; border: 0; box-shadow: 0 0 0 5px #a9eed6; } .torte input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: #ff7a00; border: 0; box-shadow: 0 0 0 5px #a9eed6; }
+.torte output { font-size: 21px; min-width: 1.4em; text-align: right; }
+.torte__los { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 6px; } .torte__los b { font-family: "Modak", Arial, sans-serif; font-weight: 400; font-size: 66px; line-height: .8; } .torte__los button { background: #ff7a00; color: #2b1200; border-radius: 99px; padding: 20px 34px 21px; font-size: 20px; font-weight: 700; line-height: 1.1; transition: transform 160ms var(--raus); } .torte__los button:active { transform: scale(.97); }
+
+.zeiten { background: #4321a8; color: #fff; padding: clamp(70px, 8vw, 130px) var(--rand) clamp(60px, 7vw, 110px); display: grid; gap: 50px; } .zeiten > div { display: grid; gap: 18px; align-content: start; } .zeiten h2 { font-size: clamp(38px, 4vw, 64px); color: #fff23d; } .zeiten p { font-size: 20px; } .zeiten a { text-underline-offset: 4px; }
+.zeiten .stand { font-family: "Modak", "Arial Black", Arial, sans-serif; font-weight: 400; font-size: clamp(54px, 10.400vw, 178px); line-height: .82; color: #ff9db4; text-wrap: balance; }
+.fuss { background: #4321a8; color: #d9d0ff; border-top: 2px solid #ffffff2e; padding: 22px var(--rand) max(26px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; font-size: 17px; font-weight: 500; }
+
+@media (min-width: 700px) { .vitrine { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1280px) { .punkte { grid-template-columns: repeat(10, minmax(0, 62px)); } }
+@media (min-width: 1000px) { .vitrine { grid-template-columns: repeat(5, 1fr); } .torte { grid-template-columns: 1.05fr 1fr; } .zeiten { grid-template-columns: 1.7fr 1fr; align-items: end; } }
+@media (max-width: 760px) {
+  .kopf { padding-top: 12px; } .kopf nav { justify-content: space-between; gap: 14px; } .wort { font-size: min(35.500vw, 30svh); grid-template-rows: auto auto; align-content: start; gap: 2svh; padding-top: 66px; inset: 0; } .wort span:first-child { padding-left: 3vw; } .wort span:last-child { padding-right: 3vw; }
+  .ablage { justify-content: flex-start; height: 128px; padding: 0 8px; } .ablage button { width: 96px; height: 128px; font-size: 16px; padding-bottom: 12px; } .ablage img { width: 90px; } .turm { bottom: 104px; left: 63%; } .zettel { bottom: 146px; max-width: 150px; font-size: 17px; line-height: 1.3; } .zettel__preis span { font-size: 46px; }
+  .fach { padding: 16px; border-radius: 18px; height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fach img, .ablage img, .torte [data-g] { transition-duration: 1ms; } }
