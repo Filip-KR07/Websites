@@ -1,19 +1,49 @@
-# Content-Checkliste
+# Vor dem Start
+
+Was an der neuen Website noch fehlt. Texte, Preise und Bilder sind fertig, hier geht es um Zugänge und Angaben, die nur du hast.
+
+## Muss
+
+- [ ] **Formspree-Adresse eintragen** in `assets/bestellung/config.js` (`formEndpoint`). Bis dahin öffnet das Formular das Mailprogramm.
+- [ ] **Stripe-Weiterleitung setzen** auf `https://kramar-studio.de/bezahlen.html?bezahlt=1`. Einmal mit einer echten oder einer
+      Test-Zahlung ausprobieren.
+- [ ] **Telefonnummer ergänzen** in `impressum.html` und in der Widerrufsbelehrung in `agb.html` (Abschnitt „Widerrufsbelehrung“ und
+      Muster-Formular). Bei Verträgen mit Verbrauchern im Internet gehört sie zu den Pflichtangaben ([Art. 246a § 1 Abs. 1 Nr. 3 EGBGB](https://lxgesetze.de/egbgb/246a-1)).
+- [ ] **Bestätigung für Widerrufe klären:** automatische Antwort in Formspree (bezahlter Tarif) oder sofort selbst antworten (§ 356a Abs. 4 BGB).
+- [ ] **Rechtstexte prüfen lassen.** AGB, Widerrufsbelehrung und Datenschutz sind sorgfältig geschrieben, ersetzen aber keine
+      Rechtsberatung.
+- [ ] **Nach dem Einschalten von Formspree** einmal alle drei Formulare abschicken: Anfrage, Dateien nach der Zahlung, Widerruf.
+
+## Kann
+
+- [ ] Foto von dir im Abschnitt „Über mich“.
+- [ ] Echte Kundenseiten statt der ausgedachten Beispiele, sobald du die Erlaubnis hast (Anleitung in `README.md`, Abschnitt „Beispiele“).
+- [ ] Nach dem Start die Seite in der [Google Search Console](https://search.google.com/search-console) anmelden.
+
+## Veröffentlichen
+
+Steht in `README.md`, Abschnitt „Veröffentlichen“.
+
+---
+
+# Frühere Seite `ueber-mich.html`
+
+Diese Seite ist nicht verlinkt und steht noch voller Platzhalter. Nur nötig, falls du sie wieder benutzen willst.
 
 Alle offenen Stellen stehen sichtbar als `[[PLATZHALTER: …]]` im HTML (auch in Attributen wie `alt`, `href`, `datetime`, `data-to`, `data-count`, `data-points`). Ersetze sie direkt in der jeweiligen Datei.
 
 **Fertig-Check** (zählt Vorkommen, nicht Zeilen, und findet jede Art von `[[…]]`):
 
 ```sh
-grep -o "\[\[" index.html impressum.html datenschutz.html | wc -l
+grep -o "\[\[" ueber-mich.html | wc -l
 ```
 
-Muss `0` ergeben. Pro Datei: `grep -o "\[\[" index.html | wc -l` (bzw. `impressum.html`, `datenschutz.html`).
+Muss `0` ergeben.
 `grep -c` reicht nicht, es zählt Zeilen – in manchen Zeilen stehen zwei Platzhalter.
 
-Stand dieser Liste: **164 Stellen** – 141 in `index.html`, 9 in `impressum.html`, 14 in `datenschutz.html`. Nach jeder Änderung am HTML neu zählen; die Zahlen pro Abschnitt unten sind eine Momentaufnahme.
+Die Zahlen pro Abschnitt unten sind eine Momentaufnahme.
 
-## Abschnitte in Seitenreihenfolge
+### Abschnitte in Seitenreihenfolge
 
 | # | Abschnitt | Anker | Offene Stellen |
 |---|---|---|---|
@@ -38,19 +68,16 @@ Stand dieser Liste: **164 Stellen** – 141 in `index.html`, 9 in `impressum.htm
 | 16 | Fragen | `#fragen` | 11 |
 | 17 | Kontakt | `#kontakt` | 3 |
 | – | Footer | `.footer` | 1 |
-| | **Summe `index.html`** | | **141** |
-| – | Impressum | `impressum.html` | 9 |
-| – | Datenschutz | `datenschutz.html` | 14 |
 
 Die Zahlen pro Abschnitt kannst du so nachzählen (Beispiel `#zahlen`, bis zum nächsten Abschnitt):
 
 ```sh
-sed -n '/id="zahlen"/,/id="statement"/p' index.html | grep -o "\[\[" | wc -l
+sed -n '/id="zahlen"/,/id="statement"/p' ueber-mich.html | grep -o "\[\[" | wc -l
 ```
 
-## Was wo hingehört
+### Was wo hingehört
 
-**Kopfdaten** – Titel, Beschreibung und Vorschau (`og:`) sind fertig formuliert. Nur ändern, wenn sich dein Angebot ändert; Beschreibung höchstens 155 Zeichen. Vorschaubild siehe `assets/README.md`.
+**Kopfdaten** – Titel, Beschreibung und Vorschau (`og:`) sind fertig formuliert. Nur ändern, wenn sich dein Angebot ändert; Beschreibung höchstens 155 Zeichen.
 
 **Menü und Kontakt** – Profil-Adressen bei LinkedIn und Instagram. Nicht genutzte Netzwerke löschen, im Menü und im Kontakt-Abschnitt.
 
@@ -90,13 +117,7 @@ sed -n '/id="zahlen"/,/id="statement"/p' index.html | grep -o "\[\[" | wc -l
 
 **Footer** – Stadt.
 
-## Rechtliches
-
-`impressum.html`: Name/Firma, Anschrift, optional Telefon, bei Gesellschaften Vertretung und Register, USt-IdNr. oder Wirtschafts-IdNr. (falls vorhanden), Verantwortlicher nach § 18 MStV.
-`datenschutz.html`: Verantwortlicher, Hoster (und AVV/Drittland nur, wenn zutreffend), Löschfristen für Server-Logs und E-Mails, zuständige Landesdatenschutzbehörde, Stand als Monat und Jahr.
-Die blaue Hinweisbox in beiden Dateien vor der Veröffentlichung löschen. Beide Seiten ersetzen keine Rechtsberatung.
-
-## Bilder
+### Bilder
 
 | `data-slot` | Abschnitt | Format | Mindestgröße | Hinweis |
 |---|---|---|---|---|
@@ -106,9 +127,3 @@ Die blaue Hinweisbox in beiden Dateien vor der Veröffentlichung löschen. Beide
 | `gallery-03` | Galerie | 1:1 | 1200×1200 px | |
 | `gallery-04` | Galerie | 3:2 | 2400×1600 px | Mittelbild, wird bildschirmfüllend, Motiv mittig |
 | `hero-art` | Hero | ca. 3:4 | 1200×1520 px | optional, freigestellt mit Transparenz |
-
-Details (Dateinamen, Ablage) in `assets/README.md`.
-
-## Domain
-
-`kramar-studio.de` steht in `index.html` (Canonical und Vorschau), `sitemap.xml`, `robots.txt`, beiden Rechtsseiten und `assets/og/og-template.html`. Bei anderer Adresse überall ersetzen.

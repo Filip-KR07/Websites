@@ -1,6 +1,6 @@
 /* Bestellablauf: Hier stehen alle Einstellungen an einer Stelle.
-   Solange PLATZHALTER in einem Zugang steht, läuft der Ablauf im Demo-Modus
-   (nichts wird verschickt, keine echte Zahlung). Anleitung: assets/README.md, Abschnitt "Bestellablauf". */
+   Solange bei formEndpoint PLATZHALTER steht, öffnet das Formular auf der echten Seite das Mailprogramm.
+   Auf dem eigenen Rechner wird dann nichts verschickt. Anleitung: assets/README.md. */
 window.BESTELLUNG = {
   // 1. Formspree (formspree.io): Formular anlegen, Endpoint hier eintragen.
   //    Darüber laufen Anfrage, nachgereichte Dateien und Widerrufe. Datei-Uploads brauchen bei Formspree einen bezahlten Plan.
@@ -14,6 +14,9 @@ window.BESTELLUNG = {
   // 3. Umsatzsteuer: true = Kleinunternehmer nach § 19 UStG (keine USt auf der Rechnung).
   //    false = 499 € sind Endpreis inklusive 19 % USt; der Hinweis passt sich automatisch an.
   kleinunternehmer: true,
+
+  // 4. true = nur zum Herzeigen: Es wird nichts verschickt und nichts bezahlt.
+  vorschau: false,
 
   preis: "499 €",
   lieferzeit: "7 Tagen",

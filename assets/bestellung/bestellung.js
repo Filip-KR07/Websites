@@ -9,9 +9,9 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var q = new URLSearchParams(location.search);
   var fehlt = function (v) { return !v || /PLATZHALTER/.test(v); };
-  /* Solange kein Zugang eingetragen ist: lokal oder mit ?demo nur so tun als ob, auf der echten Seite per Mail weiter. */
-  var demoOk = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || q.has('demo');
-  var istDemo = function (v) { return fehlt(v) && demoOk; };
+  /* Solange kein Zugang eingetragen ist: lokal, mit ?demo oder als Vorschau nur so tun als ob, auf der echten Seite per Mail weiter. */
+  var demoOk = C.vorschau === true || /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || q.has('demo');
+  var istDemo = function (v) { return C.vorschau === true || (fehlt(v) && demoOk); };
   var perMail = fehlt(C.formEndpoint) && !demoOk;
 
   function lager(art) {
