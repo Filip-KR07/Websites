@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Filip Kramar: Website in zwei Designs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Entwurf zum Zeigen, nur über den Link erreichbar -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Dieselbe Website in zwei Designs. Oben am Schalter wechselst du zwischen Modern und Kreativ.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Website in zwei Designs">
+<meta property="og:description" content="Oben am Schalter wechselst du zwischen Modern und Kreativ.">
+<meta property="og:url" content="https://kramar-studio.de/entwurf/">
+<meta property="og:site_name" content="Filip Kramar">
+<meta property="og:image" content="https://kramar-studio.de/entwurf/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zwei Designs der Website nebeneinander, darüber der Schalter Modern und Kreativ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/site/img/symbol-180.png">
+<style>
+/* Auf Apple-Geräten kommt die Systemschrift, überall sonst Inter */
+@font-face { font-family: "Inter"; src: url(inter.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Special Gothic Expanded"; src: url(../assets/site/fonts/special-gothic-expanded.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Bodoni Gross"; src: url(../assets/site/fonts/bodoni-gross.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Caprasimo"; src: url(../assets/site/fonts/caprasimo.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  color-scheme: only light;
+  --tinte: #1d1d1f; --grau: #6e6e73; --hell: #f5f5f7; --linie: #d2d2d7; --blau: #0071e3; --link: #0066cc;
+  --schrift: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --raus: cubic-bezier(0.23, 1, 0.32, 1); --lade: cubic-bezier(0.32, 0.72, 0, 1);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; height: 100dvh; margin: 0; overflow: hidden; color-scheme: only light; background: #fff; color: var(--tinte); font: 17px/1.47 var(--schrift); letter-spacing: -.012em; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; border: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(38px, 11.6vw, 92px); line-height: 1.04; letter-spacing: -.035em; }
+h2 { font-size: clamp(34px, 5.6vw, 60px); line-height: 1.07; letter-spacing: -.03em; }
+ul { list-style: none; }
+a { color: var(--link); text-underline-offset: 3px; }
+img, video { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; letter-spacing: inherit; color: inherit; }
+button, select, summary, label { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.nurton { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sprung { position: absolute; z-index: 20; left: 12px; top: -80px; padding: 12px 18px; background: #fff; border-radius: 12px; }
+.sprung:focus { top: 8px; }
+.breit { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.unterzeile { margin-top: 16px; font-size: clamp(19px, 2.1vw, 24px); line-height: 1.38; letter-spacing: -.018em; color: var(--grau); text-wrap: pretty; }
+
+/* Schalter ganz oben, gebaut wie der am iPhone: links Modern, rechts Kreativ */
+.wechsel { position: relative; z-index: 30; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; height: 54px; background: var(--hell); box-shadow: inset 0 -1px rgb(0 0 0 / .07); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.wechsel__wort { height: 44px; padding: 0 8px; border: 0; background: none; font-size: 16px; font-weight: 600; letter-spacing: -.015em; color: var(--grau); transition: color 200ms ease; touch-action: manipulation; }
+.wechsel__wort:first-child { justify-self: end; }
+.wechsel__wort:last-child { justify-self: start; }
+.wechsel__wort[data-an] { color: var(--tinte); }
+.wechsel__wort:active { opacity: .6; }
+.schalter { position: relative; width: 64px; height: 28px; border-radius: 14px; background: #c9c9ce; }
+.schalter:has(:focus-visible) { outline: 3px solid var(--blau); outline-offset: 4px; }
+.schalter input { position: absolute; z-index: 2; inset: -8px -8px; width: calc(100% + 16px); height: calc(100% + 16px); margin: 0; opacity: 0; cursor: pointer; touch-action: none; }
+.schalter__an { position: absolute; inset: 0; border-radius: inherit; background: #34c759; opacity: 0; }
+.schalter__knopf { position: absolute; left: 2px; top: 2px; width: 38px; height: 24px; }
+.schalter__knopf i { display: block; height: 100%; border-radius: 99px; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .05), 0 2px 7px rgb(0 0 0 / .16); transition: transform 280ms cubic-bezier(0.3, 1.5, 0.5, 1), background-color 180ms ease, box-shadow 180ms ease; }
+.gedrueckt .schalter__knopf i { transform: scale(1.36, 1.5); background: rgb(255 255 255 / .26); -webkit-backdrop-filter: blur(1px) saturate(1.5) brightness(1.08); backdrop-filter: blur(1px) saturate(1.5) brightness(1.08); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .85), inset 1.5px 1.5px 2px rgb(255 255 255 / .95), inset -1.5px -1.5px 3px rgb(255 255 255 / .65), 0 3px 12px rgb(0 0 0 / .22); }
+.laedt [data-zu="1"] { animation: puls 700ms ease-in-out infinite alternate; }
+@keyframes puls { to { opacity: .35; } }
+@media (hover: hover) and (pointer: fine) { .wechsel__wort:hover { color: var(--tinte); } }
+@media (max-height: 480px) { .wechsel { height: 44px; } }
+
+/* Zwei Fenster nebeneinander. Fenster und Inhalt laufen gegengleich, so bleibt alles stehen und nur die Naht wandert. */
+.designs { position: relative; overflow: hidden; overflow: clip; }
+.fenster { position: absolute; inset: 0; overflow: hidden; overflow: clip; }
+.fenster > div { position: absolute; inset: 0; }
+.fenster iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.fenster--rechts { transform: translate3d(100%, 0, 0); visibility: hidden; }
+.fenster--rechts > div { transform: translate3d(-100%, 0, 0); }
+.modern { overflow: hidden auto; overscroll-behavior: contain; scroll-padding-top: 76px; }
+.faehrt .fenster, .faehrt .fenster > div { will-change: transform; }
+.naht { position: absolute; z-index: 3; inset: 0; visibility: hidden; pointer-events: none; }
+.naht::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 3px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .22), 0 0 34px 8px rgb(0 0 0 / .2); }
+.faehrt .naht { visibility: visible; }
+
+/* Knöpfe */
+.knopf { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 24px; border: 0; border-radius: 99px; background: var(--blau); color: #fff; font-weight: 500; text-decoration: none; transition: transform 160ms var(--raus), background-color 160ms ease; }
+.knopf:active { transform: scale(.97); }
+.weiter { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; text-decoration: none; }
+.weiter svg { width: 8px; height: 13px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--raus); }
+@media (hover: hover) and (pointer: fine) {
+  .knopf:hover { background: #0077ed; }
+  .weiter:hover { text-decoration: underline; }
+  .weiter:hover svg { transform: translateX(3px); }
+}
+
+/* Leiste oben */
+.leiste { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+.leiste > div { display: flex; align-items: center; height: 56px; gap: 32px; }
+.leiste a { flex: none; color: inherit; text-decoration: none; white-space: nowrap; }
+.leiste__name { font-size: 19px; font-weight: 600; letter-spacing: -.02em; margin-right: auto; padding: 12px 0; }
+.leiste nav { display: flex; gap: 28px; font-size: 14px; letter-spacing: -.005em; }
+.leiste nav a { padding: 14px 0; color: #424245; }
+.leiste .knopf { min-height: 34px; padding: 6px 16px; font-size: 14px; color: #fff; }
+.leiste .knopf::after { content: ""; position: absolute; inset: -6px; }
+@media (hover: hover) and (pointer: fine) { .leiste nav a:hover { color: var(--link); } }
+@media (max-width: 679px) { .leiste nav { display: none; } }
+@media (max-width: 349px) { .leiste > div { gap: 12px; } .leiste__name { font-size: 17px; } .leiste .knopf { padding: 6px 13px; } }
+
+/* Oben: Name eintippen, Website sehen */
+.oben { padding-top: clamp(36px, 5.4vw, 72px); text-align: center; overflow: clip; }
+.oben .unterzeile { max-width: 34em; margin-inline: auto; }
+.betrieb { position: relative; display: block; width: min(440px, 100%); margin: clamp(24px, 2.8vw, 36px) auto 0; text-align: left; }
+.betrieb span { position: absolute; left: 21px; top: 10px; font-size: 13px; letter-spacing: 0; color: var(--grau); pointer-events: none; }
+.betrieb input { width: 100%; height: 66px; padding: 24px 20px 6px; border: 1px solid #86868b; border-radius: 18px; background: #fff; font-size: 21px; font-weight: 500; letter-spacing: -.02em; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.betrieb input::placeholder { color: #8a8a90; opacity: 1; }
+.betrieb input:focus { outline: 0; border-color: var(--blau); box-shadow: 0 0 0 4px rgb(0 113 227 / .28); }
+
+.buehne { position: relative; width: min(1060px, 100%); margin: clamp(30px, 3.6vw, 48px) auto 0; }
+.rechner { container-type: inline-size; isolation: isolate; }
+.deckel { position: relative; width: 82cqw; margin: 0 auto; padding: 1.1cqw 1.1cqw 1.5cqw; background: #0a0a0b; border-radius: 2.2cqw 2.2cqw 0 0; box-shadow: 0 0 0 .12cqw #4d4e52, 0 0 0 .3cqw #c9cace; transform-origin: 50% 100%; }
+.deckel::before { content: ""; position: absolute; left: 50%; top: .42cqw; width: .34cqw; height: .34cqw; margin-left: -.17cqw; border-radius: 50%; background: #2b2c31; }
+.schirm { position: relative; isolation: isolate; container-type: inline-size; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 1.15cqw 1.15cqw .2cqw .2cqw; background: #000; }
+.boden { position: relative; height: 2.3cqw; border-radius: .3cqw .3cqw 2.4cqw 2.4cqw / .3cqw .3cqw 1.8cqw 1.8cqw; background: linear-gradient(90deg, rgb(0 0 0 / .3), transparent 2.4% 97.6%, rgb(0 0 0 / .3)), linear-gradient(#f7f7f9, #d9dadd 14%, #c7c8cc 60%, #828388); }
+.boden::before { content: ""; position: absolute; left: 42.5%; top: 0; width: 15%; height: .95cqw; border-radius: 0 0 .9cqw .9cqw; background: linear-gradient(90deg, #8b8c91, #cfd0d4 9%, #e2e3e6 50%, #cfd0d4 91%, #8b8c91); }
+.boden::after { content: ""; position: absolute; z-index: -1; left: 2%; right: 2%; top: 60%; height: 4.6cqw; background: radial-gradient(50% 50% at 50% 38%, rgb(0 0 0 / .3), transparent); }
+.handy { container-type: inline-size; isolation: isolate; }
+.huelle { position: relative; padding: 3.4cqw; border-radius: 15.5cqw; background: #0b0b0c; box-shadow: inset 0 0 0 .7cqw #77787d, inset 0 0 0 1.5cqw #1c1c1f; }
+.handy .schirm { aspect-ratio: 9 / 19; border-radius: 12.2cqw; }
+.handy .schirm::before { content: ""; position: absolute; z-index: 3; left: 50%; top: 4.2cqw; width: 4.4cqw; height: 4.4cqw; margin-left: -2.2cqw; border-radius: 50%; background: #000; }
+.buehne .handy { position: absolute; right: 2.2%; bottom: -1.2%; width: 19%; filter: drop-shadow(0 18px 22px rgb(0 0 0 / .26)); }
+.auf-klein { display: none; }
+@media (max-width: 639px) {
+  .buehne .rechner { display: none; }
+  .buehne .handy { position: static; width: min(66vw, 268px); margin-inline: auto; }
+  .auf-klein { display: inline; } .auf-gross { display: none; }
+}
+
+/* Die kleine Website in den Geräten. Alle Maße hängen an der Bildschirmbreite. */
+.s { position: absolute; inset: 0; overflow: hidden; text-align: left; font-size: 1.45cqw; line-height: 1.35; letter-spacing: -.01em; background: var(--h); color: var(--f); }
+.s.alt { z-index: 2; }
+.s img { position: absolute; object-fit: cover; max-width: none; }
+.s-nav { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; gap: 2.8cqw; padding: 2.2cqw 3.4cqw; }
+.s-nav b { margin-right: auto; max-width: 50cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.75cqw; font-weight: 600; }
+.s-text { position: absolute; z-index: 1; }
+.s strong { display: block; min-height: 1em; font-weight: 600; font-size: calc(var(--g) * var(--k, 1)); line-height: 1; letter-spacing: -.045em; }
+.s p { margin-top: 1.3cqw; font-size: 2.2cqw; line-height: 1.3; letter-spacing: -.02em; }
+.s em { display: inline-block; margin-top: 2.2cqw; padding: 1.05cqw 2.1cqw; border-radius: 9cqw; background: var(--f); color: var(--h); font-style: normal; font-weight: 500; font-size: 1.55cqw; white-space: nowrap; }
+.s ul { position: absolute; z-index: 1; inset: auto 16.4cqw 0 3.4cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; padding: 1.4cqw 0 2cqw; border-top: .1cqw solid color-mix(in srgb, currentColor 26%, transparent); font-size: 1.35cqw; }
+.s li b { display: block; font-weight: 600; }
+.s li:nth-child(4) { display: none; }
+
+.s[data-look=hell] { --h: #fff; --f: #141416; --g: 8.4cqw; --m: 26; }
+.s[data-look=hell] .s-text { left: 3.4cqw; top: 13cqw; width: 42cqw; }
+.s[data-look=hell] img { right: 3.4cqw; top: 8cqw; width: 47cqw; height: 43cqw; border-radius: 1.8cqw; }
+.s[data-look=hell] p { color: #6e6e73; }
+.s[data-look=dunkel] { --h: #fff; --f: #fff; --g: 12cqw; --m: 24; background: #0b0b0c; }
+.s[data-look=dunkel] img { inset: 0; width: 100%; height: 100%; }
+.s[data-look=dunkel]::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / .9), rgb(0 0 0 / .64) 38%, rgb(0 0 0 / .1) 74%), linear-gradient(rgb(0 0 0 / .6), transparent 24%); }
+.s[data-look=dunkel] .s-text { left: 3.4cqw; right: 3.4cqw; bottom: 10.6cqw; }
+.s[data-look=dunkel] strong { margin-right: 13cqw; }
+.s[data-look=dunkel] em { position: absolute; right: 13cqw; bottom: 0; color: #111; }
+.s[data-look=blau] { --h: #1a35ee; --f: #fff; --g: 9.8cqw; --m: 20; }
+.s[data-look=blau] strong { font-family: "Special Gothic Expanded", sans-serif; font-weight: 400; letter-spacing: -.05em; }
+.s[data-look=blau] .s-text { left: 3.4cqw; right: 3.4cqw; top: 9cqw; }
+.s[data-look=blau] p { max-width: 31cqw; margin-top: 2.4cqw; }
+.s[data-look=blau] em { border-radius: 0; background: #ffe14a; color: #0b1033; }
+.s[data-look=blau] img { right: 0; bottom: 0; width: 60cqw; height: 31cqw; }
+.s[data-look=blau] ul { right: auto; width: 32cqw; grid-template-columns: 1fr 1fr; }
+.s[data-look=blau] li:nth-child(n+3) { display: none; }
+.s[data-look=gruen] { --h: #0d3a2d; --f: #f0ddb6; --g: 13.4cqw; --m: 15; }
+.s[data-look=gruen] strong { font-family: "Bodoni Gross", serif; font-weight: 400; letter-spacing: -.02em; }
+.s[data-look=gruen] .s-text { inset: 7.6cqw 3.4cqw auto; text-align: center; }
+.s[data-look=gruen] p { margin-top: .6cqw; }
+.s[data-look=gruen] em { margin-top: 1.5cqw; background: none; color: inherit; box-shadow: inset 0 0 0 .12cqw; }
+.s[data-look=gruen] img { left: 28cqw; bottom: 0; width: 44cqw; height: 28cqw; border-radius: 22cqw 22cqw 0 0; }
+.s[data-look=gruen] ul { border: 0; grid-template-columns: 24cqw; }
+.s[data-look=gruen] li:nth-child(n+3) { display: none; }
+.s[data-look=rose] { --h: #f8cdd6; --f: #5b1030; --g: 10.4cqw; --m: 24; }
+.s[data-look=rose] strong { font-family: "Caprasimo", serif; font-weight: 400; letter-spacing: -.025em; }
+.s[data-look=rose] .s-text { left: 3.4cqw; top: 14cqw; width: 50cqw; }
+.s[data-look=rose] img { right: -4cqw; top: 7.4cqw; width: 48cqw; height: 48cqw; border-radius: 50%; }
+.s[data-look=rose] ul { right: auto; width: 46cqw; grid-template-columns: 1fr 1fr; }
+.s[data-look=rose] li:nth-child(n+3) { display: none; }
+
+.handy .s { font-size: 4.6cqw; }
+.handy .s ul, .handy .s-nav span { display: none; }
+.handy .s-nav { padding: 13cqw 7cqw 0; }
+.handy .s-nav b { font-size: 5.6cqw; max-width: 66cqw; }
+.handy .s-nav::after { content: ""; width: 7cqw; height: 2.7cqw; border-block: .7cqw solid; }
+.handy .s strong { --m: 52; }
+.handy .s p { margin-top: 3cqw; font-size: 6cqw; max-width: none; }
+.handy .s em { position: static; margin-top: 5.4cqw; padding: 3.2cqw 6cqw; font-size: 5cqw; }
+.handy .s[data-look] .s-text { inset: 32cqw 7cqw auto; width: auto; }
+.handy .s[data-look=hell] { --g: 17cqw; }
+.handy .s[data-look=hell] img { left: 7cqw; right: auto; top: auto; bottom: 7cqw; width: 86cqw; height: 88cqw; border-radius: 7cqw; }
+.handy .s[data-look=dunkel] { --g: 18cqw; }
+.handy .s[data-look=dunkel] strong { margin-right: 0; }
+.handy .s[data-look=dunkel] .s-text { inset: auto 7cqw 14cqw; }
+.handy .s[data-look=blau] { --g: 15.4cqw; }
+.handy .s[data-look=blau] img { width: 100cqw; height: 92cqw; }
+.handy .s[data-look=gruen] { --g: 21cqw; }
+.handy .s[data-look=gruen] strong { --m: 44; }
+.handy .s[data-look=gruen] img { left: 12cqw; width: 76cqw; height: 84cqw; border-radius: 38cqw 38cqw 0 0; }
+.handy .s[data-look=rose] { --g: 17cqw; }
+.handy .s[data-look=rose] img { left: 14cqw; right: auto; top: auto; bottom: -16cqw; width: 108cqw; height: 108cqw; }
+
+/* Farbe und Branche */
+.wahl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(26px, 3.4vw, 44px); }
+.farben, .branche { display: flex; align-items: center; height: 52px; border-radius: 99px; background: var(--hell); }
+.farben { padding: 0 8px; }
+.farben label { position: relative; display: grid; place-items: center; width: 40px; height: 44px; }
+.farben input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.farben i { width: 26px; height: 26px; border-radius: 50%; background: var(--p); box-shadow: inset 0 1px 3px rgb(0 0 0 / .32), 0 0 0 3px var(--hell), 0 0 0 5px transparent; transition: box-shadow 180ms ease, transform 180ms var(--raus); }
+.farben input:checked + i { box-shadow: inset 0 1px 3px rgb(0 0 0 / .32), 0 0 0 3px var(--hell), 0 0 0 5px var(--blau); }
+.farben input:focus-visible + i { outline: 3px solid var(--blau); outline-offset: 7px; }
+.farben input:active + i { transform: scale(.9); }
+.halt { display: grid; place-items: center; width: 44px; height: 44px; margin-left: 4px; border: 0; border-radius: 50%; background: none; }
+.halt svg { width: 16px; height: 16px; fill: var(--tinte); }
+.halt .ab, .halt[aria-pressed=true] .an { display: none; }
+.halt[aria-pressed=true] .ab { display: block; }
+.branche { position: relative; font-size: 15px; }
+.branche select { height: 52px; padding: 0 42px 0 22px; border: 0; border-radius: 99px; background: none; font-size: 16px; appearance: none; -webkit-appearance: none; max-width: calc(100vw - 40px); }
+.branche svg { position: absolute; right: 19px; width: 13px; height: 8px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.oben__los { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin-top: 26px; }
+
+/* Beispiele */
+.beispiele { padding-top: clamp(88px, 11vw, 160px); }
+.kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: clamp(28px, 3.6vw, 48px); }
+.kachel { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 30px; background: var(--g); color: var(--t); text-align: center; }
+.kachel h3 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -.03em; }
+.kachel a { display: block; padding: 44px 24px 0; color: inherit; text-decoration: none; }
+.kachel a::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 30px; }
+.kachel a:focus-visible { outline: 0; }
+.kachel a:focus-visible::after { outline: 3px solid var(--blau); outline-offset: -6px; }
+.kachel p { margin-top: 6px; font-size: 19px; line-height: 1.35; letter-spacing: -.015em; text-wrap: balance; }
+.kachel .knopf { margin-top: 18px; min-height: 40px; padding: 7px 20px; background: var(--t); color: var(--g); font-size: 15px; }
+.kachel .rechner { width: 92%; margin: 38px auto 42px; }
+.kachel .handy { display: none; }
+.kachel img, .kachel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.kachel video { opacity: 0; transition: opacity 300ms ease; }
+.kachel video.da { opacity: 1; }
+.kachel .boden::after { background: radial-gradient(50% 50% at 50% 38%, rgb(0 0 0 / .38), transparent); }
+.blaettern { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.blaettern button { display: grid; place-items: center; width: 44px; height: 44px; margin: 0; border: 0; border-radius: 50%; background: var(--hell); transition: opacity 160ms ease; }
+.blaettern button:disabled { opacity: .4; cursor: default; }
+.blaettern [data-weiter] { display: none; }
+.blaettern [data-weiter] svg { width: 10px; height: 16px; fill: none; stroke: #424245; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) and (pointer: fine) {
+  .kachel .rechner { transition: transform 500ms var(--raus); }
+  .kachel:hover .rechner { transform: scale(1.025); }
+  .kachel a:hover .knopf { background: var(--t); }
+}
+@media (max-width: 719px) {
+  .kacheln { display: flex; gap: 12px; margin-inline: -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .kacheln::-webkit-scrollbar { display: none; }
+  .kachel { flex: 0 0 min(80vw, 330px); scroll-snap-align: start; border-radius: 26px; }
+  .kachel a { padding: 32px 18px 0; }
+  .kachel h3 { font-size: 30px; }
+  .kachel p { font-size: 17px; }
+  .kachel .rechner { display: none; }
+  .kachel .handy { display: block; width: 76%; margin: auto auto -9%; padding-top: 28px; }
+  .kachel .handy .schirm { aspect-ratio: 640 / 984; border-radius: 12.2cqw 12.2cqw 0 0; }
+  .kachel .handy .schirm::before { display: none; }
+  .blaettern [data-weiter] { display: grid; }
+  .blaettern .halt { margin-right: auto; }
+}
+
+/* Wer macht was: Die Größe der Flächen zeigt den Aufwand */
+.aufwand { margin-top: clamp(88px, 11vw, 160px); padding-block: clamp(72px, 9vw, 128px); background: var(--hell); }
+.teile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: 16px; align-items: end; margin-top: clamp(28px, 3.6vw, 48px); }
+.teil { border-radius: 30px; padding: clamp(24px, 2.8vw, 40px); }
+.teil h3 { font-size: 21px; letter-spacing: -.02em; }
+.teil--du { background: #fff; }
+.teil--du li { padding: 13px 0; line-height: 1.35; }
+.teil--du li + li { border-top: 1px solid var(--linie); }
+.teil--du ul { margin-top: 8px; }
+.teil--ich { background: #000; color: #f5f5f7; }
+.teil--ich ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.6vw, 36px) clamp(20px, 3vw, 44px); margin-top: clamp(28px, 6vw, 88px); }
+.teil--ich b { display: block; font-size: clamp(21px, 2.3vw, 30px); font-weight: 600; line-height: 1.14; letter-spacing: -.028em; }
+.teil--ich span { display: block; margin-top: 5px; color: #a1a1a6; line-height: 1.35; }
+@media (max-width: 899px) {
+  .teile { grid-template-columns: minmax(0, 1fr); }
+  .teil--du ul { columns: 2; column-gap: 40px; }
+  .teil--du li { break-inside: avoid; }
+  .teil--du li:nth-child(3) { border-top: 0; }
+  .teil { border-radius: 26px; }
+  .teil--ich ul { margin-top: 24px; }
+}
+@media (max-width: 559px) {
+  .teil--du ul { columns: 1; }
+  .teil--du li:nth-child(3) { border-top: 1px solid var(--linie); }
+  .teil--ich ul { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+
+/* Preis */
+.preis { padding-block: clamp(88px, 11vw, 160px); text-align: center; }
+.preis h2 { font-size: clamp(104px, 27vw, 300px); line-height: .92; letter-spacing: -.06em; }
+.preis .unterzeile { margin-top: clamp(20px, 2.6vw, 36px); color: var(--tinte); }
+.preis .knopf { margin-top: 26px; }
+.preis .klein { max-width: 42em; margin: 30px auto 0; font-size: 15px; color: var(--grau); text-wrap: pretty; }
+.preis .klein + .klein { margin-top: 12px; }
+
+/* Über mich: Die Wörter werden beim Scrollen hell */
+.ich { background: #000; color: #f5f5f7; padding-block: clamp(96px, 14vw, 220px); }
+.ich p { max-width: 21em; font-size: clamp(30px, 5.2vw, 62px); font-weight: 600; line-height: 1.14; letter-spacing: -.032em; text-wrap: balance; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ich p { view-timeline: --text block; }
+    .ich p span { animation: hell linear both; animation-timeline: --text; animation-range: cover calc(18% + var(--i) * 1.15%) cover calc(26% + var(--i) * 1.15%); }
+    @keyframes hell { from { color: #77777c; } to { color: #f5f5f7; } }
+  }
+}
+
+/* Fragen */
+.fragen { padding-block: clamp(88px, 11vw, 160px); }
+.fragen .breit { max-width: 860px; }
+.fragen details { border-bottom: 1px solid var(--linie); interpolate-size: allow-keywords; }
+.fragen h2 { margin-bottom: clamp(16px, 2.4vw, 32px); }
+.fragen summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; font-size: clamp(19px, 1.9vw, 21px); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; list-style: none; }
+.fragen summary::-webkit-details-marker { display: none; }
+.fragen summary svg { flex: none; width: 16px; height: 10px; fill: none; stroke: var(--grau); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 240ms var(--raus); }
+.fragen details[open] summary svg { transform: scaleY(-1); }
+.fragen details p { max-width: 40em; padding-bottom: 26px; color: #424245; }
+.fragen details::details-content { height: 0; overflow: clip; transition: height 260ms var(--raus), content-visibility 260ms allow-discrete; }
+.fragen details[open]::details-content { height: auto; }
+
+/* Anfrage */
+.anfrage { padding-block: clamp(72px, 9vw, 128px); background: var(--hell); }
+.anfrage .breit { max-width: 720px; }
+.anfrage .kopf { text-align: center; }
+.karte { margin-top: clamp(28px, 3.4vw, 44px); padding: clamp(20px, 4.6vw, 44px); border-radius: 30px; background: #fff; }
+.karte h3 { font-size: 21px; letter-spacing: -.02em; }
+.karte h3 small { font-size: 17px; font-weight: 400; letter-spacing: -.012em; color: var(--grau); }
+.gruppe { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.gruppe + h3 { margin-top: 34px; }
+.feld { position: relative; display: block; }
+.feld--ganz { grid-column: 1 / -1; }
+.feld > span { position: absolute; left: 17px; top: 16px; color: var(--grau); pointer-events: none; transform-origin: 0 0; transition: transform 160ms var(--raus); }
+.feld input, .feld textarea { display: block; width: 100%; height: 58px; padding: 25px 16px 7px; border: 1px solid #86868b; border-radius: 14px; background: #fff; font-size: 17px; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.feld textarea { height: 124px; padding-top: 28px; line-height: 1.4; resize: vertical; }
+.feld ::placeholder { color: transparent; }
+.feld :focus::placeholder { color: #757579; }
+.feld :focus ~ span, .feld :not(:placeholder-shown) ~ span { transform: translateY(-8px) scale(.765); }
+.feld :focus { outline: 0; border-color: var(--blau); box-shadow: 0 0 0 4px rgb(0 113 227 / .28); }
+.feld [aria-invalid=true] { border-color: #d70015; background: #fff5f6; }
+.feld small { display: block; margin: 6px 4px 0; font-size: 14px; color: #c4000f; }
+.stil { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 8px 8px 8px 17px; border-radius: 14px; background: var(--hell); }
+.stil i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--p); box-shadow: inset 0 1px 3px rgb(0 0 0 / .32); }
+.stil a { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 0 10px; text-decoration: none; }
+.karte .knopf { width: 100%; min-height: 56px; margin-top: 26px; font-size: 18px; }
+.karte .klein { margin-top: 16px; font-size: 14px; line-height: 1.43; letter-spacing: -.005em; color: var(--grau); text-align: center; text-wrap: pretty; }
+.danke { text-align: center; }
+.danke:focus { outline: 0; }
+.danke svg { width: 64px; height: 64px; margin: 8px auto 18px; display: block; fill: none; stroke: var(--blau); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.danke h3 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -.03em; }
+.danke p { margin-top: 12px; }
+.danke .knopf { width: auto; min-height: 48px; background: var(--hell); color: var(--link); font-size: 17px; }
+.anfrage .direkt { margin-top: 26px; text-align: center; }
+.anfrage .direkt a { display: inline-block; padding: 10px 0; }
+@media (max-width: 559px) { .gruppe { grid-template-columns: 1fr; gap: 12px; } .karte { border-radius: 26px; } }
+
+/* Fuß */
+.fuss { background: var(--hell); padding-bottom: 36px; font-size: 14px; letter-spacing: -.005em; color: var(--grau); }
+.fuss > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; padding-top: 16px; border-top: 1px solid var(--linie); }
+.fuss p { margin-right: auto; padding: 12px 0; }
+.fuss a { padding: 12px 0; color: #424245; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .fuss a:hover { text-decoration: underline; } }
+
+/* Bewegung: Der Laptop klappt auf, der Bildschirm geht an, das Handy kommt dazu */
+@media (prefers-reduced-motion: no-preference) {
+  .modern { scroll-behavior: smooth; }
+  .buehne .deckel { animation: auf 1200ms var(--lade) both; }
+  .buehne .rechner .schirm::after { content: ""; position: absolute; z-index: 4; inset: 0; background: #000; pointer-events: none; opacity: 0; animation: an 1100ms ease both; }
+  .buehne .handy { animation: hoch 1000ms var(--lade) 260ms both; }
+  .buehne.offen .deckel, .buehne.offen .handy, .buehne.offen .rechner .schirm::after { animation: none; }
+  @keyframes auf { from { transform: perspective(190cqw) rotateX(-84deg); } }
+  @keyframes an { 0%, 45% { opacity: 1; } }
+  @keyframes hoch { from { transform: translateY(26%) scale(.94); opacity: 0; } }
+  @supports (animation-timeline: scroll()) {
+    @media (min-width: 900px) {
+      .buehne { animation: naeher linear both; animation-timeline: scroll(nearest block); animation-range: 0 620px; transform-origin: 50% 40%; }
+      @keyframes naeher { from { transform: scale(.95); } to { transform: scale(1.05); } }
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) { .leiste { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } .gedrueckt .schalter__knopf i { background: #fff; } }
+</style>
+</head>
+<body>
+<div class="wechsel" role="region" aria-label="Design wechseln">
+  <button class="wechsel__wort" type="button" tabindex="-1" data-zu="0" data-an>Modern</button>
+  <span class="schalter"><i class="schalter__an"></i><i class="schalter__knopf"><i></i></i><input type="checkbox" role="switch" id="design" aria-label="Kreatives Design" autocomplete="off"></span>
+  <button class="wechsel__wort" type="button" tabindex="-1" data-zu="1">Kreativ</button>
+</div>
+
+<div class="designs">
+<div class="fenster"><div class="modern" id="modern">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="leiste"><div class="breit">
+  <a class="leiste__name" href="#oben">Filip Kramar</a>
+  <nav aria-label="Hauptmenü"><a href="#beispiele">Beispiele</a><a href="#preis">Preis</a><a href="#ueber-mich">Über mich</a><a href="#fragen">Fragen</a></nav>
+  <a class="knopf" href="#anfrage">Angebot anfordern</a>
+</div></header>
+
+<main id="inhalt">
+<section class="oben" id="oben"><div class="breit">
+  <h1>Deine Website für&nbsp;499&nbsp;€</h1>
+  <p class="unterzeile">Zum Festpreis und in etwa 7&nbsp;Tagen fertig. Tipp den Namen deines Betriebs ein und schau, wie sie aussehen könnte.</p>
+  <label class="betrieb"><input id="betrieb" type="text" autocomplete="organization" maxlength="60" placeholder="Café Lindgren"><span>Name deines Betriebs</span></label>
+
+  <div class="buehne" aria-hidden="true">
+    <div class="rechner"><div class="deckel"><div class="schirm">
+      <div class="s" data-look="dunkel"><img src="../assets/site/img/foto/cafe-1.webp" alt="" width="1200" height="840" fetchpriority="high">
+        <div class="s-nav"><b data-t="name">Café Lindgren</b><span>Leistungen</span><span>Über uns</span><span>Kontakt</span></div>
+        <div class="s-text"><strong data-t="name">Café Lindgren</strong><p data-t="satz">Um neun riecht die Straße nach Zimt</p><em data-t="knopf">Torte bestellen</em></div>
+        <ul data-t="liste"><li><b>Frühstück</b>bis 14 Uhr</li><li><b>Kuchen</b>jeden Tag drei Sorten</li><li><b>Brot</b>solange der Vorrat reicht</li><li><b>Torten</b>auf Bestellung</li></ul></div>
+    </div></div><div class="boden"></div></div>
+    <div class="handy"><div class="huelle"><div class="schirm">
+      <div class="s" data-look="dunkel"><img src="../assets/site/img/foto/cafe-1.webp" alt="" width="1200" height="840">
+        <div class="s-nav"><b data-t="name">Café Lindgren</b></div>
+        <div class="s-text"><strong data-t="name">Café Lindgren</strong><p data-t="satz">Um neun riecht die Straße nach Zimt</p><em data-t="knopf">Torte bestellen</em></div></div>
+    </div></div></div>
+  </div>
+  <p class="nurton" role="status" id="ansage"></p>
+
+  <div class="wahl">
+    <fieldset class="farben"><legend class="nurton">Farbe der Website</legend>
+      <label title="Hell"><input type="radio" name="look" id="l-hell" value="hell" aria-label="Hell"><i style="--p:#fff"></i></label>
+      <label title="Dunkel"><input type="radio" name="look" id="l-dunkel" value="dunkel" aria-label="Dunkel" checked><i style="--p:#1f1f22"></i></label>
+      <label title="Blau"><input type="radio" name="look" id="l-blau" value="blau" aria-label="Blau"><i style="--p:#1a35ee"></i></label>
+      <label title="Grün"><input type="radio" name="look" id="l-gruen" value="gruen" aria-label="Grün"><i style="--p:#0d3a2d"></i></label>
+      <label title="Rosé"><input type="radio" name="look" id="l-rose" value="rose" aria-label="Rosé"><i style="--p:#f3b3c1"></i></label>
+      <button class="halt" type="button" id="halt-oben" aria-pressed="false" aria-label="Automatischen Wechsel anhalten"><svg class="an" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="ab" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .8.9 1.3 1.6.8l8-5.4c.6-.4.6-1.2 0-1.6l-8-5.4C4.900 1.300 4 1.800 4 2.600z"/></svg></button>
+    </fieldset>
+    <label class="branche"><span class="nurton">Branche</span><select id="branche"></select><svg viewBox="0 0 13 8" aria-hidden="true"><path d="M1.500 1.500 6.500 6.500l5-5"/></svg></label>
+  </div>
+  <div class="oben__los"><a class="knopf" href="#anfrage">Angebot anfordern</a><a class="weiter" href="#beispiele">Beispiele ansehen <svg viewBox="0 0 8 13" aria-hidden="true"><path d="m1.500 1.500 5 5-5 5"/></svg></a></div>
+</div></section>
+
+<section class="beispiele" id="beispiele" aria-labelledby="t-beispiele"><div class="breit">
+  <div class="kopf"><div><h2 id="t-beispiele">Vier Beispiele zum Ausprobieren</h2>
+    <p class="unterzeile">Die Betriebe habe ich mir ausgedacht. Bedienen kannst du alles.</p></div></div>
+  <ul class="kacheln" id="kacheln">
+    <li class="kachel" data-b="hellwach" style="--g:#12332c;--t:#f6f0e1"><a href="../beispiele/hellwach/" target="_blank" rel="noopener"><h3>Elektro Hellwach</h3><p>Zieh an der Schnur, dann geht das Licht an.</p><span class="knopf">Ansehen</span></a></li>
+    <li class="kachel" data-b="minus-zwoelf" style="--g:#ffb0c4;--t:#6a0a24"><a href="../beispiele/minus-zwoelf/" target="_blank" rel="noopener"><h3>Minus Zwölf</h3><p>Stapel dein Eis, der Preis rechnet mit.</p><span class="knopf">Ansehen</span></a></li>
+    <li class="kachel" data-b="punze" style="--g:#4d101e;--t:#fae6db"><a href="../beispiele/punze/" target="_blank" rel="noopener"><h3>Punze</h3><p>Dreh den Ring und such dir den Stein aus.</p><span class="knopf">Ansehen</span></a></li>
+    <li class="kachel" data-b="optik-fernweh" style="--g:#c9e7ec;--t:#0d303b"><a href="../beispiele/optik-fernweh/" target="_blank" rel="noopener"><h3>Optik Fernweh</h3><p>Setz die Brille auf und lies die Sehtafel.</p><span class="knopf">Ansehen</span></a></li>
+  </ul>
+  <div class="blaettern"><button class="halt" type="button" id="halt-video" aria-pressed="false" aria-label="Videos anhalten"><svg class="an" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="ab" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.600v10.800c0 .8.9 1.300 1.600.8l8-5.400c.6-.4.6-1.200 0-1.600l-8-5.400C4.900 1.300 4 1.800 4 2.600z"/></svg></button><button type="button" data-weiter="-1" aria-label="Vorheriges Beispiel"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg></button><button type="button" data-weiter="1" aria-label="Nächstes Beispiel"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg></button></div>
+</div></section>
+
+<section class="aufwand" id="aufwand" aria-labelledby="t-aufwand"><div class="breit">
+  <h2 id="t-aufwand">Wenig Aufwand für dich</h2>
+  <div class="teile">
+    <div class="teil teil--du"><h3>Das machst du</h3><ul>
+      <li>Kurz schreiben, was du brauchst</li><li>Angebot annehmen und bezahlen</li><li>Logo und Fotos schicken, wenn du welche hast</li><li>Fertige Seite bei deinem Hoster hochladen, die Anleitung liegt dabei</li></ul></div>
+    <div class="teil teil--ich"><h3>Das mache ich, alles im Preis</h3><ul>
+      <li><b>Angebot</b><span>innerhalb von 24 Stunden</span></li>
+      <li><b>Texte</b><span>nach deinen Angaben</span></li>
+      <li><b>Gestaltung</b><span>mit deinem Logo und deinen Bildern</span></li>
+      <li><b>Bis zu fünf Abschnitte</b><span>zum Beispiel Leistungen, Preise, Anfahrt</span></li>
+      <li><b>Handy, Tablet, Computer</b><span>die Seite passt sich an</span></li>
+      <li><b>Impressum und Datenschutz</b><span>als Vorlagen zum Ausfüllen</span></li>
+      <li><b>Korrekturrunde</b><span>eine, bis 14 Tage nach der Lieferung</span></li>
+      <li><b>Alle Dateien</b><span>in einem Google-Drive-Ordner</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="preis" id="preis"><div class="breit">
+  <h2><span class="nurton">Preis: </span>499&nbsp;€</h2>
+  <p class="unterzeile">Einmal, zum Festpreis. Danach kommt von mir keine Rechnung mehr.</p>
+  <a class="knopf" href="#anfrage">Angebot anfordern</a>
+  <p class="klein">Gemäß §&nbsp;19 UStG wird keine Umsatzsteuer berechnet. Bezahlen kannst du mit Karte, Apple&nbsp;Pay, Google&nbsp;Pay, Klarna oder SEPA-Lastschrift.</p>
+  <p class="klein">Domain und Hosting holst du dir direkt bei einem Anbieter, meistens sind es ein paar Euro im Monat. Laufende Pflege und Rechtsberatung sind nicht dabei.</p>
+</div></section>
+
+<section class="ich" id="ueber-mich" aria-label="Über mich"><div class="breit">
+  <p>Ich heiße Filip Kramar und baue Websites in Seevetal bei Hamburg. Du schreibst dabei immer mit mir. Ich mache dir das Angebot, baue die Seite und schicke sie dir.</p>
+</div></section>
+
+<section class="fragen" id="fragen" aria-labelledby="t-fragen"><div class="breit">
+  <h2 id="t-fragen">Gut zu wissen</h2>
+  <details><summary>Was brauchst du von mir?<svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg></summary><p>Den Namen deines Betriebs, was du anbietest und wie man dich erreicht. Logo, Fotos und fertige Texte helfen mir. Wenn du keine Texte hast, schreibe ich sie nach deinen Angaben.</p></details>
+  <details><summary>Kommen später noch Kosten dazu?<svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg></summary><p>Von mir nicht. Damit die Seite im Internet steht, brauchst du eine Domain und Hosting. Das bezahlst du direkt beim Anbieter.</p></details>
+  <details><summary>Stellst du die Seite auch online?<svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg></summary><p>Das ist im Preis nicht drin. Du bekommst alle Dateien und eine Anleitung dazu. Damit lädst du die Seite selbst hoch oder gibst sie deinem Hoster.</p></details>
+  <details><summary>Kann ich die Seite später ändern lassen?<svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg></summary><p>Ja, von wem du willst. Du darfst die Website unbeschränkt nutzen und bearbeiten. Weitere Änderungen kannst du auch bei mir anfragen, dafür mache ich dir ein eigenes Angebot.</p></details>
+  <details><summary>Und wenn mir das Ergebnis nicht gefällt?<svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg></summary><p>Dann sammelst du deine Wünsche und schickst sie mir innerhalb von 14&nbsp;Tagen nach der Lieferung, eine Korrekturrunde ist drin. Wenn du als Verbraucher bestellst, hast du außerdem ein <a href="../agb.html" target="_blank" rel="noopener">Widerrufsrecht von 14&nbsp;Tagen</a>.</p></details>
+</div></section>
+
+<section class="anfrage" id="anfrage" aria-labelledby="t-anfrage"><div class="breit">
+  <div class="kopf"><h2 id="t-anfrage">Angebot anfordern</h2>
+    <p class="unterzeile">Drei Angaben reichen. Innerhalb von 24&nbsp;Stunden hast du mein Angebot im Postfach.</p></div>
+  <form class="karte" id="formular" novalidate>
+    <h3>Das brauche ich</h3>
+    <div class="gruppe">
+      <div class="feld"><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required data-fehlt="Wie heißt du?" aria-labelledby="n-name"><span id="n-name">Dein Name</span></div>
+      <div class="feld"><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@beispiel.de" required data-fehlt="Dorthin schicke ich das Angebot." data-falsch="Da stimmt etwas an der Adresse nicht." aria-labelledby="n-mail"><span id="n-mail">E-Mail</span></div>
+      <div class="feld feld--ganz"><input id="f-angebot" name="angebot" type="text" placeholder="Zum Beispiel: Malerbetrieb in Winsen" required data-fehlt="Ein paar Wörter reichen." aria-labelledby="n-angebot"><span id="n-angebot">Was bietest du an?</span></div>
+    </div>
+    <h3>Wenn du magst <small>freiwillig</small></h3>
+    <div class="gruppe">
+      <div class="feld"><input id="f-firma" name="unternehmen" type="text" autocomplete="organization" placeholder="Name deines Betriebs" aria-labelledby="n-firma"><span id="n-firma">Unternehmen</span></div>
+      <div class="feld"><input id="f-seite" name="website" type="text" inputmode="url" autocomplete="url" placeholder="www." aria-labelledby="n-seite"><span id="n-seite">Deine jetzige Website</span></div>
+      <div class="feld feld--ganz"><textarea id="f-leistungen" name="leistungen" placeholder="Innenräume streichen, Tapezieren, Fassaden" aria-labelledby="n-leistungen"></textarea><span id="n-leistungen">Deine Leistungen</span></div>
+    </div>
+    <div class="stil"><i id="stil-farbe" style="--p:#1f1f22"></i><span>Farbe: <b id="stil-name">Dunkel</b></span><a href="#oben">Ändern</a></div>
+    <button class="knopf" type="submit">Angebot anfordern</button>
+    <p class="klein">Kostet nichts und verpflichtet dich zu nichts. Deine Angaben nutze ich nur für das Angebot, mehr steht in der <a href="../datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+  </form>
+  <div class="karte danke" id="danke" tabindex="-1" hidden>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="m15 25 6.500 6.500L34 18"/></svg>
+    <h3 id="danke-titel">Danke</h3>
+    <p id="danke-text"></p>
+    <p class="klein">Das ist ein Entwurf, es wurde nichts verschickt.</p>
+    <button class="knopf" type="button" id="zurueck">Zurück zum Formular</button>
+  </div>
+  <p class="direkt">Du schreibst lieber selbst? <a href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a></p>
+</div></section>
+</main>
+
+<footer class="fuss"><div class="breit">
+  <p>Filip Kramar, Seevetal</p>
+  <a href="../impressum.html" target="_blank" rel="noopener">Impressum</a><a href="../datenschutz.html" target="_blank" rel="noopener">Datenschutz</a><a href="../agb.html" target="_blank" rel="noopener">AGB</a><a href="../widerrufen.html" target="_blank" rel="noopener">Vertrag widerrufen</a>
+</div></footer>
+</div></div>
+
+<div class="fenster fenster--rechts" inert><div><iframe id="kreativ" title="Kreatives Design"></iframe></div></div>
+<i class="naht" aria-hidden="true"></i>
+</div>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Branche: Bezeichnung, Beispielname, Satz, Knopf, vier Leistungen, woran man sie im Namen erkennt */
+  const BRANCHEN = {
+    cafe: ['Café und Bäckerei', 'Café Lindgren', 'Um neun riecht die Straße nach Zimt', 'Torte bestellen', [['Frühstück', 'bis 14 Uhr'], ['Kuchen', 'jeden Tag drei Sorten'], ['Brot', 'solange der Vorrat reicht'], ['Torten', 'auf Bestellung']], /caf[eé]|kaffee|bäcker|baecker|backstube|konditor|torten|rösterei|eisdiele/],
+    tiere: ['Rund ums Tier', 'Hundesalon Bruno', 'Bruno riecht wieder gut', 'Termin für den Hund', [['Komplettpflege', 'ab 45 €'], ['Welpen', 'zum Eingewöhnen'], ['Krallen', 'geht ohne Termin'], ['Abholservice', 'im Umkreis von 5 km']], /hund|katze|tier|pfote|pferd|reit/],
+    friseur: ['Friseur und Kosmetik', 'Salon Marlene', 'Gute Haare, auch am Montag', 'Termin buchen', [['Schneiden', 'ab 38 €'], ['Färben', 'ab 64 €'], ['Pflege', 'ab 22 €'], ['Make-up', 'für Hochzeiten']], /fris|haar|hair|salon|barber|kosmetik|beauty|nagel|nails|wimpern/],
+    praxis: ['Praxis und Therapie', 'Praxis Weidner', 'Zeit für deinen Rücken', 'Termin anfragen', [['Krankengymnastik', 'auf Rezept'], ['Manuelle Therapie', 'auf Rezept'], ['Massage', '30 oder 60 Minuten'], ['Hausbesuche', 'im Umkreis von 10 km']], /praxis|physio|therap|massage|osteo|heilprakt|logop|zahn|arzt|dr\.|hebamme/],
+    restaurant: ['Restaurant', 'Gasthaus Ahrens', 'Heute gibt es Rinderbacke', 'Tisch reservieren', [['Mittagstisch', 'zwei Gerichte'], ['Abendkarte', 'jede Woche neu'], ['Feiern', 'bis 40 Personen'], ['Zum Mitnehmen', 'ab 11:30 Uhr']], /restaurant|gasth|pizz|ristorante|trattoria|bistro|imbiss|grill|burger|sushi|wirtsh|taverne|küche$/],
+    werkstatt: ['Werkstatt und Kfz', 'Kfz Yilmaz', 'Dein Auto klappert? Komm vorbei', 'Termin machen', [['Inspektion', 'nach Herstellervorgabe'], ['Bremsen', 'prüfen und erneuern'], ['Reifen', 'wechseln und einlagern'], ['HU und AU', 'dienstags und donnerstags']], /kfz|auto|werkstatt|garage|reifen|motor|zweirad|karosserie/],
+    kanzlei: ['Kanzlei und Beratung', 'Kanzlei Brandt', 'Ihr Vertrag, einmal in Ruhe gelesen', 'Erstgespräch anfragen', [['Arbeitsrecht', 'Kündigung, Abfindung'], ['Mietrecht', 'Mieter und Vermieter'], ['Verträge', 'prüfen und entwerfen'], ['Erbrecht', 'Testament und Nachlass']], /kanzlei|anw[aä]lt|recht|notar|steuer|berat|versicher|finanz|immobil|makler/],
+    foto: ['Foto und Kreativ', 'Studio Ida Voss', 'Bilder, auf denen du dich magst', 'Termin anfragen', [['Porträt', 'eine Stunde im Studio'], ['Hochzeit', 'halber oder ganzer Tag'], ['Produkte', 'für Shop und Katalog'], ['Bewerbung', 'drei Bilder zur Auswahl']], /foto|photo|film|video|grafik|design|atelier/],
+    fitness: ['Fitness und Kurse', 'Studio Auftrieb', 'Erst schwitzen, dann Kaffee', 'Probestunde buchen', [['Krafttraining', 'in kleinen Gruppen'], ['Yoga', 'morgens und abends'], ['Rückenkurs', 'dienstags um 18 Uhr'], ['Einzeltraining', 'nach Absprache']], /fitness|yoga|pilates|gym|sport|training|tanz|studio/],
+    unterkunft: ['Ferienwohnung und Hotel', 'Haus Kiefer', 'Abends brennt hier schon Licht', 'Zeitraum anfragen', [['Drei Schlafzimmer', 'für sechs Personen'], ['Wohnküche', 'mit großem Tisch'], ['Garten', 'mit Grill und Hängematte'], ['Fahrräder', 'stehen im Schuppen']], /ferien|hotel|pension|hostel|apartment|gästehaus|chalet|^haus /],
+    laden: ['Laden und Boutique', 'Fräulein Hansen', 'Die neuen Kleider hängen schon', 'Anprobe ausmachen', [['Kleider', 'von kurz bis bodenlang'], ['Strick', 'Wolle und Baumwolle'], ['Taschen', 'aus Leder und Leinen'], ['Gutscheine', 'auch zum Ausdrucken']], /laden|boutique|shop|store|mode|schmuck|möbel|schuh/],
+    handwerk: ['Handwerk', 'Malerei Petersen', 'Frische Farbe für alte Wände', 'Termin anfragen', [['Innenräume', 'auch wenn du drin wohnst'], ['Tapezieren', 'Raufaser bis Mustertapete'], ['Fassaden', 'das Gerüst bringen wir mit'], ['Türen und Fenster', 'schleifen und lackieren']], /maler|elektr|sanit|heizung|dach|tischler|schreiner|zimmer|bau|fliesen|garten|glaser|maurer|metall|boden|parkett|reinigung|handwerk/],
+    anderes: ['Etwas anderes', 'Dein Betrieb', 'Hier steht dein wichtigster Satz', 'Schreib mir', [['Leistung eins', 'kurz erklärt'], ['Leistung zwei', 'kurz erklärt'], ['Leistung drei', 'kurz erklärt'], ['Leistung vier', 'kurz erklärt']], /blume|florist/]
+  };
+  const LOOKS = { hell: ['Hell', '#fff'], dunkel: ['Dunkel', '#1f1f22'], blau: ['Blau', '#1a35ee'], gruen: ['Grün', '#0d3a2d'], rose: ['Rosé', '#f3b3c1'] };
+  const FOLGE = [['cafe', 'dunkel'], ['handwerk', 'blau'], ['friseur', 'rose'], ['unterkunft', 'gruen'], ['praxis', 'hell']];
+
+  const feld = $('#betrieb'), liste = $('#branche'), buehne = $('.buehne');
+  for (const [k, b] of Object.entries(BRANCHEN).sort((a, b) => a[1][0].localeCompare(b[1][0], 'de'))) if (k !== 'anderes') liste.add(new Option(b[0], k));
+  liste.add(new Option('Etwas anderes', 'anderes'));
+
+  const z = { branche: 'cafe', look: 'dunkel' };
+  const seiten = () => $$('.s:not(.alt)', buehne), nameJetzt = () => feld.value.trim() || BRANCHEN[z.branche][1];
+
+  /* Der Name wird so groß wie möglich gesetzt, ohne aus seinem Platz zu laufen */
+  function passe() {
+    for (const s of seiten()) {
+      const t = $('strong', s), w = s.clientWidth / 100; if (!w) continue;
+      const hoch = parseFloat(getComputedStyle(t).getPropertyValue('--m')) * w;
+      for (let k = 1; k > .25; k *= .94) { t.style.setProperty('--k', k.toFixed(3)); if (t.scrollWidth <= t.clientWidth + 1 && t.offsetHeight <= hoch + 1) break; }
+    }
+  }
+  function schreibe(text) { for (const e of $$('.s:not(.alt) [data-t=name]', buehne)) e.textContent = text || '\u200b'; }
+
+  let lauf = 0;
+  async function zeige(neu, name) {
+    const nr = ++lauf, b = BRANCHEN[neu.branche], quelle = `../assets/site/img/foto/${neu.branche}-1.webp`, bild = new Image();
+    bild.src = quelle; await bild.decode().catch(() => {});
+    if (nr !== lauf) return false;
+    for (const s of seiten()) {
+      if (!ruhig.matches) { const alt = s.cloneNode(true); alt.classList.add('alt'); s.after(alt); alt.animate({ opacity: [1, 0] }, { duration: 460, easing: 'ease', fill: 'forwards' }).finished.then(() => alt.remove(), () => alt.remove()); }
+      s.dataset.look = neu.look; $('img', s).src = quelle;
+      $('[data-t=satz]', s).textContent = b[2]; $('[data-t=knopf]', s).textContent = b[3];
+      const l = $('[data-t=liste]', s); if (l) l.replaceChildren(...b[4].map(([a, c]) => { const li = document.createElement('li'), f = document.createElement('b'); f.textContent = a; li.append(f, c); return li; }));
+    }
+    Object.assign(z, neu); schreibe(name || nameJetzt()); passe();
+    liste.value = z.branche; $('#l-' + z.look).checked = true;
+    $('#stil-name').textContent = LOOKS[z.look][0]; $('#stil-farbe').style.setProperty('--p', LOOKS[z.look][1]);
+    return true;
+  }
+
+  /* Von selbst: ein Beispiel nach dem anderen, bis jemand selbst etwas auswählt */
+  const halt = $('#halt-oben'); let platz = 0, uhr = 0, tippt = 0, laeuft = false, sichtbar = false;
+  function warte(ms) { clearTimeout(uhr); uhr = setTimeout(naechstes, ms); }
+  async function naechstes() {
+    if (!laeuft || !sichtbar || document.hidden) return warte(1200);
+    platz = (platz + 1) % FOLGE.length; const [branche, look] = FOLGE[platz], name = BRANCHEN[branche][1];
+    if (!await zeige({ branche, look }, name) || !laeuft) return;
+    let n = 0; schreibe(''); feld.placeholder = '';
+    clearInterval(tippt); tippt = setInterval(() => { n++; schreibe(name.slice(0, n)); feld.placeholder = name.slice(0, n); if (n >= name.length) { clearInterval(tippt); warte(3000); } }, 55);
+  }
+  function schalte(an) { laeuft = an; halt.setAttribute('aria-pressed', !an); halt.setAttribute('aria-label', an ? 'Automatischen Wechsel anhalten' : 'Automatischen Wechsel abspielen'); clearTimeout(uhr); if (an) warte(900); }
+  function selbst() { if (!laeuft) return; schalte(false); clearInterval(tippt); schreibe(nameJetzt()); feld.placeholder = BRANCHEN[z.branche][1]; }
+  halt.addEventListener('click', () => { if (laeuft) selbst(); else { feld.value = ''; schalte(true); } });
+  const io = new IntersectionObserver(e => { sichtbar = e[0].isIntersecting; }, { threshold: .15 }); io.observe(buehne);
+  if (ruhig.matches) schalte(false); else { schalte(true); warte(4200); }
+
+  /* Selbst ausprobieren. Was hier steht, ist unten im Formular schon eingetragen. */
+  const firma = $('#f-firma'), angebot = $('#f-angebot'); let sagt = 0;
+  const trage = (f, w) => { if (!f.dataset.eigen) f.value = w; };
+  for (const f of [firma, angebot]) f.addEventListener('input', () => { f.dataset.eigen = '1'; });
+  function melde() { clearTimeout(sagt); sagt = setTimeout(() => { $('#ansage').textContent = `Vorschau für ${nameJetzt()} in ${LOOKS[z.look][0]}`; }, 700); }
+  feld.addEventListener('focus', selbst);
+  feld.addEventListener('input', () => {
+    selbst(); const t = feld.value.trim().toLowerCase(), treffer = t && Object.keys(BRANCHEN).find(k => BRANCHEN[k][5].test(t));
+    trage(firma, feld.value.trim());
+    if (treffer && treffer !== z.branche) { zeige({ branche: treffer, look: z.look }); trage(angebot, BRANCHEN[treffer][0]); } else { schreibe(nameJetzt()); passe(); }
+    melde();
+  });
+  feld.addEventListener('keydown', e => { if (e.key === 'Enter') feld.blur(); });
+  liste.addEventListener('change', () => { selbst(); zeige({ branche: liste.value, look: z.look }); if (liste.value !== 'anderes') trage(angebot, BRANCHEN[liste.value][0]); feld.placeholder = BRANCHEN[liste.value][1]; melde(); });
+  for (const r of $$('[name=look]')) r.addEventListener('change', () => { selbst(); zeige({ branche: z.branche, look: r.value }); melde(); });
+  setTimeout(() => buehne.classList.add('offen'), 1500);
+  passe(); document.fonts.addEventListener('loadingdone', passe);
+
+  /* Beispiele: am Computer im Laptop, auf dem Handy im Handy. Videos laden erst, wenn man sie sieht. */
+  const schmal = matchMedia('(max-width: 719px)'), kacheln = $('#kacheln'), haltV = $('#halt-video'); let videosAn = !ruhig.matches;
+  for (const k of $$('.kachel')) {
+    const b = k.dataset.b, inhalt = art => `<img src="../assets/site/img/bsp-${b}${art}.webp" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-quelle="../assets/site/video/${b}${art}.mp4"></video>`;
+    k.insertAdjacentHTML('beforeend', `<div class="rechner" aria-hidden="true"><div class="deckel"><div class="schirm">${inhalt('')}</div></div><div class="boden"></div></div><div class="handy" aria-hidden="true"><div class="huelle"><div class="schirm">${inhalt('-hoch')}</div></div></div>`);
+  }
+  const videos = $$('.kachel video'), gesehen = new Set();
+  function spiele() {
+    for (const v of videos) {
+      const soll = videosAn && gesehen.has(v) && v.offsetParent;
+      if (soll) { if (!v.src) { v.src = v.dataset.quelle; v.muted = true; v.addEventListener('playing', () => v.classList.add('da'), { once: true }); } v.play().catch(() => {}); } else if (v.src) v.pause();
+    }
+  }
+  const vio = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? gesehen.add(e.target) : gesehen.delete(e.target); spiele(); }, { threshold: .35 });
+  for (const v of videos) vio.observe(v);
+  function videoKnopf() { haltV.setAttribute('aria-pressed', !videosAn); haltV.setAttribute('aria-label', videosAn ? 'Videos anhalten' : 'Videos abspielen'); }
+  haltV.addEventListener('click', () => { videosAn = !videosAn; videoKnopf(); spiele(); }); videoKnopf();
+  const [zurueck, vor] = $$('.blaettern [data-weiter]');
+  const schritt = r => kacheln.scrollBy({ left: r * ($('.kachel').offsetWidth + 12), behavior: ruhig.matches ? 'auto' : 'smooth' });
+  for (const k of [zurueck, vor]) k.addEventListener('click', () => schritt(+k.dataset.weiter));
+  kacheln.addEventListener('keydown', e => { if (schmal.matches && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); schritt(e.key === 'ArrowRight' ? 1 : -1); } });
+  const raender = () => { zurueck.disabled = kacheln.scrollLeft < 8; vor.disabled = kacheln.scrollLeft > kacheln.scrollWidth - kacheln.clientWidth - 8; };
+  kacheln.addEventListener('scroll', raender, { passive: true }); addEventListener('resize', raender); raender();
+
+  /* Über mich: jedes Wort einzeln, damit es nacheinander hell werden kann */
+  const satz = $('.ich p'); satz.replaceChildren(...satz.textContent.trim().split(/\s+/).flatMap((w, i) => { const s = document.createElement('span'); s.style.setProperty('--i', i); s.textContent = w; return [s, ' ']; }));
+
+  /* Formular: im Entwurf geht nichts raus */
+  const form = $('#formular'), danke = $('#danke'), kopf = $('.anfrage .kopf');
+  function pruefe(i) {
+    const fehlt = !i.value.trim() ? i.dataset.fehlt : i.type === 'email' && !i.checkValidity() ? i.dataset.falsch : '';
+    let m = $('small', i.parentNode);
+    if (!fehlt) { m?.remove(); i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); return true; }
+    if (!m) { m = document.createElement('small'); m.id = i.id + '-fehlt'; i.parentNode.append(m); }
+    m.textContent = fehlt; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', m.id); return false;
+  }
+  const pflicht = $$('[required]', form);
+  for (const i of pflicht) i.addEventListener('input', () => { if (i.getAttribute('aria-invalid')) pruefe(i); });
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const falsch = pflicht.filter(i => !pruefe(i)); if (falsch.length) return falsch[0].focus();
+    $('#danke-titel').textContent = `Danke, ${$('#f-name').value.trim().split(/\s+/)[0]}`;
+    $('#danke-text').textContent = `Innerhalb von 24 Stunden schicke ich dir mein Angebot an ${$('#f-mail').value.trim()}.`;
+    form.hidden = kopf.hidden = true; danke.hidden = false; danke.focus({ preventScroll: true }); $('#anfrage').scrollIntoView({ behavior: ruhig.matches ? 'auto' : 'smooth' });
+  });
+  $('#zurueck').addEventListener('click', () => { danke.hidden = true; form.hidden = kopf.hidden = false; $('#f-name').focus({ preventScroll: true }); });
+}
+</script>
+<script>
+/* Der Schalter: links das schlichte Design, rechts das jetzige. Beide Seiten laufen gleichzeitig, eine Naht trennt sie.
+   Antippen legt ihn um, beim Ziehen folgt die Naht dem Finger. */
+{
+  const $ = s => document.querySelector(s), schalter = $('#design'), leiste = $('.wechsel'), knopf = $('.schalter__knopf'), gruen = $('.schalter__an'), woerter = [...document.querySelectorAll('.wechsel__wort')];
+  const flaeche = $('.designs'), naht = $('.naht'), modern = $('#modern'), rahmen = $('#kreativ'), links = modern.parentNode, rechts = $('.fenster--rechts');
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)'), klemm = x => Math.min(1, Math.max(0, x)), WEG = 22;
+  const k = { x: 0, v: 0, ziel: 0 }, n = { x: 0, v: 0, ziel: 0 };   // Knopf und Naht: 0 = Modern, 1 = Kreativ
+  let bild = 0, zuletzt = 0, zug = null, zeiger = -1e4, bereit = false;
+
+  /* Feder ohne Nachschwingen. Sie lässt sich mitten in der Bewegung umlenken und nimmt ihr Tempo mit. */
+  function schritt(f, antwort, dt) {
+    const w = 2 * Math.PI / antwort, d = f.x - f.ziel, b = f.v + w * d, e = Math.exp(-w * dt);
+    f.x = f.ziel + (d + b * dt) * e; f.v = (f.v - w * b * dt) * e;
+  }
+  const schiebe = (fenster, prozent) => { fenster.style.transform = prozent ? `translate3d(${prozent}%,0,0)` : 'none'; fenster.firstElementChild.style.transform = prozent ? `translate3d(${-prozent}%,0,0)` : 'none'; };
+  function male() {
+    const p = klemm(n.x);
+    knopf.style.transform = `translate3d(${k.x * WEG}px,0,0)`; gruen.style.opacity = klemm(k.x);
+    schiebe(links, -p * 100); schiebe(rechts, (1 - p) * 100); naht.style.transform = `translate3d(${(1 - p) * 100}%,0,0)`;
+  }
+  function laufe(t) {
+    const dt = zuletzt ? Math.min(.1, (t - zuletzt) / 1000) : .016; zuletzt = t;
+    if (!zug?.weit) schritt(k, .27, dt);
+    schritt(n, zug?.weit ? .3 : .78, dt); male();
+    if (!zug && [k, n].every(f => Math.abs(f.x - f.ziel) < .0005 && Math.abs(f.v) < .006)) {
+      for (const f of [k, n]) { f.x = f.ziel; f.v = 0; } male(); bild = zuletzt = 0; ende();
+    } else bild = requestAnimationFrame(laufe);
+  }
+  const los = () => { if (!bild) bild = requestAnimationFrame(laufe); };
+
+  /* Beim Umschalten bleibt man an derselben Stelle: Wer beim Preis ist, landet auch drüben beim Preis */
+  const DRUEBEN = { oben: 'start', beispiele: 'beispiele', aufwand: 'ablauf', preis: 'preis', 'ueber-mich': 'ueber-mich', fragen: 'fragen', anfrage: 'anfrage' };
+  const HUEBEN = { baukasten: 'oben', ...Object.fromEntries(Object.entries(DRUEBEN).map(([a, b]) => [b, a])) };
+  function gleiche(nachRechts) {
+    const d = rahmen.contentDocument, w = rahmen.contentWindow; if (!bereit || !d) return;
+    const grenze = flaeche.clientHeight * .4, ab = flaeche.getBoundingClientRect().top;
+    const wo = (alle, y) => [...alle].reduce((id, e) => e.getBoundingClientRect().top - y <= grenze ? e.id : id, '');
+    const l = wo(modern.querySelectorAll('main > section'), ab), r = wo(d.querySelectorAll('main > section[id]'), 0);
+    if (HUEBEN[r] === l) return;
+    if (nachRechts) { const e = d.getElementById(DRUEBEN[l]); if (e) w.scrollTo({ top: l === 'oben' ? 0 : e.getBoundingClientRect().top + w.scrollY - d.querySelector('.kopf').offsetHeight, behavior: 'instant' }); }
+    else if (HUEBEN[r]) modern.scrollTo({ top: HUEBEN[r] === 'oben' ? 0 : document.getElementById(HUEBEN[r]).offsetTop - $('.leiste').offsetHeight, behavior: 'instant' });
+  }
+  function beginne() {
+    lade(); if (flaeche.classList.contains('faehrt')) return;
+    gleiche(n.x < .5); flaeche.classList.add('faehrt'); links.style.visibility = rechts.style.visibility = 'visible';
+  }
+  function ende() {
+    const an = n.x > .5; flaeche.classList.remove('faehrt');
+    links.inert = an; rechts.inert = !an; links.style.visibility = an ? 'hidden' : ''; rechts.style.visibility = an ? 'visible' : 'hidden';
+  }
+  function stelle(an) {
+    if (schalter.checked !== an) { schalter.checked = an; schalter.dispatchEvent(new Event('input', { bubbles: true })); }
+    k.ziel = +an; woerter.forEach((w, i) => w.toggleAttribute('data-an', i === +an)); lade();
+    const warten = an && !bereit; leiste.classList.toggle('laedt', warten);
+    if (!warten) { beginne(); links.inert = an; rechts.inert = !an; if (ruhig.matches) return blende(+an); n.ziel = +an; }
+    los();
+  }
+  /* Wer weniger Bewegung eingestellt hat, bekommt eine kurze Überblendung */
+  function blende(an) {
+    const vorher = n.x; k.x = n.x = n.ziel = an; male(); if (vorher === an) return ende();
+    schiebe(links, 0); schiebe(rechts, 0); naht.style.transform = 'translate3d(-100%,0,0)'; for (const a of rechts.getAnimations()) a.cancel();
+    rechts.animate({ opacity: an ? [0, 1] : [1, 0] }, { duration: 200, easing: 'ease' }).finished.then(() => { male(); ende(); }, () => {});
+  }
+
+  schalter.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button) return; lade();
+    zug = { id: e.pointerId, x: e.clientX, von: k.x, weit: false, spur: [[e.timeStamp, e.clientX]] }; leiste.classList.add('gedrueckt');
+    try { schalter.setPointerCapture(e.pointerId); } catch {}
+  });
+  schalter.addEventListener('pointermove', e => {
+    if (e.pointerId !== zug?.id) return; zug.spur.push([e.timeStamp, e.clientX]); if (zug.spur.length > 24) zug.spur.shift();
+    if (!zug.weit) { if (Math.abs(e.clientX - zug.x) < 4) return; Object.assign(zug, { weit: true, x: e.clientX, von: k.x }); }
+    const roh = zug.von + (e.clientX - zug.x) / WEG, gummi = u => u * .11 / (.2 + u * .55);
+    k.x = roh < 0 ? -gummi(-roh) : roh > 1 ? 1 + gummi(roh - 1) : roh; k.v = 0; if (bereit) { beginne(); n.ziel = klemm(roh); } los();
+  });
+  function lass(e) {
+    if (e.pointerId !== zug?.id) return; const z = zug, r = schalter.getBoundingClientRect(); zug = null; zeiger = performance.now(); setTimeout(() => zug || leiste.classList.remove('gedrueckt'), 150);
+    const s = z.spur.filter(p => e.timeStamp - p[0] < 90), schwung = s.length ? (s.at(-1)[1] - s[0][1]) / Math.max(8, e.timeStamp - s[0][0]) : 0;
+    if (z.weit) { k.v = Math.max(-12, Math.min(12, schwung * 1000 / WEG)); stelle(k.x + schwung * 99 / WEG > .5); }
+    else if (e.type === 'pointerup' && e.clientY > r.top - 24 && e.clientY < r.bottom + 24) stelle(!schalter.checked);
+  }
+  schalter.addEventListener('pointerup', lass); schalter.addEventListener('pointercancel', lass);
+  /* Finger und Maus sind damit schon erledigt. Als Klick zählen nur noch Leertaste und Vorlesehilfen. */
+  schalter.addEventListener('click', e => { if (e.detail && performance.now() - zeiger < 700) e.preventDefault(); });
+  schalter.addEventListener('change', () => stelle(schalter.checked));
+  schalter.addEventListener('keydown', e => { const an = { ArrowLeft: false, ArrowRight: true, Enter: !schalter.checked }[e.key]; if (an !== undefined) { e.preventDefault(); stelle(an); } });
+  for (const w of woerter) w.addEventListener('click', () => stelle(w.dataset.zu === '1'));
+
+  /* Rechts läuft die echte Startseite. Sie lädt im Hintergrund, sobald die schlichte steht. Mit ?demo verschickt ihr Formular nichts. */
+  let seite = null;
+  function lade() {
+    if (rahmen.getAttribute('src')) return; rahmen.src = '../index.html?demo';
+    const warte = setInterval(() => {
+      const d = rahmen.contentDocument; if (!d || d.URL === 'about:blank') return; clearInterval(warte);
+      if (d.readyState === 'complete') richte(); else d.addEventListener('DOMContentLoaded', richte, { once: true });
+    }, 60);
+  }
+  function richte() {
+    const d = rahmen.contentDocument; if (!d || d === seite || d.URL === 'about:blank') return; seite = d;
+    d.addEventListener('click', e => {
+      const a = e.target.closest?.('a[href]'); if (!a || !a.protocol.startsWith('http')) return;
+      if (a.pathname !== d.location.pathname) { a.target = '_blank'; a.rel = 'noopener'; }
+      else if (!a.hash) { e.preventDefault(); rahmen.contentWindow.scrollTo({ top: 0, behavior: ruhig.matches ? 'auto' : 'smooth' }); }
+    }, true);
+    /* Solange nichts verschickt wird, steht beim Dank auch nicht, dass die Anfrage angekommen ist */
+    d.head.append(Object.assign(d.createElement('style'), { textContent: '.gesendet:has([data-demo]:not([hidden])) .gesendet__text { display: none; }' }));
+    Promise.race([d.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(da);
+  }
+  function da() { if (bereit) return; bereit = true; if (schalter.checked) stelle(true); }
+  addEventListener('load', () => setTimeout(lade, 300)); leiste.addEventListener('pointerenter', lade); schalter.addEventListener('focus', lade);
+  rahmen.addEventListener('load', richte);
+  if (schalter.checked) stelle(true);
+}
+</script>
+</body>
+</html>

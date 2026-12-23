@@ -30,6 +30,7 @@ Dann `http://127.0.0.1:8080` öffnen. Auf dem eigenen Rechner wird aus den Formu
 | `assets/bestellung/config.js` | Einstellungen: Formular, Bezahl-Link, Preis, Lieferzeit |
 | `assets/bestellung/bestellung.js` | Logik der Formulare |
 | `beispiele/` | die vier Beispiel-Websites |
+| `entwurf/` | Entwurf zum Zeigen: zwei Designs mit Schalter, siehe unten |
 
 ## Häufige Änderungen
 
@@ -76,6 +77,17 @@ npm install three@0.188.0 esbuild
 ```bash
 cp <repo>/beispiele/punze/quelle/ring.js . && npx esbuild ring.js --bundle --minify --format=esm --target=es2020 --legal-comments=inline --outfile=<repo>/beispiele/punze/ring.min.js --allow-overwrite
 ```
+
+## Entwurf mit Schalter
+
+https://kramar-studio.de/entwurf/ zeigt die Website in zwei Designs. Oben schaltet man zwischen „Modern“ und „Kreativ“ um. Die Seite ist
+nur über den Link erreichbar und steht nicht bei Google.
+
+- **Modern** ist das schlichte Design und steht komplett in `entwurf/index.html`. Das Formular dort verschickt noch nichts.
+- **Kreativ** ist die echte Startseite in einem Rahmen (`index.html?demo`). Änderungen an der Startseite sieht man dort sofort. Ihr
+  Formular verschickt im Entwurf nichts, solange in `config.js` keine Formspree-Adresse steht.
+
+Wieder entfernen: den Ordner `entwurf/` löschen und die Zeile `cp -R entwurf` aus `tools/website-zusammenstellen.sh` nehmen.
 
 ## Stil-Baukasten
 
