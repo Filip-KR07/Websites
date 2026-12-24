@@ -50,15 +50,16 @@ h3 { font-size: 40px; line-height: 1; }
 .knopf:hover { background: #a91205; }
 .knopf:active { transform: scale(.97); }
 
-.hallo { min-height: calc(100svh - var(--demo-h)); padding-bottom: 60px; display: flex; flex-direction: column; }
-.hallo h1 { position: relative; z-index: 1; font-size: min(16.4vw, 27.5svh, 262px); line-height: .8; letter-spacing: -.02em; padding: clamp(26px, 6svh, 70px) 0 0 calc(var(--innen) - .03em); pointer-events: none; }
+/* --gross ist die Schriftgröße der Überschrift, --fehlt das Stück, das ihr ein niedriges Fenster wegnimmt. Glas und Teller rücken um dasselbe Maß nach */
+.hallo { --gross: min(16.4vw, 27.5svh, 262px); --fehlt: calc(min(16.4vw, 262px) - var(--gross)); min-height: calc(100svh - var(--demo-h)); padding-bottom: 60px; display: flex; flex-direction: column; }
+.hallo h1 { position: relative; z-index: 1; font-size: var(--gross); line-height: .8; letter-spacing: -.02em; padding: clamp(26px, 6svh, 70px) 0 0 calc(var(--innen) - .03em); pointer-events: none; }
 .hallo h1 span:not(.nur-vorleser) { display: block; width: max-content; }
 .hallo h1 span:last-child { padding-left: .34em; }
 .hallo__text { position: relative; z-index: 3; margin: clamp(20px, 4.5svh, 48px) 0 0 var(--innen); width: min(440px, 80vw); font-size: 23px; }
 .hallo__los { display: flex; align-items: center; gap: 28px; margin-top: 24px; font-weight: 500; }
 .leise { white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.wein { position: absolute; z-index: 2; width: min(47vw, 700px); right: calc(var(--rand) - 6.5vw); top: -15svh; transform: rotate(39deg); pointer-events: none; max-width: none; }
-.hallo__teller { position: absolute; z-index: 2; width: min(44vw, 82svh, 720px); right: calc(var(--rand) - 5vw); top: calc(100svh - var(--demo-h) - min(27vw, 50svh)); }
+.wein { position: absolute; z-index: 2; width: calc(min(47vw, 700px) - 2.87 * var(--fehlt)); right: calc(var(--rand) - 6.5vw + 5.35 * var(--fehlt)); top: calc(-15svh - .2 * var(--fehlt)); transform: rotate(39deg); pointer-events: none; max-width: none; }
+.hallo__teller { position: absolute; z-index: 2; width: min(44vw, 82svh, 720px); right: calc(var(--rand) - 5vw); top: calc(100svh - var(--demo-h) - min(27vw, 44svh)); }
 .hallo__tipp { position: absolute; z-index: 3; font-size: 37px; left: calc(var(--innen) + min(26.5vw, 390px)); top: calc(100svh - var(--demo-h) - 128px); transform: rotate(-5deg); }
 .hallo__tipp svg { position: absolute; width: 58px; left: -66px; top: 34%; scale: -1 1; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .deko { position: absolute; pointer-events: none; }
@@ -138,11 +139,13 @@ h3 { font-size: 40px; line-height: 1; }
 .dazu .karte { margin-top: 8px; }
 .glas { position: absolute; width: 250px; left: calc(var(--innen) - 20px); top: 850px; }
 .k-dazu { left: calc(var(--rand) + var(--breit) * .69); top: 900px; }
+.k-mitte { left: calc(var(--innen) + 250px); top: -96px; }
 
 .suess { min-height: 840px; display: flex; justify-content: flex-end; }
 .s-tiramisu { position: absolute; width: min(46vw, 640px); left: calc(var(--rand) - 3vw); top: 110px; }
 .suess .gang__text { width: min(490px, 42vw); }
 .k-suess { left: calc(var(--rand) + min(41vw, 570px)); top: -8px; }
+.k-spaet { right: calc(var(--rand) + 5vw); bottom: -40px; }
 
 .kaffee { min-height: 760px; }
 .kaffee .gang__text { width: min(420px, 100%); }
@@ -327,7 +330,7 @@ h3 { font-size: 40px; line-height: 1; }
   .d-zitrone { width: 84px; right: auto; left: calc(var(--rand) + 5vw); top: 90vw; }
   .d-rosmarin { display: none; }
   .haupt .gang__text { padding-top: 12px; }
-  .k-haupt { left: auto; right: calc(var(--rand) + 4vw); top: 101vw; }
+  .k-haupt { left: auto; right: calc(var(--rand) + 4vw); top: 101vw; } .k-mitte { display: none; } .k-spaet { right: calc(var(--rand) + 4vw); bottom: -52px; }
   .glas { position: relative; inset: auto; width: 216px; margin: 20px 0 -26px -18px; order: 3; }
   .dazu { position: relative; inset: auto; width: 100%; order: 4; }
   .k-dazu { left: auto; right: calc(var(--rand) + 8vw); top: auto; bottom: 366px; }
@@ -355,7 +358,7 @@ h3 { font-size: 40px; line-height: 1; }
   .wo table, .wo__wo { font-size: 20px; }
   .wo th { padding-right: 18px; }
 }
-@media (min-width: 820px) and (max-height: 740px) { .hallo__tipp, .d-blatt { display: none; } .hallo h1 { padding-top: 22px; } .hallo__text { margin-top: 16px; } .hallo__los { margin-top: 16px; } .zettel { left: auto; right: 14px; } }
+@media (min-width: 820px) and (max-height: 740px) { .hallo__tipp, .d-blatt { display: none; } .hallo h1 { padding-top: 22px; } .hallo__text { margin-top: clamp(16px, (100svh - 609px) * .16 + 16px, 34px); } .hallo__los { margin-top: 16px; } .zettel { left: auto; right: 14px; } }
 @media (max-width: 400px) { .wahl span { padding-inline: 9px; min-width: 40px; } .kopf nav { gap: 17px; } .kopf nav a { white-space: nowrap; } .hallo__los { gap: 17px; } .hallo__los .knopf { padding-inline: 17px; } }
 
 @media (prefers-reduced-motion: reduce) {

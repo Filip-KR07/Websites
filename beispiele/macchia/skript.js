@@ -21,18 +21,18 @@ const alsUhr = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(M
 
 /* ---------- Abend: kleine Leinwand über dem Tisch. Dunkelheit nach Uhrzeit, Kerzen schneiden Löcher hinein ---------- */
 const abend = $('[data-abend]'), ax = abend.getContext('2d'), FEIN = 7;
-const HIMMEL = [[1080, 255, 240, 214, 0], [1125, 255, 196, 112, .13], [1170, 252, 164, 70, .30], [1215, 178, 80, 18, .50], [1260, 78, 28, 7, .72], [1310, 32, 11, 6, .85], [1400, 15, 5, 5, .90], [1500, 15, 5, 5, .90]];
+const HIMMEL = [[1080, 255, 240, 214, 0], [1125, 255, 196, 112, .13], [1170, 252, 164, 70, .26], [1215, 190, 90, 24, .40], [1260, 78, 28, 7, .70], [1310, 32, 11, 6, .85], [1400, 15, 5, 5, .90], [1500, 15, 5, 5, .90]];
 function himmel(m) { let i = 1; while (i < HIMMEL.length - 1 && m > HIMMEL[i][0]) i++; const a = HIMMEL[i - 1], b = HIMMEL[i], t = klemme((m - a[0]) / (b[0] - a[0]), 0, 1); return [1, 2, 3, 4].map(k => misch(a[k], b[k], t)); }
 const kerzen = $$('[data-kerze]').map((el, i) => ({ el, r: +el.dataset.kerze, x: 0, y: 0, p: i * 1.7 }));
-function ortKerze(k) { const e = k.el; let x = e.offsetWidth / 2, y = e.offsetHeight / 2; for (let n = e; n && n !== tisch; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } k.x = x + (k.dx || 0); k.y = y + (k.dy || 0); k.m = minuten(k.y); }
+function ortKerze(k) { const e = k.el; k.da = e.offsetWidth > 0; let x = e.offsetWidth / 2, y = e.offsetHeight / 2; for (let n = e; n && n !== tisch; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } k.x = x + (k.dx || 0); k.y = y + (k.dy || 0); k.m = minuten(k.y); }
 let vw = 0, vh = 0, sichtbar = true, letztesLicht = 0;
-function lichtgroesse() { vw = html.clientWidth; vh = abend.clientHeight || innerHeight; abend.width = Math.ceil(vw / FEIN); abend.height = Math.ceil(vh / FEIN); }
+function lichtgroesse() { vw = html.clientWidth; vh = abend.clientHeight || innerHeight; abend.width = Math.ceil(vw / FEIN); abend.height = Math.ceil(vh / FEIN); kerzen.forEach(k => { k.r = +(vw < 820 && k.el.dataset.handy || k.el.dataset.kerze); }); }
 function maleAbend(t) {
   const oben = scrollY - tischOben, y0 = Math.max(0, Math.min(oben, tischHoch - vh)); ax.setTransform(1 / FEIN, 0, 0, 1 / FEIN, 0, 0); ax.globalCompositeOperation = 'source-over'; ax.clearRect(0, 0, vw + FEIN, vh + FEIN);
   const v = ax.createLinearGradient(0, 0, 0, vh); let dunkel = 0;
   for (let i = 0; i <= 5; i++) { const c = himmel(minuten(y0 + vh * i / 5)); dunkel = Math.max(dunkel, c[3]); v.addColorStop(i / 5, `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3].toFixed(3)})`); }
   if (dunkel < .004) return; ax.fillStyle = v; ax.fillRect(0, 0, vw + FEIN, vh + FEIN);
-  const eng = vw < 820 ? klemme(vw / 560, .94, 1.35) : klemme(vw / 1240, .86, 1.12), nah = kerzen.filter(k => k.y > y0 - 620 && k.y < y0 + vh + 620);
+  const eng = vw < 820 ? klemme(vw / 560, .94, 1.35) : klemme(vw / 1240, .86, 1.12), nah = kerzen.filter(k => k.da && k.y > y0 - 620 && k.y < y0 + vh + 620);
   for (const k of nah) {
     const s = ruhig ? 1 : 1 + .018 * Math.sin(t * .0061 + k.p) + .014 * Math.sin(t * .0137 + k.p * 3) + .008 * Math.sin(t * .029 + k.p * 5), r = k.r * 1.42 * eng * s, x = k.x + (ruhig ? 0 : 2 * Math.sin(t * .005 + k.p)), y = k.y - y0;
     const g = ax.createRadialGradient(x, y, 0, x, y, r); [[0, 1], [.30, .98], [.48, .90], [.62, .74], [.75, .48], [.86, .22], [.94, .07], [1, 0]].forEach(([a, b]) => g.addColorStop(a, `rgba(0,0,0,${b})`)); ax.globalCompositeOperation = 'destination-out'; ax.fillStyle = g; ax.fillRect(x - r, y - r, 2 * r, 2 * r);
