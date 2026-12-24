@@ -11,7 +11,7 @@ cp index.html bestellen.html bezahlen.html widerrufen.html impressum.html datens
 cp -R assets/site "$ziel/assets/"
 cp -R entwurf "$ziel/"
 cp assets/bestellung/config.js assets/bestellung/bestellung.js "$ziel/assets/bestellung/"
-for b in hellwach minus-zwoelf punze optik-fernweh; do
+for b in macchia eisenblau ponyhof stehauf hellwach minus-zwoelf punze optik-fernweh; do
   mkdir -p "$ziel/beispiele/$b"
   cp beispiele/$b/index.html beispiele/$b/*.css beispiele/$b/*.js "$ziel/beispiele/$b/"
   cp -R "beispiele/$b/img" "$ziel/beispiele/$b/"

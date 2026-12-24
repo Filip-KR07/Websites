@@ -47,6 +47,52 @@ Ordner `beispiele/optik-fernweh/img/`, ebenfalls Unsplash.
 | `ort-lofoten*.webp` | [1527004013197-933c4bb611b3](https://images.unsplash.com/photo-1527004013197-933c4bb611b3) |
 | `ort-manarola*.webp` | [1516483638261-f4dbaf036963](https://images.unsplash.com/photo-1516483638261-f4dbaf036963) |
 
+## Fotos im Beispiel Macchia
+
+Ordner `beispiele/macchia/img/`. Quelle: Pexels, [Pexels-Lizenz](https://www.pexels.com/license/): kostenlos, auch gewerblich,
+Namensnennung nicht vorgeschrieben. Die Speisen sind freigestellt und in der Farbe angepasst.
+
+| Dateien | Quelle |
+|---|---|
+| `spaghetti.webp`, `basilikum-*.webp` | [17499948](https://www.pexels.com/photo/17499948/) |
+| `gnocchi.webp` | [6659620](https://www.pexels.com/photo/6659620/) |
+| `carbonara.webp` | [12557543](https://www.pexels.com/photo/12557543/) |
+| `ragu.webp` | [14930763](https://www.pexels.com/photo/14930763/) |
+| `tiramisu.webp` | [33419744](https://www.pexels.com/photo/33419744/) |
+| `caprese.webp` | [61180](https://www.pexels.com/photo/61180/) |
+| `burrata.webp`, `tomate.webp` | [33573602](https://www.pexels.com/photo/33573602/) |
+| `focaccia.webp` | [9433002](https://www.pexels.com/photo/9433002/) |
+| `fisch.webp`, `rosmarin.webp`, `zitrone.webp` | [37534683](https://www.pexels.com/photo/37534683/) |
+| `antipasti.webp` | [4109904](https://www.pexels.com/photo/4109904/) |
+| `carpaccio.webp` | [14977333](https://www.pexels.com/photo/14977333/) |
+| `espresso.webp` | [1727123](https://www.pexels.com/photo/1727123/), [18516670](https://www.pexels.com/photo/18516670/) |
+| `gabel.webp`, `teller-voll.webp`, `teller-leer.webp` | [4518948](https://www.pexels.com/photo/4518948/), [4518946](https://www.pexels.com/photo/4518946/), [4518947](https://www.pexels.com/photo/4518947/) |
+| `wein.webp`, `glas.webp` | [4110404](https://www.pexels.com/photo/4110404/), [4110408](https://www.pexels.com/photo/4110408/) |
+| `kerze.webp` | [3850905](https://www.pexels.com/photo/3850905/) |
+
+## Fotos im Beispiel Eisenblau
+
+Ordner `beispiele/eisenblau/img/`, ebenfalls Pexels.
+
+| Datei | Quelle |
+|---|---|
+| `fluchttreppe.webp` | [3964791](https://www.pexels.com/photo/3964791/) |
+| `haengetreppe.webp` | [18144711](https://www.pexels.com/photo/18144711/) |
+| `balkone.webp` | [38261046](https://www.pexels.com/photo/38261046/) |
+| `spindeltreppe.webp` | [18731632](https://www.pexels.com/photo/18731632/) |
+| `treppenturm.webp` | [18075089](https://www.pexels.com/photo/18075089/) |
+| `gelaender.webp` | [29134180](https://www.pexels.com/photo/29134180/) |
+| `werkstatt.webp` | [38837872](https://www.pexels.com/photo/38837872/) |
+
+## Freie 3D-Modelle und Oberflächen
+
+Von [Poly Haven](https://polyhaven.com), CC0 (gemeinfrei). Verwendet in eigenen Renderings:
+
+- Macchia, Gastraum (`raum.webp`, `licht-*.webp`): Stühle [painted_wooden_chair_01](https://polyhaven.com/a/painted_wooden_chair_01),
+  Pflanzen [potted_plant_01](https://polyhaven.com/a/potted_plant_01), [02](https://polyhaven.com/a/potted_plant_02) und
+  [04](https://polyhaven.com/a/potted_plant_04), Boden [herringbone_parquet](https://polyhaven.com/a/herringbone_parquet)
+- Eisenblau, Stahlprofile (`toll/*.webp`): Holzbalken [oak_veneer_01](https://polyhaven.com/a/oak_veneer_01)
+
 ## Eigene Renderings
 
 Für diese Website mit Blender gerendert, es stecken keine fremden Vorlagen darin:
@@ -56,6 +102,10 @@ Für diese Website mit Blender gerendert, es stecken keine fremden Vorlagen dari
 - Minus Zwölf: Kugeln und Waffel
 - Punze: Ringe und Siegel in der Vitrine. Der drehbare Ring entsteht live im Browser mit [three.js](https://threejs.org) (MIT-Lizenz)
 - Optik Fernweh: die vier Fassungen
+- Macchia: Gastraum mit elf Tischlampen, Tischtuch und Papier
+- Eisenblau: Blech, Schweißnaht, Brenner, Haken, Kette und Stahlprofile. Das Geländer im Planer entsteht live mit three.js
+- Ponyhof: Übungsköpfe, Kamm und Schere. Die Haare zeichnet der Browser selbst
+- Stehauf: die Drückfiguren entstehen live mit three.js, `figur.webp` ist ein Standbild davon
 - `bsp-*.webp`, die Videos und `teilen.jpg` sind Aufnahmen der eigenen Seiten
 
 ## Vor dem Tausch

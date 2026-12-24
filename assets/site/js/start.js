@@ -184,9 +184,7 @@
     var bahn = $('[data-bahn]'); if (!bahn) return;
     var karten = $$('[data-karte]', bahn), n = karten.length;
     var hoch = matchMedia('(max-width: 819px)').matches ? '-hoch' : '';
-    var filme = karten.map(function (k) {
-      var v = $('video', k); v.poster = 'assets/site/img/bsp-' + v.dataset.video + hoch + '.webp'; return v;
-    });
+    var filme = karten.map(function (k) { return $('video', k); });
     var aktiv = -1, sichtbar = false;
     function spiel(i) {
       if (i === aktiv) return; aktiv = i;
@@ -209,7 +207,7 @@
       for (var i = 1; i < n; i++) {
         var p = klemm((ist - (i - 1) - .3) / .7, 0, 1), x = 1 - p * p * (3 - 2 * p);
         if (Math.abs(x - ebenen[i].x) > .0002) ebenen[i].setze(x);
-        karten[i].style.visibility = x > .9995 ? 'hidden' : 'visible';
+        karten[i].classList.toggle('weg', x > .9995);
       }
       var vorn = 0; for (i = 1; i < n; i++) if (ebenen[i].x < .5) vorn = i;
       spiel(vorn);
@@ -228,6 +226,21 @@
       });
     });
     roll();
+  })();
+
+  /* Die kleine Reihe: am Rechner läuft der Film unter dem Zeiger, auf dem Handy der, den man sieht */
+  (function () {
+    var links = $$('[data-mehr] a'); if (!links.length || ruhig) return;
+    function los(v) { if (!v.src) v.src = 'assets/site/video/' + v.dataset.video + '.mp4'; var p = v.play(); if (p) p.catch(function () {}); }
+    if (matchMedia('(hover: hover)').matches) {
+      links.forEach(function (a) {
+        var v = $('video', a), an = function () { los(v); }, aus = function () { v.pause(); };
+        a.addEventListener('pointerenter', an); a.addEventListener('pointerleave', aus); a.addEventListener('focus', an); a.addEventListener('blur', aus);
+      });
+      return;
+    }
+    var sicht = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) los(x.target); else x.target.pause(); }); }, { threshold: .6 });
+    links.forEach(function (a) { sicht.observe($('video', a)); });
   })();
 
   /* Einmalige Auftritte beim Hinscrollen */

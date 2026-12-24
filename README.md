@@ -29,7 +29,7 @@ Dann `http://127.0.0.1:8080` öffnen. Auf dem eigenen Rechner wird aus den Formu
 | `assets/site/img/`, `video/`, `fonts/` | Bilder, Vorschau-Videos, Schriften |
 | `assets/bestellung/config.js` | Einstellungen: Formular, Bezahl-Link, Preis, Lieferzeit |
 | `assets/bestellung/bestellung.js` | Logik der Formulare |
-| `beispiele/` | die vier Beispiel-Websites |
+| `beispiele/` | die acht Beispiel-Websites |
 | `entwurf/` | Entwurf zum Zeigen: zwei Designs mit Schalter, siehe unten |
 
 ## Häufige Änderungen
@@ -55,6 +55,10 @@ Einrichtung und Ablauf stehen in [assets/README.md](assets/README.md).
 
 | Ordner | Betrieb | Idee |
 |---|---|---|
+| `beispiele/macchia/` | Italiener, Frankfurt | aufs Tischtuch kleckern, Teller leer essen, beim Scrollen wird es Abend; Tisch im Gastraum aussuchen |
+| `beispiele/eisenblau/` | Metallbau, Hamburg | mit dem Brenner selbst schweißen; Projekte hängen am Kran; Geländer planen mit Preis |
+| `beispiele/ponyhof/` | Friseur, Köln | Haare vor der Überschrift abschneiden; die ganze Seite umfärben; Preis nach Haarlänge |
+| `beispiele/stehauf/` | Physiotherapie, Berlin | Drückfigur aus Holz: Knopf drücken, alles sackt zusammen; Rezept ausfüllen und Zuzahlung sehen |
 | `beispiele/hellwach/` | Elektrikerin, Hamburg | an der Schnur ziehen, das Licht geht an; Leistungen im Sicherungskasten |
 | `beispiele/minus-zwoelf/` | Eisdiele, Berlin | Kugeln stapeln, der Preis rechnet mit |
 | `beispiele/punze/` | Goldschmiede, Köln | Ring in 3D selbst entwerfen |
@@ -63,8 +67,10 @@ Einrichtung und Ablauf stehen in [assets/README.md](assets/README.md).
 Die Betriebe sind ausgedacht. Oben auf jeder Seite steht das auch, und Suchmaschinen nehmen sie nicht auf (`noindex`).
 Lass beides so, solange dort kein echter Kunde steht.
 
+Auf der Startseite laufen die ersten vier groß durch, die anderen vier stehen darunter in der kleinen Reihe.
+
 **Beispiel gegen eine echte Kundenseite tauschen:** erst die Erlaubnis des Kunden holen. Dann in `index.html` beim passenden
-`<article class="karte …">` Text und Links ändern und vier Dateien ersetzen: das Video quer (1280 × 800) und hoch (640 × 984)
+`<article class="karte …">` (in der kleinen Reihe `<li class="karte-…">`) Text und Links ändern und vier Dateien ersetzen: das Video quer (1280 × 800) und hoch (640 × 984)
 in `assets/site/video/` und die beiden Standbilder `bsp-….webp` in `assets/site/img/`.
 
 **Ring der Goldschmiede:** `beispiele/punze/ring.min.js` ist aus `quelle/ring.js` gebaut. Nur wenn du dort etwas änderst, musst
@@ -77,6 +83,12 @@ npm install three@0.188.0 esbuild
 ```bash
 cp <repo>/beispiele/punze/quelle/ring.js . && npx esbuild ring.js --bundle --minify --format=esm --target=es2020 --legal-comments=inline --outfile=<repo>/beispiele/punze/ring.min.js --allow-overwrite
 ```
+
+**Geländer-Planer und Drückfigur:** `beispiele/eisenblau/planer.min.js` und `beispiele/stehauf/figur.min.js` werden genauso gebaut,
+aus `quelle/planer.js` und `quelle/figur.js`.
+
+**Namen auf den Karten:** `assets/site/fonts/schild-….woff2` enthalten nur die Buchstaben des jeweiligen Namens. Für einen anderen
+Namen brauchst du eine andere Schriftdatei.
 
 ## Entwurf mit Schalter
 

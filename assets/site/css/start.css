@@ -219,40 +219,71 @@
 .karte__link:active { transform: scale(.97); }
 .karte :focus-visible { outline-color: currentColor; }
 .karte__bild { display: block; position: relative; overflow: hidden; background: rgb(0 0 0 / .25); box-shadow: 0 30px 80px rgb(0 0 0 / .28); }
-.karte__bild video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.karte-hellwach { --k-bg: #0e2a26; --k-fg: #ffeecb; --k-ac: #ffc861; --k-an: #14231f; --k-w: 800; --k-lh: .88; }
+.karte__bild picture { display: contents; }
+.karte__bild img, .karte__bild video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.karte-macchia { --k-bg: #b4180f; --k-fg: #fff7ee; --k-ac: #fff7ee; --k-an: #a3130b; --k-w: 800; --k-lh: .86; --k-r: 3px; }
+.karte-macchia h3 { font-family: "Schild Macchia"; letter-spacing: -.02em; }
+.karte-eisenblau { --k-bg: #2c3fc7; --k-fg: #fff; --k-ac: #fff; --k-an: #1d2b97; --k-w: 900; --k-lh: .84; }
+.karte-eisenblau h3 { font-family: "Schild Eisenblau"; letter-spacing: -.03em; }
+.karte-ponyhof { --k-bg: #f4b7c3; --k-fg: #0f2c25; --k-ac: #0f2c25; --k-an: #fbe3e8; --k-lh: .94; }
+.karte-ponyhof h3 { font-family: "Schild Ponyhof"; letter-spacing: -.018em; }
+.karte-stehauf { --k-bg: #74c0f0; --k-fg: #0c2138; --k-ac: #c92d18; --k-an: #fff; --k-w: 800; --k-r: 12px; }
+.karte-stehauf h3 { font-family: "Schild Stehauf"; letter-spacing: -.045em; }
+.karte-hellwach { --k-bg: #0e2a26; --k-fg: #ffeecb; --k-w: 800; }
 .karte-hellwach h3 { font-family: "Anybody"; font-stretch: 118%; letter-spacing: -.04em; }
-.karte-minus { --k-bg: #ffc7d9; --k-fg: #4a1022; --k-ac: #4a1022; --k-an: #ffe3ec; --k-r: 40px; --k-lh: .84; }
+.karte-minus { --k-bg: #ffc7d9; --k-fg: #4a1022; }
 .karte-minus h3 { font-family: "Modak"; letter-spacing: -.01em; }
-.karte-punze { --k-bg: #3a0c18; --k-fg: #f4d9b8; --k-ac: #e2b062; --k-an: #2c0811; --k-w: 400; --k-lh: .8; }
+.karte-punze { --k-bg: #3a0c18; --k-fg: #f4d9b8; }
 .karte-punze h3 { font-family: "Imbue"; letter-spacing: -.03em; }
-.karte-optik { --k-bg: #dfe9d6; --k-fg: #10231a; --k-ac: #10231a; --k-an: #f0f6ea; --k-w: 700; }
+.karte-optik { --k-bg: #dfe9d6; --k-fg: #10231a; --k-w: 700; }
 .karte-optik h3 { font-family: "Zalando"; letter-spacing: -.05em; }
-.karte h3 { font-size: clamp(44px, 12.6vw, 60px); }
-.karte-minus h3 { font-size: clamp(60px, 17vw, 84px); }
-.karte-punze h3 { font-size: clamp(88px, 27vw, 130px); }
+.karte h3 { font-size: clamp(56px, 18vw, 84px); }
+.karte-eisenblau h3 { font-size: clamp(54px, 17vw, 80px); }
+.karte-ponyhof h3 { font-size: clamp(43px, 13.6vw, 64px); }
 
 .bsp__bahn.an { height: calc(var(--n) * 125svh); }
-.an .bsp__fenster { position: sticky; top: var(--kopf); height: calc(100svh - var(--kopf)); min-height: 520px; overflow: hidden; }
+.an .bsp__fenster { position: sticky; top: var(--kopf); height: calc(100svh - var(--kopf)); min-height: 520px; overflow: hidden; overflow: clip; }
 .an .karte, .an .karte__rahmen { position: absolute; inset: 0; }
 .an .karte { will-change: transform; }
 .an .karte::before { content: ""; position: absolute; z-index: 2; left: -4px; top: 0; bottom: 0; width: 3px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .28); }
 .an .karte:first-child::before { display: none; }
+/* Wartende Karten: Bild und Kante aus, der Link bleibt mit der Tastatur erreichbar */
+.an .karte.weg::before, .an .karte.weg .karte__bild { visibility: hidden; }
 .an .karte__innen { position: absolute; inset: 0; will-change: transform; grid-template-rows: auto minmax(0, 1fr); padding-top: 24px; }
 .an .karte__bild { width: min(100%, 420px); justify-self: center; }
 @media (min-width: 820px) {
   .karte__innen, .an .karte__innen { grid-template: minmax(0, 1fr) / minmax(0, 27fr) minmax(0, 73fr); gap: 3vw; padding: 3.4vw var(--rand); align-items: center; }
   .karte__text { align-self: end; font-size: clamp(17px, 1.35vw, 21px); }
-  .karte h3 { font-size: 5.1vw; }
-  .karte-hellwach h3 { font-size: 4.5vw; }
-  .karte-minus h3 { font-size: 8.2vw; }
-  .karte-punze h3 { font-size: 12.4vw; }
-  .karte-optik h3 { font-size: 5vw; }
+  .karte h3 { font-size: 6.1vw; }
+  .karte-eisenblau h3 { font-size: 6.4vw; }
+  .karte-ponyhof h3 { font-size: 4.15vw; }
+  .karte-stehauf h3 { font-size: 6.3vw; }
   .karte__was { margin: 1.4vw 0 1vw; }
   .karte__bild, .an .karte__bild { width: 100%; aspect-ratio: 16 / 10; max-height: 100%; justify-self: end; align-self: center; }
   .an .karte__bild { width: min(100%, calc((100svh - var(--kopf) - 6.8vw) * 1.6)); }
 }
 @media (max-width: 819px) { .karte:not(.an *) .karte__bild { aspect-ratio: 4 / 5; } }
+/* Die kleine Reihe: vier Betriebe nebeneinander, gezeigt wird die Handy-Ansicht */
+.mehr__vor { padding: clamp(32px, 3.6vw, 60px) var(--rand) clamp(18px, 1.7vw, 28px); font-size: clamp(19px, 1.75vw, 26px); line-height: 1.38; }
+.mehr__reihe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mehr li { background: var(--k-bg); color: var(--k-fg); overflow: hidden; }
+.mehr a { display: block; padding: 18px 16px 0; text-decoration: none; }
+.mehr a:focus-visible { outline-color: currentColor; outline-offset: -6px; }
+.mehr h3 { height: 64px; display: flex; align-items: flex-end; font-weight: var(--k-w, 400); font-size: 27px; line-height: .95; }
+.mehr .karte-hellwach h3 { font-size: 26px; } .mehr .karte-minus h3 { font-size: 34px; line-height: .8; } .mehr .karte-punze h3 { font-size: 58px; line-height: .76; }
+.mehr li p { margin: 8px 0 18px; font-size: 16px; line-height: 1.3; }
+.mehr__bild { display: block; position: relative; aspect-ratio: 640 / 984; margin-bottom: -16%; box-shadow: 0 20px 50px rgb(0 0 0 / .26); transition: transform 700ms var(--raus); }
+.mehr__bild img, .mehr__bild video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 820px) {
+  .mehr__reihe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mehr a { padding: 2.2vw var(--rand) 0; }
+  .mehr h3 { height: 5.4vw; font-size: 2.6vw; }
+  .mehr .karte-hellwach h3 { font-size: 2.3vw; } .mehr .karte-minus h3 { font-size: 3.6vw; } .mehr .karte-punze h3 { font-size: 6vw; }
+  .mehr li p { margin: .9vw 0 1.9vw; font-size: clamp(15px, 1.25vw, 20px); }
+  .mehr__bild { margin-bottom: -26%; }
+}
+@media (hover: hover) { .mehr a:hover .mehr__bild, .mehr a:focus-visible .mehr__bild { transform: translateY(-4%); } }
+@media (prefers-reduced-motion: reduce) { .mehr__bild { transition: none; } }
 .bsp__nach { padding: clamp(40px, 5vw, 72px) var(--rand) 0; font-size: clamp(19px, 1.75vw, 26px); line-height: 1.38; max-width: calc(52ch + 2 * var(--rand)); }
 
 /* ---------- Preis ---------- */
@@ -361,10 +392,10 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 
 /* Ausdruck: alles steht still und fertig da */
 @media print {
-  .bau, .stile, .cta-treffer, .look:not(.look-klar), .look__griff, .karte__bild, .anfrage { display: none !important; }
+  .bau, .stile, .cta-treffer, .look:not(.look-klar), .look__griff, .karte__bild, .mehr__bild, .anfrage { display: none !important; }
   .buehne { height: 125mm !important; } .look-klar, .look-klar .look__innen { transform: none !important; }
   .bsp__bahn.an, .an .bsp__fenster { position: static; height: auto; min-height: 0; overflow: visible; }
-  .an .karte { visibility: visible !important; } .an .karte, .an .karte__rahmen, .an .karte__innen { position: static; transform: none !important; } .karte { break-inside: avoid; } .karte__innen, .an .karte__innen { display: block; padding: 9mm; }
+  .an .karte, .an .karte__rahmen, .an .karte__innen { position: static; transform: none !important; } .karte { break-inside: avoid; } .karte__innen, .an .karte__innen { display: block; padding: 9mm; }
   .bon__papier, .post.an .mail__blatt, .ich__bild i { transform: none !important; } .post.an .mail { opacity: 1; break-inside: avoid; } .ich__bild .weg { display: none; }
 }
 
@@ -373,3 +404,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 @font-face { font-family: "Modak"; src: url(../fonts/modak.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Imbue"; src: url(../fonts/imbue.woff2) format("woff2"); font-weight: 300 600; font-display: swap; }
 @font-face { font-family: "Zalando"; src: url(../fonts/zalando-breit.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Schild Macchia"; src: url(../fonts/schild-macchia.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Schild Eisenblau"; src: url(../fonts/schild-eisenblau.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Schild Ponyhof"; src: url(../fonts/schild-ponyhof.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Schild Stehauf"; src: url(../fonts/schild-stehauf.woff2) format("woff2"); font-weight: 800; font-display: swap; }
