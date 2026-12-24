@@ -28,7 +28,7 @@ function ortKerze(k) { const e = k.el; let x = e.offsetWidth / 2, y = e.offsetHe
 let vw = 0, vh = 0, sichtbar = true, letztesLicht = 0;
 function lichtgroesse() { vw = html.clientWidth; vh = abend.clientHeight || innerHeight; abend.width = Math.ceil(vw / FEIN); abend.height = Math.ceil(vh / FEIN); }
 function maleAbend(t) {
-  const oben = scrollY - tischOben, y0 = Math.max(0, Math.min(oben, tischHoch - vh)); ax.setTransform(1 / FEIN, 0, 0, 1 / FEIN, 0, 0); ax.globalCompositeOperation = 'source-over'; ax.clearRect(0, 0, vw, vh);
+  const oben = scrollY - tischOben, y0 = Math.max(0, Math.min(oben, tischHoch - vh)); ax.setTransform(1 / FEIN, 0, 0, 1 / FEIN, 0, 0); ax.globalCompositeOperation = 'source-over'; ax.clearRect(0, 0, vw + FEIN, vh + FEIN);
   const v = ax.createLinearGradient(0, 0, 0, vh); let dunkel = 0;
   for (let i = 0; i <= 5; i++) { const c = himmel(minuten(y0 + vh * i / 5)); dunkel = Math.max(dunkel, c[3]); v.addColorStop(i / 5, `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3].toFixed(3)})`); }
   if (dunkel < .004) return; ax.fillStyle = v; ax.fillRect(0, 0, vw + FEIN, vh + FEIN);
