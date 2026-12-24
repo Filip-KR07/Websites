@@ -1,0 +1,174 @@
+/* Ponyhof, Friseur. Die Haarfarbe bestimmt die Farben der Seite: siehe THEMEN in skript.js. */
+@font-face { font-family: "Climate Crisis"; src: url(../../assets/site/fonts/climate-crisis.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Afacad; src: url(../../assets/site/fonts/afacad.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@property --grund { syntax: "<color>"; inherits: true; initial-value: #b9e6d3; }
+@property --tinte { syntax: "<color>"; inherits: true; initial-value: #0f2c25; }
+@property --flaeche { syntax: "<color>"; inherits: true; initial-value: #f7c4cd; }
+@property --dunkel { syntax: "<color>"; inherits: true; initial-value: #0f2c25; }
+@property --hell { syntax: "<color>"; inherits: true; initial-value: #b9e6d3; }
+@property --haar { syntax: "<color>"; inherits: true; initial-value: #a53f17; }
+:root { --grund: #b9e6d3; --tinte: #0f2c25; --flaeche: #f7c4cd; --dunkel: #0f2c25; --hell: #b9e6d3; --haar: #a53f17; --rand: clamp(20px, 5vw, 88px); transition: --grund .4s linear, --tinte .4s linear, --flaeche .4s linear, --dunkel .4s linear, --hell .4s linear, --haar .4s linear; }
+html { scroll-behavior: smooth; background: var(--grund); }
+/* Neue Haarfarbe: Die Farbe läuft in Nasen von oben über die ganze Seite */
+.faerbt { transition: none; }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: laufen 1.15s linear both; mix-blend-mode: normal; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='2400' viewBox='0 0 1000 2400' preserveAspectRatio='none'%3E%3Cpath d='M0 0V1030C15 1030 8 1132 10 1234C10 1357 54 1357 54 1234C56 1132 49 1041 64 1041C79 1041 72 1099 74 1157C74 1226 118 1226 118 1157C120 1099 113 1024 128 1024C139 1024 134 1126 135 1228C135 1351 167 1351 167 1228C168 1126 163 1044 174 1044C189 1044 182 1122 184 1200C184 1295 228 1295 228 1200C230 1122 223 1023 238 1023C247 1023 243 1067 244 1111C244 1165 270 1165 270 1111C271 1067 267 1031 276 1031C287 1031 282 1045 283 1058C283 1075 315 1075 315 1058C316 1045 311 1046 322 1046C331 1046 327 1104 328 1162C328 1231 354 1231 354 1162C355 1104 351 1037 360 1037C375 1037 368 1115 370 1193C370 1288 414 1288 414 1193C416 1115 409 1022 424 1022C443 1022 434 1036 436 1049C436 1066 490 1066 490 1049C492 1036 483 1045 502 1045C511 1045 507 1059 508 1072C508 1089 534 1089 534 1072C535 1059 531 1014 540 1014C551 1014 546 1038 547 1062C547 1090 579 1090 579 1062C580 1038 575 1013 586 1013C601 1013 594 1045 596 1078C596 1117 640 1117 640 1078C642 1045 635 1040 650 1040C669 1040 660 1142 662 1244C662 1367 716 1367 716 1244C718 1142 709 1024 728 1024C747 1024 738 1048 740 1072C740 1100 794 1100 794 1072C796 1048 787 1030 806 1030C821 1030 814 1044 816 1057C816 1074 860 1074 860 1057C862 1044 855 1017 870 1017C885 1017 878 1095 880 1173C880 1268 924 1268 924 1173C926 1095 919 1029 934 1029C950 1029 943 1087 944 1145C944 1214 990 1214 990 1145C991 1087 984 1017 1000 1017V0z'/%3E%3C/svg%3E") 0 100% / 100% 240% no-repeat; }
+@keyframes laufen { from { mask-position: 0 100%; } to { mask-position: 0 0; } }
+body { font: 400 20px/1.4 Afacad, "Segoe UI", sans-serif; color: var(--tinte); background: var(--grund); }
+h1, h2, h3, .marke { font-family: "Climate Crisis", "Arial Black", sans-serif; font-weight: 400; font-variation-settings: "YEAR" 1979; letter-spacing: -.018em; line-height: .94; text-wrap: balance; }
+h2 { font-size: clamp(36px, 4.7vw, 78px); }
+p { max-width: 34em; }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 4px; }
+section { position: relative; }
+
+/* Knopf mit ausgefranster Unterkante, die beim Drüberfahren gerade geschnitten wird */
+.knopf { display: inline-block; background: var(--tinte); color: var(--grund); font-weight: 600; font-size: 21px; line-height: 1; padding: 19px 30px 26px; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 90%, 94% 99%, 89% 87%, 82% 96%, 76% 88%, 69% 100%, 62% 90%, 55% 97%, 49% 86%, 42% 98%, 35% 89%, 28% 100%, 21% 88%, 14% 96%, 8% 87%, 0 97%); transition: clip-path .26s cubic-bezier(.3, .7, .2, 1); }
+.knopf:hover, .knopf:focus-visible { clip-path: polygon(0 0, 100% 0, 100% 85%, 94% 85%, 89% 85%, 82% 85%, 76% 85%, 69% 85%, 62% 85%, 55% 85%, 49% 85%, 42% 85%, 35% 85%, 28% 85%, 21% 85%, 14% 85%, 8% 85%, 0 85%); }
+.knopf:active { transform: translateY(2px); }
+.knopf:focus-visible { outline: 3px solid var(--grund); outline-offset: -9px; }
+.leise { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.leise:hover { text-decoration-thickness: 4px; }
+
+/* Anfang: Kopf der Seite, darunter hängen die Haare */
+.salon { background: var(--grund); }
+.kopf { position: relative; z-index: 6; display: flex; align-items: center; gap: 34px; padding: 0 var(--rand); height: 84px; background: var(--grund); }
+.marke { font-size: 30px; text-decoration: none; margin-right: auto; }
+.kopf nav { display: flex; gap: 30px; }
+.kopf nav a { text-decoration: none; font-weight: 500; }
+.kopf nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.ruf { font-weight: 700; text-decoration: none; }
+.ruf b { display: none; }
+.salon__flaeche { --seite: clamp(18px, 8.4vw, 150px); position: relative; min-height: max(560px, calc(100svh - var(--demo-h) - 84px)); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 calc(var(--seite) + 28px) 40px; overflow: hidden; cursor: none; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.salon__flaeche canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.salon h1 { font-size: min(11.3vw, 23.4svh, 236px); line-height: .9; margin-bottom: auto; padding-top: clamp(120px, 24.5svh, 270px); text-wrap: nowrap; }
+.salon h1 span { display: block; }
+.salon__unten { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 24px; }
+.salon__unten a, .salon__unten button { position: relative; z-index: 4; cursor: pointer; }
+.salon__wir { flex: none; }
+.salon__wir > p:first-child { max-width: 25em; }
+.salon__los { display: flex; align-items: center; gap: 26px; margin-top: 18px; }
+.salon__du { text-align: right; }
+.salon__du p + p { margin-top: 10px; display: flex; gap: 22px; justify-content: flex-end; }
+.spruch { font-weight: 700; font-size: 25px; line-height: 1.15; margin-left: auto; white-space: nowrap; }
+.schere { position: absolute; z-index: 5; left: 0; top: 0; width: clamp(250px, 25vw, 400px); aspect-ratio: 1360 / 480; margin: calc(clamp(250px, 25vw, 400px) * -.176) 0 0 calc(clamp(250px, 25vw, 400px) * -.20); pointer-events: none; transform: translate3d(110vw, 200px, 0); filter: drop-shadow(0 12px 9px rgb(0 0 0 / .26)); transform-origin: 20% 50%; will-change: transform; }
+.schere img { position: absolute; inset: 0; width: 100%; transform-origin: 38.82% 50%; }
+
+/* Preise: Haare, die man mit dem Kamm länger und kürzer zieht */
+.preise { display: grid; grid-template-columns: minmax(0, 43%) minmax(0, 1fr); background: #fff; color: #14110f; min-height: min(100svh, 900px); --tinte: #14110f; }
+.preise__haar { position: relative; min-height: 680px; }
+.preise__haar canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.preise__mass { position: absolute; left: var(--rand); top: 0; bottom: 0; width: 100px; }
+.preise__mass li { position: absolute; left: 0; font-weight: 500; font-size: 18px; line-height: 1; white-space: nowrap; transform: translateY(-50%); }
+.preise__mass button { padding: 8px 0; }
+.preise__mass button:hover, .preise__mass .an button { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.preise__mass .an button { font-weight: 700; }
+.kamm { --v: 72; position: absolute; left: calc(50% + var(--v) * 1px); top: 0; width: min(calc(100% - var(--v) * 2px - 30px), 474px); transform: translate(-50%, 300px); cursor: grab; touch-action: none; filter: drop-shadow(0 14px 10px rgb(0 0 0 / .22)); }
+.kamm::before { content: ""; position: absolute; inset: -34px -20px -26px; }
+.kamm:active { cursor: grabbing; }
+.kamm img { width: 100%; }
+.kamm.wahl { outline: 3px solid #14110f; outline-offset: 10px; }
+.preise__text { padding: clamp(64px, 11svh, 130px) var(--rand) clamp(56px, 9svh, 110px) clamp(20px, 3vw, 56px); align-self: center; }
+.preise__text h2 + p { margin-top: 20px; }
+.preise__cm { margin-top: 30px; font-weight: 600; font-size: 24px; display: flex; align-items: baseline; gap: 9px; max-width: none; }
+.preise__cm b { font: 400 clamp(64px, 7.4vw, 118px)/.9 "Climate Crisis", sans-serif; letter-spacing: -.02em; min-width: 2.02ch; font-variant-numeric: tabular-nums; }
+.preise__cm span { font-weight: 400; }
+.preise__liste { margin-top: 26px; max-width: 620px; }
+.preise__liste div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 11px 0 10px; border-top: 2px solid #14110f; font-size: 22px; }
+.preise__liste div:last-child { border-bottom: 2px solid #14110f; }
+.preise__liste dd { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Farbkarte: acht Strähnen an einer Schiene */
+.farben { background: var(--grund); padding: clamp(72px, 12svh, 140px) var(--rand) clamp(50px, 8svh, 90px); }
+.farben__text { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px 60px; align-items: end; }
+.farben__karte { position: relative; margin-top: clamp(34px, 6svh, 64px); }
+.farben__karte canvas { position: absolute; left: -40px; right: -40px; top: 0; width: calc(100% + 80px); max-width: none; height: 100%; pointer-events: none; }
+.farben__karte ul { display: grid; grid-template-columns: repeat(8, 1fr); }
+.farben__karte button { position: relative; display: block; width: 100%; height: clamp(320px, 52svh, 480px); font-weight: 600; font-size: 20px; line-height: 1.1; text-align: center; }
+.farben__karte button::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 15px; background: var(--tinte); }
+.farben__karte button::after { content: ""; position: absolute; left: calc(50% - 31px); width: 62px; top: -9px; height: 44px; z-index: 2; background: linear-gradient(100deg, #6e747a, #eef1f3 22%, #a4abb1 40%, #f8fafb 58%, #858c93 80%, #5a6066); box-shadow: 0 5px 8px rgb(0 0 0 / .25); }
+.farben__karte span { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 4px 4px; }
+.farben__karte button:hover span, .farben__karte [aria-pressed="true"] span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.farben__karte button:focus-visible { outline-offset: -2px; }
+
+/* Vier Köpfe, die hinschauen */
+.koepfe { background: var(--flaeche); color: var(--dunkel); padding-top: clamp(72px, 12svh, 140px); --tinte: var(--dunkel); overflow: hidden; }
+.koepfe__text { padding: 0 var(--rand); display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px 60px; align-items: end; }
+.koepfe ul { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 calc(var(--rand) - 40px); }
+.koepfe li { display: flex; flex-direction: column; }
+.koepfe h3 { font-size: clamp(24px, 2.2vw, 36px); order: 1; padding: 36px 40px 0; }
+.koepfe li p { order: 2; padding: 10px 24px 0 40px; line-height: 1.32; }
+.koepfe canvas { order: 3; width: 100%; height: auto; margin-top: 6px; }
+
+/* Öffnungszeiten als Haarlänge und Termin */
+.termin { background: var(--dunkel); color: var(--hell); display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px clamp(40px, 6vw, 110px); padding: clamp(72px, 12svh, 140px) var(--rand) clamp(64px, 10svh, 120px); --tinte: var(--hell); --grund: var(--dunkel); }
+.termin h2 { font-size: clamp(32px, 3.5vw, 58px); }
+.termin h2 + p { margin-top: 16px; }
+.zeiten { display: flex; flex-direction: column; }
+.zeiten__haar { position: relative; margin-top: 34px; }
+.zeiten__haar canvas { position: absolute; left: -20px; top: 0; width: calc(100% + 40px); max-width: none; height: 100%; pointer-events: none; }
+.zeiten ol { display: grid; grid-template-columns: repeat(7, 1fr); height: 400px; border-top: 12px solid var(--hell); }
+.zeiten li { position: relative; text-align: center; }
+.zeiten li b, .zeiten li span { position: absolute; left: 0; right: 0; line-height: 1.1; }
+.zeiten li b { top: -46px; font-weight: 700; }
+.zeiten li span { font-size: 18px; top: calc(var(--l, 0px) + 14px); white-space: nowrap; }
+.zeiten li.heute b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.zeiten__haar { padding-top: 40px; }
+.zeiten__haar canvas { top: 40px; height: calc(100% - 40px); }
+.zeiten__ort { margin-top: 26px; }
+.stuhl { align-self: start; display: flex; flex-wrap: wrap; gap: 20px 22px; }
+.stuhl h2, .stuhl > p, .feld { flex: 1 1 100%; }
+.stuhl > p { margin-top: -4px; }
+.feld--halb { flex: 1 1 calc(50% - 11px); min-width: 0; }
+.feld label { display: block; font-weight: 600; margin-bottom: 6px; }
+.feld input, .feld select, .feld textarea { display: block; width: 100%; background: var(--hell); color: var(--dunkel); border: 0; border-radius: 0; padding: 14px 15px; font-size: 20px; line-height: 1.3; }
+.feld textarea { resize: vertical; }
+.feld select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--dunkel) 50%), linear-gradient(-45deg, transparent 50%, var(--dunkel) 50%); background-size: 8px 8px; background-position: right 23px center, right 15px center; background-repeat: no-repeat; padding-right: 44px; }
+.feld :focus-visible { outline: 3px solid var(--hell); outline-offset: 3px; }
+.termin .knopf { background: var(--hell); color: var(--dunkel); }
+.termin .knopf:focus-visible { outline-color: var(--dunkel); }
+
+.fuss { background: #0c0c0d; color: #d8d8d6; padding: 34px var(--rand) 38px; font-size: 17px; display: flex; justify-content: space-between; gap: 20px 60px; }
+.fuss p { max-width: 38em; }
+.fuss p:last-child { display: flex; gap: 22px; white-space: nowrap; }
+.fuss :focus-visible { outline-color: #fff; }
+
+/* Ohne WebGL: Farbflächen statt Haare */
+.ohne-gl canvas:not([data-kopf]), .ohne-gl .schere, .ohne-gl .salon__du { display: none; }
+.ohne-gl .salon__flaeche { cursor: auto; }
+.ohne-gl .salon__flaeche::before { content: ""; position: absolute; inset: 0 0 auto; height: clamp(90px, 19svh, 210px); background: repeating-linear-gradient(90deg, transparent 0 3px, rgb(0 0 0 / .22) 3px 4px, transparent 4px 9px, rgb(255 255 255 / .22) 9px 10px), var(--haar); }
+.ohne-gl .farben__karte button { background: linear-gradient(90deg, transparent 32%, var(--f) 32% 68%, transparent 68%) 0 0 / 100% calc(100% - 50px) no-repeat; }
+.ohne-gl .zeiten li::before { content: ""; position: absolute; left: 32%; right: 32%; top: 0; height: var(--l, 0); background: var(--haar); }
+
+@media (max-width: 1180px) {
+  .kopf { gap: 24px; } .kopf nav { gap: 20px; } body { font-size: 19px; } .spruch { font-size: 21px; } .salon__wir > p:first-child { max-width: 21em; } .salon__du .leise { white-space: nowrap; }
+  .farben__text, .koepfe__text { grid-template-columns: 1fr; }
+  .koepfe h3 { padding: 30px 20px 0 40px; }
+  .preise__liste div { font-size: 20px; }
+}
+@media (max-width: 1023px) {
+  .koepfe ul { grid-template-columns: repeat(2, 1fr); } .koepfe li:nth-child(-n + 2) { z-index: 1; }
+  .termin { grid-template-columns: 1fr; } .zeiten ol { height: 360px; }
+}
+@media (max-width: 819px) {
+  :root { --rand: 20px; }
+  body { font-size: 18.5px; }
+  h2 { font-size: clamp(31px, 9.6vw, 54px); }
+  .kopf { height: 62px; } .marke { font-size: 24px; } .kopf nav, .ruf span { display: none; } .ruf b { display: inline; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .salon__flaeche { --seite: clamp(14px, 5vw, 44px); min-height: calc(100svh - var(--demo-h) - 62px); padding: 0 calc(var(--seite) + 28px) 26px; cursor: auto; }
+  .salon__flaeche { padding-left: calc(var(--seite) + 15px); padding-right: calc(var(--seite) + 8px); }
+  .salon h1 { font-size: min(16.6vw, 13svh); padding-top: clamp(100px, 20.5svh, 190px); text-wrap: wrap; line-height: .88; } .salon h1 span { word-spacing: 100vw; }
+  .salon__unten { display: block; margin-top: 14px; } .salon__du { text-align: left; margin-bottom: 12px; } .salon__unten { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 0; }
+  .spruch { margin-left: 0; font-size: 21px; } .salon__du p + p { justify-content: flex-start; margin-top: 6px; }
+  .salon__wir > p:first-child { font-size: 18px; line-height: 1.32; } .salon__los { margin-top: 14px; gap: 20px; } .knopf { font-size: 20px; padding: 17px 22px 24px; }
+  .preise { display: flex; flex-direction: column; min-height: 0; padding-bottom: 60px; } .preise__text { display: contents; } .preise__text > * { margin-left: var(--rand); margin-right: var(--rand); } .preise__text h2 { order: -3; margin-top: 60px; } .preise__text h2 + p { order: -2; margin-top: 14px; margin-bottom: 28px; } .preise__haar { order: -1; min-height: 0; height: min(46svh, 400px); } .kamm { --v: 46; } .preise__mass li { font-size: 17px; }
+  .preise__cm { margin-top: 12px; font-size: 20px; } .preise__cm b { font-size: 60px; } .preise__liste { margin-top: 12px; max-width: none; } .preise__liste div { font-size: 18.5px; padding: 9px 0 8px; }
+  .farben__karte ul { grid-template-columns: repeat(4, 1fr); row-gap: 34px; } .farben__karte button { height: 286px; font-size: 17px; } .farben__karte button::after { width: 50px; left: calc(50% - 25px); }
+  .koepfe ul { padding: 0 4px; } .koepfe h3 { padding: 28px 8px 0 16px; font-size: 22px; } .koepfe li p { padding: 6px 8px 0 16px; font-size: 17px; line-height: 1.25; min-height: 6.4em; } .koepfe canvas { margin-top: -26px; }
+  .zeiten li span { font-size: 15.5px; white-space: normal; padding: 0 2px; line-height: 1.05; } .zeiten ol { height: 340px; }
+  .fuss { flex-direction: column; } .fuss p:last-child { flex-wrap: wrap; }
+}
+@media (max-width: 380px) { .feld--halb { flex-basis: 100%; } .farben__karte button { font-size: 16px; } .salon__wir > p:first-child { font-size: 17px; } .kopf { height: 56px; } .salon__flaeche { min-height: calc(100svh - var(--demo-h) - 56px); } }
+@media (min-width: 600px) and (max-width: 819px) { .salon__wir > p:first-child { font-size: 21px; } .spruch { font-size: 26px; } }
+@media (max-width: 819px) and (max-height: 700px) { .salon__flaeche { padding-bottom: 14px; } .salon h1 { font-size: min(15.2vw, 9.4svh); padding-top: 112px; } .salon__du { margin-bottom: 8px; } .salon__unten { margin-top: 10px; } .salon__wir > p:first-child { font-size: 16px; } .salon__los { margin-top: 10px; } .knopf { font-size: 18px; padding: 14px 20px 21px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :root, .knopf { transition: none; } }
+@media print { .salon__flaeche canvas, .schere, .kamm { display: none; } }

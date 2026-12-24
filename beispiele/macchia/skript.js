@@ -48,19 +48,39 @@ function maleAbend(t) {
   }
 }
 
-/* ---------- Wein: das Glas liegt schon, die Pfütze läuft erst noch ---------- */
+/* ---------- Wein: das Glas liegt schon, die Pfütze läuft erst noch. Wo sie hinläuft, werden die Buchstaben hell ---------- */
 const wein = $('[data-wein]');
 (async () => {
-  const x = wein.getContext('2d'), [bild, weg] = await Promise.all([lade('img/wein.webp'), lade('img/wein-weg.png')]);
-  if (ruhig) { x.drawImage(bild, 0, 0); return; }
-  const m = document.createElement('canvas'); m.width = weg.width; m.height = weg.height; const mx = m.getContext('2d', { willReadFrequently: true }); mx.drawImage(weg, 0, 0); const d = mx.getImageData(0, 0, m.width, m.height), an = new Float32Array(m.width * m.height); for (let i = 0; i < an.length; i++) an[i] = d.data[i * 4] / 254;
+  const x = wein.getContext('2d'), blatt = (b = 1000, h = 1500) => { const c = document.createElement('canvas'); c.width = b; c.height = h; return c.getContext('2d', { willReadFrequently: b < 1000 }); };
+  const [bild, weg] = await Promise.all([lade('img/wein.webp'), lade('img/wein-weg.png'), document.fonts.load('800 80px "Sansita Swashed"').catch(() => {})]);
+  /* Nass ist, wo es auf weißem Papier dunkel wirkt. Das klare Glas zählt nicht dazu */
+  const NB = 500, NH = 750, nass = blatt(NB, NH); nass.fillStyle = '#fff'; nass.fillRect(0, 0, NB, NH); nass.drawImage(bild, 0, 0, NB, NH);
+  const nd = nass.getImageData(0, 0, NB, NH); let a = new Float32Array(NB * NH), z = new Float32Array(NB * NH); for (let i = 0; i < a.length; i++) a[i] = 1 - sanft(160, 208, nd.data[i * 4 + 1]);
+  /* zweimal weichzeichnen, dann wieder schärfen: glatte Ränder ohne Fransen */
+  for (let n = 0; n < 4; n++) { const [reihen, laenge, schritt, sprung] = n % 2 ? [NB, NH, NB, 1] : [NH, NB, 1, NB]; for (let j = 0; j < reihen; j++) { const s = j * sprung; let summe = a[s] * 4; for (let i = 0; i <= 3; i++) summe += a[s + i * schritt]; for (let i = 0; i < laenge; i++) { z[s + i * schritt] = summe / 8; summe += a[s + Math.min(laenge - 1, i + 4) * schritt] - a[s + Math.max(0, i - 4) * schritt]; } } [a, z] = [z, a]; }
+  for (let i = 0; i < a.length; i++) nd.data[i * 4 + 3] = 255 * sanft(.42, .62, a[i]); nass.putImageData(nd, 0, 0);
+  /* Die Überschrift, Buchstabe für Buchstabe auf die gedrehte Leinwand gelegt */
+  const schrift = blatt(), hell = blatt();
+  const setzen = () => {
+    const r = wein.getBoundingClientRect(), dreh = new DOMMatrix(getComputedStyle(wein).transform), k = 1000 / wein.offsetWidth;
+    schrift.setTransform(1, 0, 0, 1, 0, 0); schrift.clearRect(0, 0, 1000, 1500); schrift.translate(500, 750); schrift.rotate(-Math.atan2(dreh.b, dreh.a)); schrift.scale(k, k); schrift.translate(-r.left - r.width / 2, -r.top - r.height / 2); schrift.fillStyle = '#fffaf0';
+    for (const zeile of $$('.hallo h1 span:not(.nur-vorleser)')) {
+      const s = getComputedStyle(zeile), b = document.createRange(), t = zeile.firstChild; b.selectNodeContents(zeile); schrift.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      const m = schrift.measureText(t.data), q = b.getBoundingClientRect(), grund = q.top + (q.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+      for (let i = 0; i < t.length; i++) { b.setStart(t, i); b.setEnd(t, i + 1); schrift.fillText(t.data[i], b.getBoundingClientRect().left, grund); }
+    }
+  };
+  const maske = blatt(weg.width, weg.height); maske.drawImage(weg, 0, 0); const d = maske.getImageData(0, 0, weg.width, weg.height), an = new Float32Array(weg.width * weg.height); for (let i = 0; i < an.length; i++) an[i] = d.data[i * 4] / 254;
+  const male = f => {
+    for (let i = 0; i < an.length; i++) d.data[i * 4 + 3] = an[i] < .012 ? 255 : 255 * klemme((f - an[i]) / .055, 0, 1);
+    maske.putImageData(d, 0, 0); hell.globalCompositeOperation = 'source-over'; hell.clearRect(0, 0, 1000, 1500); hell.drawImage(schrift.canvas, 0, 0); hell.globalCompositeOperation = 'destination-in'; hell.drawImage(nass.canvas, 0, 0, 1000, 1500);
+    x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, 1000, 1500); x.drawImage(bild, 0, 0); x.drawImage(hell.canvas, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(maske.canvas, 0, 0, 1000, 1500);
+  };
+  let stand = ruhig ? 1.09 : 0, breite = html.clientWidth; setzen();
+  addEventListener('resize', () => { if (html.clientWidth === breite && breite < 820) return; breite = html.clientWidth; setzen(); if (stand >= 1.09) male(stand); });
+  if (ruhig) { male(stand); return; }
   const t0 = performance.now() + 420, dauer = 6200;
-  (function lauf(t) {
-    const p = klemme((t - t0) / dauer, 0, 1), f = (1 - Math.pow(1 - p, 2.7)) * 1.09, px = d.data;
-    for (let i = 0; i < an.length; i++) { px[i * 4 + 3] = an[i] < .012 ? 255 : 255 * klemme((f - an[i]) / .055, 0, 1); }
-    mx.putImageData(d, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, 1000, 1500); x.drawImage(bild, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(m, 0, 0, 1000, 1500);
-    if (p < 1) requestAnimationFrame(lauf);
-  })(performance.now());
+  (function lauf(t) { const p = klemme((t - t0) / dauer, 0, 1); stand = p < 1 ? (1 - Math.pow(1 - p, 2.7)) * 1.09 : 1.09; male(stand); if (p < 1) requestAnimationFrame(lauf); })(performance.now());
 })().catch(() => {});
 
 /* ---------- Flecken: Umriss aus Wellen und Rauschen, Soße bekommt Dicke und Glanz ---------- */

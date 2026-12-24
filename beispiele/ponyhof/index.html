@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ponyhof, Friseur in Köln-Nippes (Beispiel von Filip Kramar)</title>
+<meta name="description" content="Beispiel-Website für einen erfundenen Friseursalon: ein Pony zum Selberschneiden, Preise nach Haarlänge und eine Farbkarte, die die ganze Seite färbt.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/site/fonts/climate-crisis.woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site/css/demo.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<aside class="demo" aria-label="Hinweis zum Beispiel"><a href="../../index.html#beispiele">Filip Kramar</a><p>Beispiel<b>-Website, den Betrieb gibt es nicht</b></p><a class="demo__los" href="../../index.html#anfrage">So etwas anfragen</a></aside>
+
+<main id="oben">
+<section class="salon" data-salon>
+  <header class="kopf">
+    <a class="marke" href="#oben">Ponyhof</a>
+    <nav aria-label="Seite"><a href="#preise">Preise</a><a href="#farben">Farben</a><a href="#koepfe">Köpfe</a><a href="#termin">Termin</a></nav>
+    <a class="ruf" href="tel:+492214710330" data-demo="In echt klingelt jetzt das Telefon." aria-label="Anrufen: 0221 4710 330"><span>0221 4710 330</span><b>Anrufen</b></a>
+  </header>
+  <div class="salon__flaeche" data-flaeche>
+    <h1><span>Der Pony</span> <span>kommt ab</span></h1>
+    <div class="salon__unten">
+      <div class="salon__wir">
+        <p>Ponyhof ist ein Friseursalon in Köln-Nippes. Wir schneiden, färben und föhnen. Und wir fragen vorher, wie viel ab soll.</p>
+        <p class="salon__los"><a class="knopf" href="#termin">Termin holen</a><a class="leise" href="#preise">Was kostet kurz?</a></p>
+      </div>
+      <div class="salon__du">
+        <p class="spruch" data-spruch role="status">Jetzt du. Halten, ziehen, schneiden.</p>
+        <p><button type="button" class="leise" data-wachs>Nachwachsen lassen</button> <button type="button" class="leise" data-umfaerben>Umfärben</button></p>
+      </div>
+    </div>
+    <canvas data-haar aria-hidden="true"></canvas>
+    <div class="schere" data-schere aria-hidden="true"><img src="img/schere-unten.webp" width="1360" height="480" alt=""><img src="img/schere-oben.webp" width="1360" height="480" alt=""></div>
+  </div>
+</section>
+
+<section class="preise" id="preise" data-preise>
+  <div class="preise__haar" data-messen>
+    <ol class="preise__mass" data-mass aria-hidden="true"></ol>
+    <div class="kamm" data-kamm><img src="img/kamm.webp" width="1440" height="250" alt="" draggable="false"></div>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="preise__text">
+    <h2 data-jahr>Was kostet kurz?</h2>
+    <p>Bezahlt wird nach Länge, nicht nach Geschlecht. Zieh den Kamm dahin, wo deine Haare aufhören.</p>
+    <p class="preise__cm"><b data-cm>42</b> cm <span data-bis>bis über die Schulter</span></p>
+    <label class="nur-vorleser" for="laenge">Haarlänge in Zentimetern</label><input class="nur-vorleser" type="range" id="laenge" min="3" max="80" value="42" data-laenge>
+    <dl class="preise__liste">
+      <div><dt>Schneiden</dt><dd data-p="schneiden">47 €</dd></div>
+      <div><dt>Waschen, schneiden, föhnen</dt><dd data-p="alles">67 €</dd></div>
+      <div><dt>Ansatz färben</dt><dd data-p="ansatz">58 €</dd></div>
+      <div><dt>Komplett färben</dt><dd data-p="farbe">108 €</dd></div>
+      <div><dt>Strähnen</dt><dd data-p="straehnen">124 €</dd></div>
+      <div><dt>Pony nachschneiden</dt><dd>0 €, ohne Termin</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="farben" id="farben" data-farben>
+  <div class="farben__text"><h2>Such dir eine aus</h2><p>Klick auf eine Strähne und die ganze Seite wird gefärbt. Bei dir dauert es zwei Stunden, dafür gibt es Kaffee.</p></div>
+  <div class="farben__karte" data-karte-haar>
+    <canvas aria-hidden="true"></canvas>
+    <ul data-farbliste></ul>
+  </div>
+</section>
+
+<section class="koepfe" id="koepfe" data-koepfe>
+  <div class="koepfe__text"><h2>Vier Köpfe</h2><p>Fotos mag bei uns keiner. Darum stehen hier die Übungsköpfe. Jeder trägt, was die Kollegin oder der Kollege am liebsten schneidet.</p></div>
+  <ul>
+    <li><canvas data-kopf="bob" width="640" height="800" role="img" aria-label="Grün lackierter Übungskopf mit kupferrotem Bob und geradem Pony"></canvas><h3>Mila</h3><p>Bobs und gerade Linien. Räumt auch die Spülmaschine nach Lineal ein.</p></li>
+    <li><canvas data-kopf="vokuhila" width="640" height="800" role="img" aria-label="Rot lackierter Übungskopf mit langen rosa Haaren und Pony"></canvas><h3>Jo</h3><p>Vorne kurz, hinten lang, alles in Rosa. Und meint es ernst.</p></li>
+    <li><canvas data-kopf="kurz" width="640" height="800" role="img" aria-label="Blau lackierter Übungskopf mit kurzen, hellblonden Haaren"></canvas><h3>Renate</h3><p>Kurzhaar und Blond, seit 1988. Hat jeden Trend schon zweimal gesehen.</p></li>
+    <li><canvas data-kopf="locken" width="640" height="800" role="img" aria-label="Gelb lackierter Übungskopf mit großen dunklen Locken"></canvas><h3>Tayo</h3><p>Locken. Schneidet sie trocken und nimmt nie eine Bürste.</p></li>
+  </ul>
+</section>
+
+<section class="termin" id="termin">
+  <div class="zeiten" data-zeiten>
+    <h2>Wann wir offen haben</h2>
+    <p data-offen>Je länger die Strähne, desto länger der Tag.</p>
+    <div class="zeiten__haar"><canvas aria-hidden="true"></canvas>
+      <ol>
+        <li data-std="0"><b>Mo</b><span>Glatze</span></li>
+        <li data-std="9"><b>Di</b><span>9 bis 18</span></li>
+        <li data-std="9"><b>Mi</b><span>9 bis 18</span></li>
+        <li data-std="11"><b>Do</b><span>10 bis 21</span></li>
+        <li data-std="10"><b>Fr</b><span>9 bis 19</span></li>
+        <li data-std="5"><b>Sa</b><span>9 bis 14</span></li>
+        <li data-std="0"><b>So</b><span>Glatze</span></li>
+      </ol>
+    </div>
+    <p class="zeiten__ort">Scheitelweg 8, 50733 Köln-Nippes<br><a href="tel:+492214710330" data-demo="In echt klingelt jetzt das Telefon.">0221 4710 330</a>, <a href="mailto:salon@example.com" data-demo="In echt geht jetzt dein Mailprogramm auf.">salon@example.com</a></p>
+  </div>
+  <form class="stuhl" data-demo-form="In echt landet die Anfrage jetzt im Salon. Hier ist es nur ein Beispiel, es wurde nichts verschickt.">
+    <h2>Setz dich</h2>
+    <p>Sag kurz, was passieren soll. Wir melden uns am selben Tag, außer montags.</p>
+    <div class="feld"><label for="t-name">Dein Name</label><input id="t-name" name="name" autocomplete="name" required></div>
+    <div class="feld"><label for="t-tel">Telefon oder E-Mail</label><input id="t-tel" name="kontakt" required></div>
+    <div class="feld feld--halb"><label for="t-was">Was soll passieren?</label><select id="t-was" name="was" data-was><option>Schneiden</option><option>Waschen, schneiden, föhnen</option><option>Ansatz färben</option><option>Komplett färben</option><option>Strähnen</option><option>Weiß ich noch nicht</option></select></div>
+    <div class="feld feld--halb"><label for="t-wann">Wann passt es?</label><select id="t-wann" name="wann"><option>Egal</option><option>Vormittags</option><option>Nachmittags</option><option>Donnerstagabend</option><option>Samstag</option></select></div>
+    <div class="feld"><label for="t-notiz">Noch was?</label><textarea id="t-notiz" name="notiz" rows="2" data-notiz></textarea></div>
+    <button class="knopf" type="submit">Termin anfragen</button>
+  </form>
+</section>
+</main>
+
+<footer class="fuss"><p>Beispiel-Website von <a href="../../index.html">Filip Kramar</a>. Den Ponyhof gibt es nicht, die Telefonnummer ist für Filme reserviert und klingelt nirgends. Köpfe, Kamm und Schere sind am Rechner gebaut.</p><p><a href="#oben" data-demo="In echt steht hier dein Impressum.">Impressum</a><a href="#oben" data-demo="In echt steht hier deine Datenschutzerklärung.">Datenschutz</a><a href="../../index.html#beispiele">Weitere Beispiele</a></p></footer>
+
+<script src="../../assets/site/js/demo.js" defer></script>
+<script src="haar.js" defer></script>
+<script src="skript.js" defer></script>
+</body>
+</html>
