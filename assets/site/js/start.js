@@ -87,7 +87,8 @@
   feld.addEventListener('input', () => {
     selbst(); const t = feld.value.trim().toLowerCase(), treffer = t && (Object.keys(BRANCHEN).find(k => BRANCHEN[k][4].test(t)) || /\bdr\./.test(t) && 'praxis');
     trage(firma, feld.value.trim());
-    if (treffer && treffer !== soll.branche) { zeige({ branche: treffer }).then(merke); trage(angebot, bezeichnung(treffer)); } else { schreibe(nameJetzt()); passe(); merke(); }
+    if (treffer) trage(angebot, bezeichnung(treffer));
+    if (treffer && treffer !== soll.branche) zeige({ branche: treffer }).then(merke); else { schreibe(nameJetzt()); passe(); merke(); }
   });
   feld.addEventListener('keydown', e => { if (e.key === 'Enter') feld.blur(); });
   liste.addEventListener('change', () => { selbst(); const b = liste.value; zeige({ branche: b }).then(merke); trage(angebot, bezeichnung(b)); feld.placeholder = BRANCHEN[b][0]; });
