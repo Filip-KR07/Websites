@@ -31,7 +31,7 @@
       ? 'Festpreis inklusive 19 % Umsatzsteuer (' + ust + ' €).'
       : 'Festpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.';
   }
-  $$('[data-cfg]').forEach(function (e) { var k = e.getAttribute('data-cfg'); if (C[k]) e.textContent = String(C[k]).replace(/ (?=€)/, '\u00a0'); });
+  $$('[data-cfg]').forEach(function (e) { var k = e.getAttribute('data-cfg'); if (C[k]) e.textContent = String(C[k]).replace(/(\d) (?=€|Tag|Stunde|%)/g, '$1\u00a0').replace('§ ', '§\u00a0'); });
 
   /* ---------- Bausteine ---------- */
   function groesse(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
@@ -105,8 +105,8 @@
   function mailto(betreff, text) { return 'mailto:' + MAIL + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text); }
   function arbeite(form, an) {
     var b = $('button[type=submit]', form), l = $('span', b) || b;
-    if (an) { b.dataset.alt = l.textContent; b.dataset.altT = b.dataset.t; l.textContent = b.dataset.t = 'Wird gesendet …'; b.disabled = true; }
-    else { l.textContent = b.dataset.alt; b.dataset.t = b.dataset.altT; b.disabled = false; }
+    if (an) { b.dataset.alt = l.textContent; l.textContent = 'Wird gesendet …'; b.disabled = true; }
+    else { l.textContent = b.dataset.alt; b.disabled = false; }
   }
   /* Kasten mit dem Text zum Selberschicken, falls sich kein Mailprogramm öffnet */
   function selbst(wurzel, text) {
@@ -114,7 +114,7 @@
     k.hidden = false; $('[data-selbst-text]', k).value = text;
     var b = $('[data-kopieren]', k);
     b.onclick = function () {
-      var t = $('[data-selbst-text]', k), ok = function () { b.textContent = b.dataset.t = 'Kopiert'; setTimeout(function () { b.textContent = b.dataset.t = 'Text kopieren'; }, 2200); };
+      var t = $('[data-selbst-text]', k), ok = function () { b.textContent = 'Kopiert'; setTimeout(function () { b.textContent = 'Text kopieren'; }, 2200); };
       var alt = function () { t.focus(); t.select(); try { if (document.execCommand('copy')) ok(); } catch (e) {} };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, alt); else alt();
     };
@@ -125,96 +125,54 @@
   $$('form').forEach(function (f) { f.noValidate = true; }); // Fehler zeigen wir selbst an, direkt am Feld
   var form = $('#order-form');
   if (form) (function () {
-    var brief = $('[data-brief]'), stil = null, dateien = [];
+    var wurzel = $('#anfrage'), FELDER = ['name', 'email', 'angebot', 'unternehmen', 'website', 'leistungen'];
+    var wert = function (n) { return (form.elements[n] && form.elements[n].value || '').trim(); };
     wachen(form);
-    var ablage = dateifeld($('[data-drop]', form), function (t) { meldung(form, t); }, function (f) { dateien = f; male('dateien'); });
-    var wert = function (n) { return n === 'inhalt' ? $$('[name=inhalt]:checked', form).map(function (i) { return i.value; }).join(', ') : n === 'dateien' ? dateien.map(function (f) { return f.name; }).join(', ') : (form.elements[n] && form.elements[n].value || '').trim(); };
-    var zeilen = function (t) { return t.split(/\n+/).map(function (z) { return z.replace(/^[-•*\s]+/, '').trim(); }).filter(Boolean); };
 
-    function male(nur) {
-      ['name', 'email', 'unternehmen', 'angebot', 'website', 'inhalt', 'stil', 'dateien'].forEach(function (n) {
-        var w = wert(n).replace(/[.\s]+$/, ''); if (n === 'website' && w === 'www') w = '';
-        $$('[data-b="' + n + '"]', brief).forEach(function (b) {
-          var neu = w || b.dataset.leer || ''; if (b.textContent === neu) return;
-          b.textContent = neu; b.classList.toggle('leer', !w);
-          if (nur && w) { b.classList.remove('neu'); void b.offsetWidth; b.classList.add('neu'); }
-        });
-        $$('[data-wenn="' + n + '"]', brief).forEach(function (e) { e.hidden = !w; });
-      });
-      var l = zeilen(wert('leistungen')), ul = $('[data-liste=leistungen]', brief);
-      $('[data-wenn=leistungen]', brief).hidden = !l.length;
-      ul.innerHTML = ''; l.slice(0, 12).forEach(function (z) { var li = document.createElement('li'); li.textContent = z; ul.appendChild(li); });
-    }
     function brieftext() {
-      var t = ['Hallo Filip,', '', 'ich bin ' + wert('name') + ' von ' + wert('unternehmen') + '.', 'Das biete ich an: ' + wert('angebot')];
-      var l = zeilen(wert('leistungen'));
-      if (l.length) t.push('', 'Meine Leistungen:', l.map(function (z) { return '- ' + z; }).join('\n'));
+      var firma = wert('unternehmen'), l = wert('leistungen').split(/\n+/).map(function (z) { return z.replace(/^[-•*\s]+/, '').trim(); }).filter(Boolean);
+      var t = ['Hallo Filip,', '', 'ich bin ' + wert('name') + (firma && firma !== wert('name') ? ' von ' + firma : '') + '.', 'Das biete ich an: ' + wert('angebot')];
+      if (l.length === 1) t.push('Meine Leistungen: ' + l[0]);
+      else if (l.length) t.push('', 'Meine Leistungen:', l.map(function (z) { return '- ' + z; }).join('\n'));
       if (wert('website') && !/^www\.?$/.test(wert('website'))) t.push('', 'Meine jetzige Website: ' + wert('website'));
-      if (wert('inhalt')) t.push('', 'Auf die Seite sollen: ' + wert('inhalt'));
-      if (wert('stil')) t.push('', 'Stil: ' + wert('stil'));
+      if (wert('stil')) t.push('', 'Farbe: ' + wert('stil'));
       t.push('', 'Schickst du mir ein Angebot?', '', wert('name'), wert('email'));
       return t.join('\n');
     }
 
-    /* Entwurf überlebt den Besuch auf einer Beispielseite; nach dem Schließen des Tabs ist er weg */
-    var FELDER = ['name', 'email', 'unternehmen', 'website', 'angebot', 'leistungen'];
-    function merke() { var o = { inhalt: $$('[name=inhalt]:checked', form).map(function (i) { return i.value; }) }; FELDER.forEach(function (n) { o[n] = form.elements[n].value; }); kurz.set('anfrage', JSON.stringify(o)); }
-    try {
-      var alt = JSON.parse(kurz.get('anfrage') || '{}');
-      FELDER.forEach(function (n) { if (alt[n]) form.elements[n].value = alt[n]; });
-      $$('[name=inhalt]', form).forEach(function (i) { i.checked = (alt.inhalt || []).indexOf(i.value) > -1; });
-    } catch (e) {}
-    form.addEventListener('input', function (e) { male(e.target.name); merke(); });
-    form.addEventListener('change', function (e) { male(e.target.name); merke(); });
+    /* Der Entwurf überlebt den Besuch auf einer Beispielseite. Nach dem Schließen des Tabs ist er weg. */
+    function merke() { var o = {}; FELDER.forEach(function (n) { o[n] = form.elements[n].value; }); kurz.set('anfrage', JSON.stringify(o)); }
+    try { var alt = JSON.parse(kurz.get('anfrage') || '{}'); FELDER.forEach(function (n) { if (alt[n]) form.elements[n].value = alt[n]; }); } catch (e) {}
+    form.addEventListener('input', merke);
 
-    /* Stil aus dem Baukasten */
-    function setzeStil(s, still) {
-      stil = s; form.elements.stil.value = s ? s.text : '';
-      $('[data-stil-da]', form).hidden = !s; $('[data-stil-leer]', form).hidden = !!s;
-      $('[data-stil-link]', form).textContent = s ? 'Im Baukasten ändern' : 'Im Baukasten aussuchen';
-      if (s) { $('[data-stil-text]', form).textContent = s.text; var f = $('[data-stil-farben]', form); f.innerHTML = ''; (s.farben || []).forEach(function (c) { var b = document.createElement('b'); b.style.background = c; f.appendChild(b); }); kurz.set('stil', JSON.stringify(s)); }
-      else kurz.weg('stil');
-      male(still ? '' : 'stil');
-    }
-    window.addEventListener('stil-uebernehmen', function (e) {
-      setzeStil(e.detail);
-      ['unternehmen'].forEach(function (n) { if (e.detail[n] && !form.elements[n].value) { form.elements[n].value = e.detail[n]; male(n); } });
-      merke();
-    });
-    $('[data-stil-weg]', form).addEventListener('click', function () { setzeStil(null); $('[data-stil-link]', form).focus(); });
-    try { var s0 = JSON.parse(kurz.get('stil') || 'null'); if (s0) setzeStil(s0, true); } catch (e) {}
-    male();
-
+    function springe() { wurzel.scrollIntoView({ behavior: 'instant', block: 'start' }); }
     form.addEventListener('submit', function (ev) {
       ev.preventDefault(); meldung(form, '');
       if (!pruefeAlle(form)) return;
-      var d = new FormData(form), name = wert('name').split(' ')[0], text = brieftext(), betreff = 'Angebot für ' + wert('unternehmen');
-      d.set('inhalt', wert('inhalt')); d.set('_subject', betreff); d.set('nachricht', text);
-      dateien.forEach(function (f) { d.append('anhang', f, f.name); });
+      var d = new FormData(form), name = wert('name').split(/\s+/)[0], text = brieftext(), betreff = 'Angebot für ' + (wert('unternehmen') || wert('name'));
+      d.set('_subject', betreff); d.set('nachricht', text);
       function fertig() {
+        var box = $('[data-state=sent]', wurzel), t = $('.gesendet__text', box);
         dauer.set('bestellung-email', wert('email'));
-        $('[data-out=name]').textContent = name; $('[data-out=email]').textContent = wert('email');
-        var box = $('[data-state=sent]');
+        $('[data-dank]', box).textContent = (perMail ? 'Fast geschafft, ' : 'Danke, ') + name;
+        box.classList.toggle('per-mail', perMail);
         if (perMail) {
-          $('[data-dank]').textContent = 'Fast geschafft, ' + name + '.';
-          $('.gesendet__text').textContent = 'Dein Mailprogramm müsste sich gerade geöffnet haben, die Anfrage steht schon drin. Schick sie dort noch ab, dann habe ich sie.' + (dateien.length ? ' Deine Dateien hängst du bitte an diese Mail an.' : '');
+          t.textContent = 'Dein Mailprogramm müsste sich gerade geöffnet haben, die Anfrage steht schon drin. Schick sie dort noch ab, dann habe ich sie.';
           selbst(box, text);
-        } else if (istDemo(C.formEndpoint)) $('[data-demo]').hidden = false;
-        zeige('sent', $('#anfrage')); $('.anfrage__vor').hidden = true;
-        box.focus({ preventScroll: true }); $('#anfrage').scrollIntoView({ behavior: 'instant', block: 'start' });
+        } else {
+          $('[data-out=email]', box).textContent = wert('email');
+          if (istDemo(C.formEndpoint)) $('[data-demo]', box).hidden = false;
+        }
+        zeige('sent', wurzel); box.focus({ preventScroll: true }); springe();
       }
       if (perMail) { location.href = mailto(betreff, text); setTimeout(fertig, 400); return; }
       arbeite(form, true);
-      sende(d).then(function () {
-        var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches || !brief.offsetWidth;
-        if (!ruhig) brief.classList.add('fliegt');
-        setTimeout(function () { arbeite(form, false); brief.classList.remove('fliegt'); fertig(); kurz.weg('anfrage'); }, ruhig ? 0 : 620);
-      }).catch(function () {
+      sende(d).then(function () { arbeite(form, false); fertig(); kurz.weg('anfrage'); }).catch(function () {
         arbeite(form, false);
         meldung(form, 'Das hat gerade nicht geklappt. Versuch es bitte noch einmal oder schreib mir direkt an ' + MAIL + '.');
       });
     });
-    $('[data-zurueck]').addEventListener('click', function () { $('.anfrage__vor').hidden = false; zeige('form', $('#anfrage')); form.elements.name.focus(); });
+    $('[data-zurueck]', wurzel).addEventListener('click', function () { zeige('form', wurzel); form.elements.name.focus({ preventScroll: true }); springe(); });
   })();
 
   /* ---------- Angebot bezahlen, Dateien nachreichen ---------- */
@@ -269,15 +227,6 @@
   if (wf) (function () {
     wachen(wf);
     $('#w-mail').value = dauer.get('bestellung-email'); $('#w-nr').value = dauer.get('bestellung-nr');
-    var brief = $('[data-brief]');
-    function male() {
-      ['name', 'email', 'bestellung', 'bestellt_am'].forEach(function (n) {
-        var w = wf.elements[n].value.trim();
-        $$('[data-b="' + n + '"]', brief).forEach(function (b) { b.textContent = w || b.dataset.leer || ''; b.classList.toggle('leer', !w); });
-        $$('[data-wenn="' + n + '"]', brief).forEach(function (e) { e.hidden = !w; });
-      });
-    }
-    if (brief) { wf.addEventListener('input', male); male(); }
     wf.addEventListener('submit', function (ev) {
       ev.preventDefault(); meldung(wf, '');
       if (!pruefeAlle(wf)) return;
@@ -289,6 +238,7 @@
       d.set('_subject', betreff); d.set('erklaerung', satz); d.set('eingegangen', zeit); d.set('nachricht', text);
       function fertig() {
         $('[data-out=zeit]').textContent = zeit; $('[data-out=email]').textContent = v('email'); $('[data-out=inhalt]').textContent = text;
+        $('[data-state=sent]').classList.toggle('per-mail', perMail);
         if (perMail) {
           $('[data-dank]').textContent = 'Bitte noch abschicken';
           $('[data-gesendet]').hidden = true; $('[data-permail]').hidden = false; $('[data-out=inhalt]').hidden = true;

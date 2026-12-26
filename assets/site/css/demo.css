@@ -1,6 +1,5 @@
 /* Leiste und Hinweis, die auf allen Beispiel-Websites gleich sind. Alles andere gehört dem jeweiligen Beispiel. */
-@font-face { font-family: "Special Gothic"; src: url(../fonts/special-gothic.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
-@font-face { font-family: "Special Gothic Expanded"; src: url(../fonts/special-gothic-expanded.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; src: url(../fonts/inter.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -14,28 +13,31 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .nur-vorleser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 :root { --demo-h: 46px; }
-.demo { height: var(--demo-h); display: flex; align-items: stretch; justify-content: space-between; background: #0c0c0d; color: #fff; font: 400 16px/1.2 "Special Gothic", Arial, sans-serif; letter-spacing: 0; position: relative; z-index: 80; view-transition-name: demo; }
-.demo a { display: flex; align-items: center; text-decoration: none; font-family: "Special Gothic Expanded", Arial, sans-serif; font-size: 14px; letter-spacing: -.02em; white-space: nowrap; padding: 0 16px; }
-.demo p { align-self: center; color: #c9c9ce; margin-right: auto; padding-left: 4px; }
-.demo .demo__los { background: #ffd900; color: #0c0c0d; }
-.demo a:focus-visible { outline: 3px solid #ffd900; outline-offset: -4px; }
-.demo .demo__los:focus-visible { outline-color: #0c0c0d; }
+.demo, .demo-hinweis { font: 400 14px/1.3 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, Arial, sans-serif; letter-spacing: -.006em; color: #1d1d1f; }
+.demo { position: relative; z-index: 80; display: flex; align-items: center; gap: 14px; height: var(--demo-h); padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); background: #f5f5f7; view-transition-name: leiste; }
+.demo a { position: relative; flex: none; display: flex; align-items: center; color: #0066cc; font-weight: 500; text-decoration: none; white-space: nowrap; transition: opacity 160ms ease; }
+.demo a::after { content: ""; position: absolute; inset: -14px -8px; }
+.demo a:first-child { font-size: 15px; }
+.demo a:first-child::before { content: ""; width: 9px; height: 9px; margin: 0 5px 0 3px; border: solid; border-width: 0 0 2px 2px; border-radius: 1px; transform: rotate(45deg); }
+.demo a:first-child:active { opacity: .5; }
+.demo p { min-width: 0; margin: 0 auto 0 0; color: #6e6e73; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .demo b { font-weight: 400; }
+.demo .demo__los { padding: 5px 14px 6px; border-radius: 99px; background: #0071e3; color: #fff; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease; }
+.demo .demo__los:active { transform: scale(.97); }
+.demo a:focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; border-radius: 99px; }
+@media (hover: hover) and (pointer: fine) { .demo a:first-child:hover { text-decoration: underline; text-underline-offset: 3px; } .demo .demo__los:hover { background: #0077ed; } }
+@media (max-width: 640px) { .demo b { display: none; } }
+@media (max-width: 350px) { .demo { gap: 9px; padding-inline: 11px; } .demo a:first-child, .demo p, .demo .demo__los { font-size: 13px; } .demo .demo__los { padding-inline: 10px; } }
 .kopf a { position: relative; }
 .kopf a::after { content: ""; position: absolute; inset: -9px -7px; }
-@media (max-width: 640px) { .demo a { padding: 0 13px; } .demo p { font-size: 15px; } .demo b { display: none; } }
-@media (max-width: 350px) { .demo a { font-size: 12.5px; padding: 0 9px; } .demo p { font-size: 14px; padding-left: 0; } }
 
-.demo-hinweis { position: fixed; z-index: 90; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); width: min(520px, calc(100vw - 24px)); background: #0c0c0d; color: #fff; padding: 18px 20px; font: 400 17px/1.4 "Special Gothic", Arial, sans-serif; letter-spacing: 0; transform: translate(-50%, 0); transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; box-shadow: 0 12px 40px rgb(0 0 0 / .35); }
-.demo-hinweis.weg { transform: translate(-50%, 24px); opacity: 0; pointer-events: none; }
-.demo-hinweis a { color: #ffd900; }
+.demo-hinweis { position: fixed; z-index: 90; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); width: min(460px, calc(100vw - 24px)); padding: 17px 22px; border-radius: 24px; background: rgb(251 251 253 / .94); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 0 0 .5px rgb(0 0 0 / .14), 0 18px 50px rgb(0 0 0 / .26); font-size: 16px; line-height: 1.42; letter-spacing: -.011em; transform: translate(-50%, 0); transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; }
+.demo-hinweis.weg { transform: translate(-50%, 28px) scale(.97); opacity: 0; pointer-events: none; }
+.demo-hinweis a { color: #0066cc; font-weight: 500; text-decoration: none; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .demo-hinweis a:hover { text-decoration: underline; text-underline-offset: 3px; } }
 @media (prefers-reduced-motion: reduce) { .demo-hinweis { transition: opacity 200ms ease; } .demo-hinweis.weg { transform: translate(-50%, 0); } }
+@media (prefers-reduced-transparency: reduce) { .demo-hinweis { background: #fbfbfd; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
-/* Seitenwechsel: dieselbe wandernde Kante wie auf der Hauptseite */
+/* Seitenwechsel: kurz überblenden wie auf der Hauptseite, die Kopfleiste geht dabei in diese Leiste über */
 @view-transition { navigation: auto; }
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-group(root) { animation-duration: 620ms; }
-  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
-  ::view-transition-new(root) { animation: demo-kante 620ms cubic-bezier(0.77, 0, 0.175, 1) both; mix-blend-mode: normal; }
-  @keyframes demo-kante { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-}
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 220ms; }

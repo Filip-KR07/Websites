@@ -7,7 +7,7 @@ Alle Einstellungen stehen in `bestellung/config.js`.
 1. **Formspree:** auf [formspree.io](https://formspree.io) ein Formular anlegen, Empfänger ist deine Mail-Adresse. Die Adresse des
    Formulars (`https://formspree.io/f/xxxxxxx`) bei `formEndpoint` eintragen. Darüber laufen Anfragen, nachgereichte Dateien und
    Widerrufe. [Dateien annehmen](https://help.formspree.io/articles/building-your-form/file-uploads) kann Formspree nur in den
-   bezahlten Tarifen. Ohne Tarif am besten einmal testen, ob eine Anfrage mit Anhang noch durchgeht.
+   bezahlten Tarifen. Ohne Tarif am besten einmal auf der Bestellseite testen, ob Dateien noch durchgehen.
 2. **Stripe:** Der Bezahl-Link steht schon drin. In Stripe beim Link unter „Nach der Zahlung“ die Weiterleitung auf
    `https://kramar-studio.de/bezahlen.html?bezahlt=1` setzen, sonst sieht der Kunde die Seite zum Dateien-Schicken nicht.
 3. **Steuer:** `kleinunternehmer: true` zeigt den Hinweis nach § 19 UStG. Mit `false` steht dort „inklusive 19 % USt“, die 499 €
@@ -20,7 +20,8 @@ Auf dem eigenen Rechner oder mit `?demo` in der Adresse wird nichts verschickt.
 
 ## So läuft ein Auftrag
 
-1. Jemand füllt auf der Startseite das Formular aus. Hat die Person im Baukasten einen Stil ausgesucht, steht er mit in der Anfrage.
+1. Jemand füllt auf der Startseite das Formular aus. Hat die Person oben in der Vorschau eine Farbe ausgesucht, steht sie
+   mit in der Anfrage.
 2. Du antwortest innerhalb von 24 Stunden mit dem Angebot. In die Mail kommt der Link zum Bestellen, mit Name, Nummer und Mail-Adresse
    des Kunden (Leerzeichen als `%20`):
 

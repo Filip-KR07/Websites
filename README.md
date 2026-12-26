@@ -19,33 +19,33 @@ Dann `http://127.0.0.1:8080` öffnen. Auf dem eigenen Rechner wird aus den Formu
 
 | Datei oder Ordner | Inhalt |
 |---|---|
-| `index.html` | Startseite: Auftakt in sechs Stilen, Beispiele, Stil-Baukasten, Preis, Ablauf, Über mich, Fragen, Angebotsformular |
+| `index.html` | Startseite: Vorschau mit eigenem Namen, Beispiele, Aufwand, Preis, Über mich, Fragen, Angebotsformular |
 | `bezahlen.html` | Seite zum Bestellen und Bezahlen, der Link kommt mit deiner Angebots-Mail |
 | `widerrufen.html` | „Vertrag widerrufen“ (§ 356a BGB) |
 | `agb.html`, `impressum.html`, `datenschutz.html` | Rechtstexte |
 | `bestellen.html` | alte Adresse, leitet auf das Formular der Startseite weiter |
-| `assets/site/css/` | `basis.css` (alle Seiten), `start.css` (Startseite), `baukasten.css`, `demo.css` (Leiste über den Beispielen) |
-| `assets/site/js/` | `start.js` (Animationen der Startseite), `baukasten.js`, `blatt.js` (Inhaltsverzeichnis der Rechtsseiten), `demo.js` |
+| `assets/site/css/` | `basis.css` (alle Seiten), `start.css` (Startseite), `demo.css` (Leiste über den Beispielen) |
+| `assets/site/js/` | `kopf.js` (Menü, Kopfleiste, Inhaltsverzeichnis), `start.js` (Vorschau, Videos, Bewegung der Startseite), `demo.js` (Hinweis auf den Beispielen) |
 | `assets/site/img/`, `video/`, `fonts/` | Bilder, Vorschau-Videos, Schriften |
 | `assets/bestellung/config.js` | Einstellungen: Formular, Bezahl-Link, Preis, Lieferzeit |
 | `assets/bestellung/bestellung.js` | Logik der Formulare |
 | `beispiele/` | die vier Beispiel-Websites |
-| `entwurf/` | Entwurf zum Zeigen: zwei Designs mit Schalter, siehe unten |
+| `entwurf/` | alte Adresse des Entwurfs, leitet auf die Startseite weiter |
 
 ## Häufige Änderungen
 
 **Lieferzeit, Antwortzeit, Steuerhinweis:** in `assets/bestellung/config.js`. Die Werte werden auf allen Seiten eingesetzt.
 
-**Preis:** ebenfalls in `config.js`. Zusätzlich in `index.html` und `bezahlen.html` nach `499` suchen (Auftakt, Kassenzettel,
+**Preis:** ebenfalls in `config.js`. Zusätzlich in `index.html` und `bezahlen.html` nach `499` suchen (Überschrift, Preis,
 Beschreibung für Google) und bei Stripe einen neuen Bezahl-Link anlegen. Der Preis steht außerdem im Vorschaubild
 `assets/site/img/teilen.jpg`.
 
-**Texte:** direkt in der jeweiligen HTML-Datei. Der Text im Auftakt der Startseite steht sechsmal da, einmal je Stil.
+**Texte:** direkt in der jeweiligen HTML-Datei.
 
-**Leistungsumfang:** steht auf dem Kassenzettel in `index.html` und `bezahlen.html` und in den AGB. Alle drei Stellen müssen
+**Leistungsumfang:** steht in `index.html` unter „Das mache ich“, in `bezahlen.html` und in den AGB. Alle drei Stellen müssen
 dasselbe sagen.
 
-**Rechtstexte:** Bei Änderungen am Datenschutz oben auf der Seite das Datum mitändern.
+**Rechtstexte:** Bei Änderungen am Datenschutz unten auf der Seite das Datum mitändern.
 
 ## Formular, Bezahlung, Angebot verschicken
 
@@ -64,7 +64,7 @@ Die Betriebe sind ausgedacht. Oben auf jeder Seite steht das auch, und Suchmasch
 Lass beides so, solange dort kein echter Kunde steht.
 
 **Beispiel gegen eine echte Kundenseite tauschen:** erst die Erlaubnis des Kunden holen. Dann in `index.html` beim passenden
-`<article class="karte …">` Text und Links ändern und vier Dateien ersetzen: das Video quer (1280 × 800) und hoch (640 × 984)
+`<li class="kachel" …>` Name, Satz, Link und die beiden Farben ändern (`--g` Fläche, `--t` Schrift) und vier Dateien ersetzen: das Video quer (1280 × 800) und hoch (640 × 984)
 in `assets/site/video/` und die beiden Standbilder `bsp-….webp` in `assets/site/img/`.
 
 **Ring der Goldschmiede:** `beispiele/punze/ring.min.js` ist aus `quelle/ring.js` gebaut. Nur wenn du dort etwas änderst, musst
@@ -78,21 +78,24 @@ npm install three@0.188.0 esbuild
 cp <repo>/beispiele/punze/quelle/ring.js . && npx esbuild ring.js --bundle --minify --format=esm --target=es2020 --legal-comments=inline --outfile=<repo>/beispiele/punze/ring.min.js --allow-overwrite
 ```
 
-## Entwurf mit Schalter
+## Vorschau auf der Startseite
 
-https://kramar-studio.de/entwurf/ zeigt die Website in zwei Designs. Oben schaltet man zwischen „Modern“ und „Kreativ“ um. Die Seite ist
-nur über den Link erreichbar und steht nicht bei Google.
+Oben tippt man den Namen des Betriebs ein und sieht ihn auf Laptop und Handy. Die Texte je Branche und die fünf Farben stehen am Anfang von
+`assets/site/js/start.js` unter `BRANCHEN` und `LOOKS`, die Bezeichnungen der Branchen in `index.html` im Auswahlfeld. Die Fotos liegen
+in `assets/site/img/foto/` und heißen wie die Branche (`cafe-1.webp`).
 
-- **Modern** ist das schlichte Design und steht komplett in `entwurf/index.html`. Das Formular dort verschickt noch nichts.
-- **Kreativ** ist die echte Startseite in einem Rahmen (`index.html?demo`). Änderungen an der Startseite sieht man dort sofort. Ihr
-  Formular verschickt im Entwurf nichts, solange in `config.js` keine Formspree-Adresse steht.
+## Aussehen
 
-Wieder entfernen: den Ordner `entwurf/` löschen und die Zeile `cp -R entwurf` aus `tools/website-zusammenstellen.sh` nehmen.
+Farben, Schrift und Bewegungen stehen oben in `assets/site/css/basis.css` unter `:root` und gelten für alle Seiten. Auf Apple-Geräten
+erscheint die Systemschrift San Francisco, überall sonst Inter aus `assets/site/fonts/`. Die Buchstabenabstände (`--lw-…`)
+haben für Apple-Geräte eigene Werte.
 
-## Stil-Baukasten
+Kopfleiste, Handy-Menü und Fuß stehen in jeder HTML-Datei. Änderungen daran also in allen Dateien machen.
 
-Alles steht am Anfang von `assets/site/js/baukasten.js`: unter `BRANCHEN` die Texte je Branche, unter `STILE` die Farben je Stil.
-Die Fotos liegen in `assets/site/img/foto/` und heißen wie die Branche (`cafe-1.webp`, `cafe-2.webp`).
+Browser merken sich Stile und Skripte etwa zehn Minuten. Das `?v=2` hinter den Dateinamen sorgt dafür, dass nach einem großen Umbau
+niemand alte und neue Teile gemischt sieht. Bei der nächsten großen Änderung überall eins hochzählen.
+
+Das frühere Design in Schwarz und Gelb mit dem Stil-Baukasten steckt im Git-Verlauf, letzter Stand ist Commit `3ffb313`.
 
 ## Veröffentlichen
 

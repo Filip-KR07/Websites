@@ -6,80 +6,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/site/img/symbol-180.png">
-<link rel="preload" href="/assets/site/fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/site/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site/css/basis.css">
-<noscript><style>.brief { display: none !important; }</style></noscript>
-<style>
-/* 404 in zwei Stilen. Die Schnittkante geht mitten durch die Null. */
-.vier { --b: min(100vw - 2 * var(--rand), 1500px, 150svh - 260px); --s: calc(var(--rand) + var(--b) * .5); position: relative; overflow: hidden; height: calc(var(--b) * .47); background: radial-gradient(circle at calc(var(--rand) + var(--b) * .33) 36%, var(--gelb) 0 calc(var(--b) * .2), transparent calc(var(--b) * .201)); }
-.vier span { position: absolute; inset: 0; display: flex; align-items: baseline; padding-left: var(--rand); line-height: 0; white-space: nowrap; }
-.vier span::before { content: ""; width: 0; height: calc(var(--b) * .415); }
-.vier__klar { font-family: "Special Gothic Expanded"; font-size: calc(var(--b) * 0.3808); }
-.vier__edel { font-family: "Bodoni Gross"; font-size: calc(var(--b) * 0.5442); color: #f3e3c0; background: linear-gradient(0deg, rgb(3 26 20 / .45), rgb(3 26 20 / .15)), url(/assets/site/img/seide.webp) 50% 50% / cover; clip-path: inset(0 0 0 var(--s)); animation: auf 900ms cubic-bezier(0.77, 0, 0.175, 1) both; }
-.vier::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--s); width: 3px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .28); animation: kante 900ms cubic-bezier(0.77, 0, 0.175, 1) both; }
-@keyframes auf { from { clip-path: inset(0 0 0 100%); } }
-@keyframes kante { from { transform: translateX(calc(100vw - var(--s))); } }
-@media (prefers-reduced-motion: reduce) { .vier__edel, .vier::after { animation: none; } }
-.weg { padding: clamp(28px, 4vw, 56px) var(--rand) clamp(64px, 8vw, 120px); }
-.weg h1 { font-size: clamp(30px, 5vw, 72px); letter-spacing: -.04em; }
-.weg p { max-width: 34em; margin: 18px 0 28px; font-size: 20px; }
-</style>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/site/img/symbol-180.png?v=2">
+<link rel="stylesheet" href="/assets/site/css/basis.css?v=2">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 
-<header class="kopf">
+<header class="leiste"><div class="breit">
   <a class="marke" href="/">Filip Kramar</a>
-  <nav aria-label="Hauptmenü">
-    <ul>
-      <li><a href="/#beispiele">Beispiele</a></li>
-      <li><a href="/#baukasten">Stil ausprobieren</a></li>
-      <li><a href="/#preis">Preis</a></li>
-      <li><a href="/#ablauf">Ablauf</a></li>
-      <li><a href="/#ueber-mich">Über mich</a></li>
-      <li><a href="/#fragen">Fragen</a></li>
-    </ul>
+  <nav aria-label="Hauptmenü"><a href="/#beispiele">Beispiele</a><a href="/#preis">Preis</a><a href="/#ueber-mich">Über mich</a><a href="/#fragen">Fragen</a></nav>
+  <a class="knopf" href="/#anfrage" aria-label="Angebot anfordern">Angebot<span>&nbsp;anfordern</span></a>
+  <button class="striche" type="button" data-menue aria-haspopup="dialog" aria-label="Menü öffnen"><i></i><i></i></button>
+</div></header>
+<dialog class="menue" id="menue" aria-label="Menü">
+  <div class="menue__kopf breit"><span class="marke">Filip Kramar</span><button class="striche" type="button" aria-label="Menü schließen"><i></i><i></i></button></div>
+  <nav class="menue__liste breit" aria-label="Menü">
+    <a href="/#beispiele" style="--i:0">Beispiele</a>
+    <a href="/#ablauf" style="--i:1">Was ich mache</a>
+    <a href="/#preis" style="--i:2">Preis</a>
+    <a href="/#ueber-mich" style="--i:3">Über mich</a>
+    <a href="/#fragen" style="--i:4">Fragen</a>
+    <a href="/#anfrage" style="--i:5">Angebot anfordern</a>
+    <a href="mailto:filipkramar77@gmail.com" style="--i:6">filipkramar77@gmail.com</a>
   </nav>
-  <button class="kopf__menue" type="button" popovertarget="menue">Menü</button>
-  <a class="knopf" href="/#anfrage" data-t="Angebot anfordern" aria-label="Angebot anfordern">Angebot<span>&nbsp;anfordern</span></a>
-</header>
+</dialog>
 
-<div class="menue" id="menue" popover>
-  <div class="menue__kopf"><span class="marke">Filip Kramar</span><button type="button" popovertarget="menue" popovertargetaction="hide">Schließen</button></div>
-  <nav class="menue__liste" aria-label="Menü">
-    <a href="/#beispiele">Beispiele</a>
-    <a href="/#baukasten">Stil ausprobieren</a>
-    <a href="/#preis">Preis</a>
-    <a href="/#ablauf">Ablauf</a>
-    <a href="/#ueber-mich">Über mich</a>
-    <a href="/#fragen">Fragen</a>
-    <a href="/#anfrage">Angebot anfordern</a>
-  </nav>
-  <p class="menue__fuss"><a href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a></p>
-</div>
+<main class="weg" id="inhalt"><div class="breit">
+  <div class="rechner klappt" aria-hidden="true"><div class="deckel"><div class="schirm"><div class="gruss"><span>404</span></div></div></div><div class="boden"></div></div>
+  <h1>Diese Seite gibt es nicht</h1>
+  <p class="unterzeile">Vielleicht ist die Adresse veraltet oder es steckt ein Tippfehler drin.</p>
+  <a class="knopf" href="/">Zur Startseite</a>
+</div></main>
 
-<main id="inhalt">
-  <div class="vier" aria-hidden="true"><span class="vier__klar">404</span><span class="vier__edel">404</span></div>
-  <div class="weg">
-    <h1>Diese Seite gibt es nicht</h1>
-    <p>Vielleicht ist die Adresse veraltet oder es steckt ein Tippfehler drin.</p>
-    <a class="knopf knopf--dunkel" href="/" data-t="Zur Startseite">Zur Startseite</a>
-  </div>
-</main>
-
-<footer class="fuss">
-  <p class="fuss__satz">Etwas unklar? Schreib mir.</p>
-  <a class="fuss__mail" href="mailto:filipkramar77@gmail.com">filipkramar77@gmail.com</a>
-  <div class="fuss__reihe">
-    <a href="/">Startseite</a>
-    <a href="/impressum.html">Impressum</a>
-    <a href="/datenschutz.html">Datenschutz</a>
-    <a href="/agb.html">AGB</a>
-    <a class="fuss__widerruf" href="/widerrufen.html">Vertrag widerrufen</a>
-  </div>
-</footer>
+<footer class="fuss"><div class="breit">
+  <p>Filip Kramar, Seevetal</p>
+  <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB</a><a class="fuss__widerruf" href="/widerrufen.html">Vertrag widerrufen</a>
+</div></footer>
+<script src="/assets/site/js/kopf.js?v=2" defer></script>
 </body>
 </html>
